@@ -12,7 +12,7 @@ Thank you for your interest in Querygami! Bug reports, ideas, documentation fixe
 
 - Search the [existing issues](https://github.com/brucelightyear/querygami/issues) first.
 - For anything larger than a small fix, open an issue to discuss the approach before writing code. The layout engine in particular rests on invariants (see [architecture decisions](docs/en/architecture-decisions.md)) that a change must preserve.
-- By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE) and that you follow the [code of conduct](CODE_OF_CONDUCT.md).
+- By contributing, you agree that your contribution is licensed under the [GNU General Public License, version 2](LICENSE) (GPL-2.0-only) and that you follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ### Setting up
 
@@ -67,7 +67,7 @@ Merci de votre intérêt pour Querygami ! Signalements de bogues, idées, correc
 
 - Consultez d'abord les [issues existantes](https://github.com/brucelightyear/querygami/issues).
 - Pour toute modification plus importante qu'une petite correction, ouvrez une issue afin de discuter de l'approche avant d'écrire du code. Le moteur de disposition, en particulier, repose sur des invariants (voir les [décisions techniques](docs/fr/decisions.md)) qu'une modification doit préserver.
-- En contribuant, vous acceptez que votre contribution soit publiée sous [licence MIT](LICENSE) et vous vous engagez à respecter le [code de conduite](CODE_OF_CONDUCT.md).
+- En contribuant, vous acceptez que votre contribution soit publiée sous la [licence publique générale GNU, version 2](LICENSE) (GPL-2.0-only) et vous vous engagez à respecter le [code de conduite](CODE_OF_CONDUCT.md).
 
 ### Installation
 

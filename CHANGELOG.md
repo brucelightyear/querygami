@@ -6,6 +6,11 @@ Toutes les modifications notables du projet sont consignées dans ce fichier. Le
 
 ## [Unreleased] · [Non publié]
 
+### Changed · Modifié
+
+- 🇬🇧 The project license changes from MIT to the GNU General Public License, version 2 (GPL-2.0-only). Version 0.1.0 remains available under MIT.
+  🇫🇷 La licence du projet passe de MIT à la licence publique générale GNU, version 2 (GPL-2.0-only). La version 0.1.0 reste disponible sous MIT.
+
 ## [0.1.0] — 2026-12-05
 
 First public version · Première version publique.

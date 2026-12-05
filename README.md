@@ -6,7 +6,7 @@
 Querygami turns SQL queries into *transformation matrices*: sources stacked on the left, operations flowing to the right, joins drawn as merged cells.
 
 [![CI](https://github.com/brucelightyear/querygami/actions/workflows/ci.yml/badge.svg)](https://github.com/brucelightyear/querygami/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: GPL v2](https://img.shields.io/badge/license-GPLv2-blue.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
 ![Node 22+](https://img.shields.io/badge/node-22%2B-339933)
 ![SQLGlot](https://img.shields.io/badge/parser-SQLGlot-7c3aed)
@@ -250,4 +250,8 @@ Querygami stands on the shoulders of [SQLGlot](https://github.com/tobymao/sqlglo
 
 ## License
 
-[MIT](LICENSE) © 2026 Francis Couture
+Copyright © 2026 Francis Couture
+
+Querygami is free software, distributed under the [GNU General Public License, version 2](LICENSE) (GPL-2.0-only). You may use, study, modify and redistribute it; any distributed derivative work must be released under the same license, with its source code.
+
+Version 0.1.0 was published under the MIT License; later versions are under GPLv2.

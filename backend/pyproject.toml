@@ -2,7 +2,7 @@
 name = "stm-backend"
 version = "0.1.0"
 description = "Querygami (SQL Transformation Matrix) backend: SQL analysis and dialect-independent relational model"
-license = "MIT"
+license = "GPL-2.0-only"
 authors = [{ name = "Francis Couture" }]
 requires-python = ">=3.11"
 keywords = ["sql", "visualization", "sqlglot", "lineage", "query-plan"]
