@@ -32,6 +32,18 @@ npx playwright install chromium
 
 Run the backend (`.venv/bin/python -m uvicorn app.main:app --reload --port 8000` in `backend/`) and the frontend (`npm run dev` in `frontend/`), then open <http://localhost:5173>.
 
+### Branches and pull requests
+
+`main` is protected: every change goes through a pull request, and it can only be merged once the four CI checks pass (backend, frontend, end-to-end, Docker). Force pushes and deletion of `main` are blocked.
+
+1. Fork the repository (or, for maintainers, create a branch) from an up-to-date `main`.
+2. Name the branch after its purpose: `feat/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…` or `chore/…`, for example `fix/natural-join-columns`.
+3. Open a pull request against `main`; a draft is welcome to discuss early. The maintainer is asked for a review automatically.
+4. Resolve review conversations, then the pull request is **squash-merged**: it becomes a single commit on `main`, titled after the pull request. Write that title as a good commit message.
+5. The branch is deleted automatically after the merge.
+
+Dependabot pull requests for patch and minor updates are merged automatically once CI passes; major updates are reviewed by hand.
+
 ### Checks to run before a pull request
 
 ```bash
@@ -86,6 +98,18 @@ npx playwright install chromium
 ```
 
 Lancez le backend (`.venv/bin/python -m uvicorn app.main:app --reload --port 8000` dans `backend/`) et le frontend (`npm run dev` dans `frontend/`), puis ouvrez <http://localhost:5173>.
+
+### Branches et pull requests
+
+`main` est protégée : toute modification passe par une pull request, qui ne peut être fusionnée qu'une fois les quatre vérifications de l'intégration continue réussies (backend, frontend, bout en bout, Docker). Les poussées forcées et la suppression de `main` sont bloquées.
+
+1. Créez un fork du dépôt (ou, pour les mainteneurs, une branche) à partir d'un `main` à jour.
+2. Nommez la branche selon son objet : `feat/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…` ou `chore/…`, par exemple `fix/colonnes-natural-join`.
+3. Ouvrez une pull request vers `main` ; un brouillon est bienvenu pour discuter tôt. La revue du mainteneur est demandée automatiquement.
+4. Résolvez les conversations de revue ; la pull request est ensuite **fusionnée par squash** : elle devient un seul commit sur `main`, qui porte le titre de la pull request. Rédigez ce titre comme un bon message de commit.
+5. La branche est supprimée automatiquement après la fusion.
+
+Les pull requests de Dependabot pour les mises à jour correctives et mineures sont fusionnées automatiquement une fois l'intégration continue réussie ; les mises à jour majeures sont revues à la main.
 
 ### Vérifications avant une pull request
 
