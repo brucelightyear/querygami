@@ -1,5 +1,7 @@
-# Contexte de construction : racine du dÃ©pÃ´t.
-FROM node:26-alpine AS build
+# Contexte de construction : racine du dépôt.
+# La compilation produit des fichiers statiques indépendants de l'architecture : elle s'exécute
+# une seule fois sur la plateforme de construction, puis est copiée dans chaque variante de nginx.
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund

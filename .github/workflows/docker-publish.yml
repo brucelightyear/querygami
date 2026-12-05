@@ -1,0 +1,115 @@
+# Publishes the backend and frontend images to Docker Hub (linux/amd64 and linux/arm64).
+#
+#   - Tag vX.Y.Z  → artificifrancis/querygami-{backend,frontend}:X.Y.Z, X.Y and latest
+#   - Manual run  → :edge (current state of the selected branch)
+#
+# Required repository secrets:
+#   DOCKERHUB_USERNAME  Docker Hub account (artificifrancis)
+#   DOCKERHUB_TOKEN     Docker Hub access token with "Read, Write, Delete" permissions
+#                       (Delete is only needed to update the repository descriptions)
+name: Docker publish
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NAMESPACE: artificifrancis
+
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Image ${{ matrix.component }}
+    if: github.repository == 'brucelightyear/querygami'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - component: backend
+            description: Querygami API — SQL analysis and relational model (SQL is never executed)
+          - component: frontend
+            description: Querygami web interface — SQL transformation matrices (nginx)
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.NAMESPACE }}/querygami-${{ matrix.component }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=edge,enable=${{ github.event_name == 'workflow_dispatch' }}
+          flavor: |
+            latest=${{ startsWith(github.ref, 'refs/tags/v') }}
+          labels: |
+            org.opencontainers.image.title=querygami-${{ matrix.component }}
+            org.opencontainers.image.description=${{ matrix.description }}
+            org.opencontainers.image.licenses=AGPL-3.0-only
+            org.opencontainers.image.documentation=https://github.com/brucelightyear/querygami#readme
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.component }}/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha,scope=${{ matrix.component }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.component }}
+
+  smoke-test:
+    name: Smoke test of the published images
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the published stack
+        env:
+          QUERYGAMI_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'edge' }}
+        run: |
+          export QUERYGAMI_VERSION="${QUERYGAMI_VERSION#v}"
+          docker compose -f deploy/compose.yaml up -d --wait
+          curl -fsS http://localhost:8080/ | grep -q '<div id="root">'
+          curl -fsS http://localhost:8080/api/v1/sql/analyze -H 'Content-Type: application/json' \
+            -d '{"sql": "SELECT a FROM t", "dialect": "postgres"}' | grep -q '"ok":true'
+          docker compose -f deploy/compose.yaml down
+
+  description:
+    name: Docker Hub descriptions
+    needs: image
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        component: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ env.NAMESPACE }}/querygami-${{ matrix.component }}
+          short-description: "Querygami (${{ matrix.component }}): see a SQL query as a transformation matrix. Open source, AGPLv3."
+          readme-filepath: docs/dockerhub.md
+          enable-url-completion: true

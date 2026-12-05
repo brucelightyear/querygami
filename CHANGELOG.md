@@ -6,8 +6,12 @@ Toutes les modifications notables du projet sont consignées dans ce fichier. Le
 
 ## [Unreleased] · [Non publié]
 
+## [0.2.0] — 2026-12-05
+
 ### Added · Ajouté
 
+- 🇬🇧 Images published on Docker Hub for `linux/amd64` and `linux/arm64` (`artificifrancis/querygami-backend` and `artificifrancis/querygami-frontend`), with a ready-to-use `deploy/compose.yaml`: no clone or build needed.
+  🇫🇷 Images publiées sur Docker Hub pour `linux/amd64` et `linux/arm64` (`artificifrancis/querygami-backend` et `artificifrancis/querygami-frontend`), avec un fichier `deploy/compose.yaml` prêt à l'emploi : ni clonage ni construction nécessaires.
 - 🇬🇧 English interface, alongside French: chosen from the browser language, switchable from the top bar and remembered. Diagnostics, labels, business descriptions and demo query titles come in both languages (`locale` parameter of the API, English by default).
   🇫🇷 Interface en anglais, en plus du français : choisie selon la langue du navigateur, modifiable depuis la barre supérieure et mémorisée. Diagnostics, libellés, descriptions métier et titres des requêtes de démonstration existent dans les deux langues (paramètre `locale` de l'API, anglais par défaut).
 
@@ -39,5 +43,6 @@ First public version · Première version publique.
 - 🇬🇧 15 demo queries, Pytest, Vitest and Playwright suites, Docker Compose deployment, bilingual documentation.
   🇫🇷 15 requêtes de démonstration, suites Pytest, Vitest et Playwright, déploiement Docker Compose, documentation bilingue.
 
-[Unreleased]: https://github.com/brucelightyear/querygami/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/brucelightyear/querygami/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/brucelightyear/querygami/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/brucelightyear/querygami/releases/tag/v0.1.0

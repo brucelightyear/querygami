@@ -1,6 +1,6 @@
 [project]
 name = "stm-backend"
-version = "0.1.0"
+version = "0.2.0"
 description = "Querygami (SQL Transformation Matrix) backend: SQL analysis and dialect-independent relational model"
 license = "AGPL-3.0-only"
 authors = [{ name = "Francis Couture" }]

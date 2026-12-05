@@ -52,7 +52,14 @@ For the query in the image above, you can see at a glance that `lignes` joins af
 
 ## Quick start
 
-With Docker:
+With the images published on [Docker Hub](https://hub.docker.com/r/artificifrancis/querygami-frontend) (`linux/amd64` and `linux/arm64`), no clone needed:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/brucelightyear/querygami/main/deploy/compose.yaml
+docker compose up -d
+```
+
+Or from the source code:
 
 ```bash
 git clone https://github.com/brucelightyear/querygami.git
@@ -62,7 +69,7 @@ docker compose up -d --build
 
 Then open <http://localhost:8080> and pick one of the 15 built-in examples, or paste your own query.
 
-To change the port, set `STM_WEB_PORT` (see [.env.example](.env.example)).
+To change the port, set `STM_WEB_PORT` (see [.env.example](.env.example)). To pin a release of the published images, set `QUERYGAMI_VERSION`, for example `QUERYGAMI_VERSION=0.2.0`.
 
 ## Screenshots
 
@@ -208,6 +215,7 @@ querygami/
 │   ├── src/editor/               Monaco integration
 │   ├── src/export/               SVG, PNG, JSON exports
 │   └── tests/e2e/                Playwright
+├── deploy/             compose.yaml for the Docker Hub images
 ├── examples/           15 demo queries
 ├── docs/
 │   ├── en/               English documentation
