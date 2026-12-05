@@ -16,7 +16,7 @@ Thank you for your interest in Querygami! Bug reports, ideas, documentation fixe
 
 ### Setting up
 
-Prerequisites: Python 3.11+, Node.js 22.12+, and optionally Docker.
+Prerequisites: Python 3.11+, Node.js 22.22+ (or 24.15+), and optionally Docker.
 
 ```bash
 git clone https://github.com/brucelightyear/querygami.git
@@ -71,7 +71,7 @@ Merci de votre intérêt pour Querygami ! Signalements de bogues, idées, correc
 
 ### Installation
 
-Prérequis : Python 3.11 ou plus récent, Node.js 22.12 ou plus récent et, si vous le souhaitez, Docker.
+Prérequis : Python 3.11 ou plus récent, Node.js 22.22 (ou 24.15) ou plus récent et, si vous le souhaitez, Docker.
 
 ```bash
 git clone https://github.com/brucelightyear/querygami.git

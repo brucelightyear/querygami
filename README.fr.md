@@ -156,7 +156,7 @@ Tous les réglages sont des variables d'environnement préfixées par `STM_` :
 
 ## Développement
 
-Prérequis : Python 3.11 ou plus récent, Node.js 22.12 ou plus récent.
+Prérequis : Python 3.11 ou plus récent, Node.js 22.22 (ou 24.15) ou plus récent.
 
 ```bash
 # Backend : http://127.0.0.1:8000 (OpenAPI sur /docs)
