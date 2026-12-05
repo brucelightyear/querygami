@@ -1,0 +1,41 @@
+# Querygami from the images published on Docker Hub — no clone or build needed.
+#
+#   curl -fsSLO https://raw.githubusercontent.com/brucelightyear/querygami/main/deploy/compose.yaml
+#   docker compose up -d        → http://localhost:8080
+#
+# Optional variables (shell or .env file next to this one):
+#   QUERYGAMI_VERSION  image tag, e.g. 0.2.0 (default: latest)
+#   STM_WEB_PORT       published port (default: 8080)
+#   STM_*              analysis limits, see https://github.com/brucelightyear/querygami#configuration
+name: querygami
+
+services:
+  backend:
+    image: artificifrancis/querygami-backend:${QUERYGAMI_VERSION:-latest}
+    environment:
+      STM_MAX_SQL_BYTES: ${STM_MAX_SQL_BYTES:-100000}
+      STM_MAX_TOKENS: ${STM_MAX_TOKENS:-20000}
+      STM_MAX_NESTING_DEPTH: ${STM_MAX_NESTING_DEPTH:-64}
+      STM_MAX_NODES: ${STM_MAX_NODES:-2000}
+      STM_ANALYZE_TIMEOUT_MS: ${STM_ANALYZE_TIMEOUT_MS:-5000}
+      STM_MAX_CONCURRENT_ANALYSES: ${STM_MAX_CONCURRENT_ANALYSES:-4}
+      STM_LOG_SQL: ${STM_LOG_SQL:-false}
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+
+  frontend:
+    image: artificifrancis/querygami-frontend:${QUERYGAMI_VERSION:-latest}
+    environment:
+      STM_BACKEND_URL: http://backend:8000
+    ports:
+      - "${STM_WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped

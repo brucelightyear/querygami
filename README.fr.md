@@ -52,7 +52,14 @@ Sur la requête de l'image ci-dessus, on voit immédiatement que `lignes` est jo
 
 ## Démarrage rapide
 
-Avec Docker :
+Avec les images publiées sur [Docker Hub](https://hub.docker.com/r/artificifrancis/querygami-frontend) (`linux/amd64` et `linux/arm64`), sans cloner le dépôt :
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/brucelightyear/querygami/main/deploy/compose.yaml
+docker compose up -d
+```
+
+Ou à partir du code source :
 
 ```bash
 git clone https://github.com/brucelightyear/querygami.git
@@ -62,7 +69,7 @@ docker compose up -d --build
 
 Ouvrez ensuite <http://localhost:8080>, puis choisissez l'un des 15 exemples intégrés ou collez votre propre requête.
 
-Pour changer de port, définissez `STM_WEB_PORT` (voir [.env.example](.env.example)).
+Pour changer de port, définissez `STM_WEB_PORT` (voir [.env.example](.env.example)). Pour fixer une version des images publiées, définissez `QUERYGAMI_VERSION`, par exemple `QUERYGAMI_VERSION=0.2.0`.
 
 ## Captures d'écran
 
@@ -209,6 +216,7 @@ querygami/
 │   ├── src/editor/               intégration de Monaco
 │   ├── src/export/               exportations SVG, PNG, JSON
 │   └── tests/e2e/                Playwright
+├── deploy/             compose.yaml pour les images Docker Hub
 ├── examples/           15 requêtes de démonstration
 ├── docs/
 │   ├── en/               English documentation

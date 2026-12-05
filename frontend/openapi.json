@@ -3,7 +3,7 @@
   "info": {
     "title": "SQL Transformation Matrix API",
     "description": "Analyzes SQL queries (without executing them) and produces an intermediate relational model.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "paths": {
     "/api/v1/sql/analyze": {
