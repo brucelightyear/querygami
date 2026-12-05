@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useT } from '../../i18n/useT'
 import { NONE, useStore } from '../../state/store'
 import type { RelationalModel } from '../../types/model'
 import { computeHighlights } from '../interactions/highlight'
@@ -14,6 +15,8 @@ interface Props {
 }
 
 export function MatrixPanel({ layout, layoutError, model }: Props) {
+  const t = useT()
+  const locale = useStore((s) => s.locale)
   const mode = useStore((s) => s.mode)
   const setMode = useStore((s) => s.setMode)
   const selection = useStore((s) => s.selection)
@@ -65,12 +68,12 @@ export function MatrixPanel({ layout, layoutError, model }: Props) {
   return (
     <div ref={panelRef} className="flex flex-col h-full min-w-0 bg-[var(--bg)]" onKeyDown={onKeyDown}>
       <div className="no-print flex items-center gap-2 px-3 h-10 border-b border-[var(--border)] bg-[var(--panel)] flex-none">
-        <div role="group" aria-label="Mode d'affichage" className="flex gap-1">
+        <div role="group" aria-label={t.panel.modes} className="flex gap-1">
           {(
             [
-              ['compact', 'Compact'],
-              ['detailed', 'Détaillé'],
-              ['business', 'Métier'],
+              ['compact', t.panel.compact],
+              ['detailed', t.panel.detailed],
+              ['business', t.panel.business],
             ] as const
           ).map(([m, label]) => (
             <button key={m} className="btn" aria-pressed={mode === m} onClick={() => setMode(m)} data-testid={`mode-${m}`}>
@@ -79,15 +82,15 @@ export function MatrixPanel({ layout, layoutError, model }: Props) {
           ))}
         </div>
         <div className="flex-1" />
-        {status === 'loading' && <span className="text-[var(--muted)] text-xs" data-testid="loading">analyse…</span>}
-        <button className="btn btn-icon" onClick={zoomOut} title="Zoom arrière (-)" aria-label="Zoom arrière">−</button>
-        <button className="btn mono" onClick={reset} title="Taille réelle" data-testid="zoom-level" style={{ minWidth: 56, justifyContent: 'center' }}>
+        {status === 'loading' && <span className="text-[var(--muted)] text-xs" data-testid="loading">{t.panel.analyzing}</span>}
+        <button className="btn btn-icon" onClick={zoomOut} title={t.panel.zoomOutTitle} aria-label={t.panel.zoomOut}>−</button>
+        <button className="btn mono" onClick={reset} title={t.panel.actualSize} data-testid="zoom-level" style={{ minWidth: 56, justifyContent: 'center' }}>
           {Math.round(view.zoom * 100)} %
         </button>
-        <button className="btn btn-icon" onClick={zoomIn} title="Zoom avant (+)" aria-label="Zoom avant">+</button>
-        <button className="btn" onClick={fit} title="Ajuster à l'espace disponible (0)">Ajuster</button>
-        <button className="btn" onClick={toggleFullscreen} title="Plein écran" aria-pressed={fullscreen}>
-          {fullscreen ? 'Quitter le plein écran' : 'Plein écran'}
+        <button className="btn btn-icon" onClick={zoomIn} title={t.panel.zoomInTitle} aria-label={t.panel.zoomIn}>+</button>
+        <button className="btn" onClick={fit} title={t.panel.fitTitle}>{t.panel.fit}</button>
+        <button className="btn" onClick={toggleFullscreen} title={t.panel.fullscreen} aria-pressed={fullscreen}>
+          {fullscreen ? t.panel.exitFullscreen : t.panel.fullscreen}
         </button>
       </div>
 
@@ -109,6 +112,7 @@ export function MatrixPanel({ layout, layoutError, model }: Props) {
               layout={layout}
               model={model}
               mode={mode}
+              locale={locale}
               highlights={highlights}
               activeAttribute={selection.attribute}
               onSelect={selectCell}
@@ -120,7 +124,7 @@ export function MatrixPanel({ layout, layoutError, model }: Props) {
         )}
         {analysis && model && !analysis.ok && (
           <div className="absolute right-3 bottom-3 text-xs px-2 py-1 rounded border border-[var(--c-unsupported)] text-[var(--c-unsupported)] bg-[var(--panel)]">
-            Représentation partielle — voir les diagnostics
+            {t.panel.partial}
           </div>
         )}
       </div>
@@ -132,11 +136,12 @@ export function MatrixPanel({ layout, layoutError, model }: Props) {
 function EmptyState({ error, blocking }: { error: string | null; blocking: boolean }) {
   const status = useStore((s) => s.status)
   const networkError = useStore((s) => s.networkError)
-  let text = 'Saisissez ou collez une requête SQL : la matrice se génère automatiquement.'
-  if (status === 'loading') text = 'Analyse en cours…'
-  if (blocking) text = 'La requête ne peut pas être représentée. Consultez les diagnostics ci-dessous.'
-  if (networkError) text = `Service d'analyse injoignable : ${networkError}`
-  if (error) text = `Disposition impossible : ${error}`
+  const t = useT()
+  let text = t.panel.emptyPrompt
+  if (status === 'loading') text = t.panel.emptyLoading
+  if (blocking) text = t.panel.emptyBlocking
+  if (networkError) text = t.panel.emptyNetwork(networkError)
+  if (error) text = t.panel.emptyLayout(error)
   return (
     <div className="absolute inset-0 flex items-center justify-center p-8 text-center text-[var(--muted)]" data-testid="matrix-empty">
       <p className={error || blocking || networkError ? 'text-[var(--c-unsupported)]' : ''}>{text}</p>

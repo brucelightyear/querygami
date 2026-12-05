@@ -17,7 +17,7 @@ settings = get_settings()
 app = FastAPI(
     title="SQL Transformation Matrix API",
     version=VERSION,
-    description="Analyse des requêtes SQL (sans exécution) et production d'un modèle relationnel intermédiaire.",
+    description="Analyzes SQL queries (without executing them) and produces an intermediate relational model.",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -28,6 +28,6 @@ app.add_middleware(
 app.include_router(router)
 
 
-@app.get("/health", response_model=Health, summary="État du service")
+@app.get("/health", response_model=Health, summary="Service health")
 async def health() -> Health:
     return Health(status="ok", version=VERSION, sqlglot=sqlglot.__version__)

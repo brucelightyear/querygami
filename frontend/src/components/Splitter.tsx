@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useT } from '../i18n/useT'
 
 /** Séparateur vertical redimensionnable (souris et clavier). */
 export function Splitter({ width, onChange, min = 240, max = 1200 }: { width: number; onChange: (w: number) => void; min?: number; max?: number }) {
+  const t = useT()
   const [dragging, setDragging] = useState(false)
   const clamp = (w: number) => Math.min(Math.min(max, window.innerWidth - 360), Math.max(min, w))
   return (
@@ -9,7 +11,7 @@ export function Splitter({ width, onChange, min = 240, max = 1200 }: { width: nu
       className="splitter no-print"
       role="separator"
       aria-orientation="vertical"
-      aria-label="Redimensionner l'éditeur"
+      aria-label={t.app.resizeEditor}
       aria-valuenow={Math.round(width)}
       tabIndex={0}
       data-dragging={dragging}

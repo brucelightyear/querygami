@@ -13,6 +13,8 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
+from app.i18n import Locale
+
 MODEL_VERSION = "1.0"
 
 
@@ -186,6 +188,7 @@ class LineageEntry(Contract):
 class AnalyzeRequest(Contract):
     sql: str
     dialect: str = "postgres"
+    locale: Locale = Field(default="en", description="Language of messages and labels: en or fr.")
 
 
 class AnalyzeResponse(Contract):
@@ -198,6 +201,7 @@ class AnalyzeResponse(Contract):
 class FormatRequest(Contract):
     sql: str
     dialect: str = "postgres"
+    locale: Locale = Field(default="en", description="Language of messages: en or fr.")
 
 
 class FormatResponse(Contract):

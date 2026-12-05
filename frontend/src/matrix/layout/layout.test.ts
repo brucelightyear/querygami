@@ -96,9 +96,15 @@ describe('scénario de référence (4 tables)', () => {
 
   it('produit les colonnes attendues', () => {
     expect(layout.headers.map((h) => h.title)).toEqual([
-      'Sources', 'Jointure 1', 'Jointure 2', 'Jointure 3', 'Filtrage', 'Agrégation', 'Projection', 'Tri', 'Résultat',
+      'Sources', 'Join 1', 'Join 2', 'Join 3', 'Filter', 'Aggregation', 'Projection', 'Sort', 'Result',
     ])
     expect(layout.rows).toBe(4)
+  })
+
+  it('produit les en-têtes en français', () => {
+    expect(computeLayout(model, 'fr').headers.map((h) => h.title)).toEqual([
+      'Sources', 'Jointure 1', 'Jointure 2', 'Jointure 3', 'Filtrage', 'Agrégation', 'Projection', 'Tri', 'Résultat',
+    ])
   })
 
   it('insère des transits pour les relations en attente', () => {
@@ -112,13 +118,13 @@ describe('scénario de référence (4 tables)', () => {
 describe('alignement des colonnes', () => {
   it('CTE de longueurs différentes : opérations de même nature alignées', () => {
     expect(computeLayout(models.ex07!).headers.map((h) => h.title)).toEqual([
-      'Sources', 'Filtrage', 'Agrégation', 'Projection 1', 'Portée', 'Jointure 1', 'Jointure 2', 'Projection 2', 'Tri', 'Résultat',
+      'Sources', 'Filter', 'Aggregation', 'Projection 1', 'Scope', 'Join 1', 'Join 2', 'Projection 2', 'Sort', 'Result',
     ])
   })
 
   it('UNION ALL : branches alignées', () => {
     expect(computeLayout(models.ex08!).headers.map((h) => h.title)).toEqual([
-      'Sources', 'Filtrage', 'Projection', 'Ensembliste', 'Tri', 'Résultat',
+      'Sources', 'Filter', 'Projection', 'Set operation', 'Sort', 'Result',
     ])
   })
 })
@@ -171,7 +177,8 @@ describe('cas où la géométrie pourrait tromper', () => {
     expect(cell.rowSpan).toBe(layout.rows)
     const roles = cell.inputIds.map((id) => layout.cells.find((c) => c.id === id)!.role)
     expect(roles).toEqual(['INPUT', 'SEMI', 'ANTI'])
-    expect(layout.frames.map((f) => f.label)).toEqual([
+    expect(layout.frames.map((f) => f.label)).toEqual(['subquery (EXISTS / IN)', 'subquery (NOT EXISTS / NOT IN)'])
+    expect(computeLayout(model, 'fr').frames.map((f) => f.label)).toEqual([
       'sous-requête (EXISTS / IN)', 'sous-requête (NOT EXISTS / NOT IN)',
     ])
   })
@@ -210,7 +217,7 @@ describe('validation', () => {
   })
 
   it('détecte une case non couverte', () => {
-    expect(() => validate([cell('a', 0, 1, 0, 1)], 2, 1)).toThrow(/non couverte/)
+    expect(() => validate([cell('a', 0, 1, 0, 1)], 2, 1)).toThrow(/Uncovered slot/)
   })
 
   it('refuse un cycle', () => {
@@ -240,7 +247,7 @@ describe('contenu des cellules', () => {
 
   it('le mode métier utilise la description déterministe', () => {
     const c = cellContent(cellOf(layout, join.id), join, model, 'business')
-    expect(c.lines.map((l) => l.text).join(' ')).toContain('Associer clients (c) et commandes (o)')
+    expect(c.lines.map((l) => l.text).join(' ')).toContain('Match clients (c) with commandes (o)')
   })
 
   it('le résultat liste ses attributs sélectionnables', () => {
@@ -254,7 +261,9 @@ describe('contenu des cellules', () => {
     const l = computeLayout(m)
     const left = m.nodes.find((n) => n.label === 'LEFT JOIN')!
     const c = cellContent(cellOf(l, left.id), left, m, 'compact')
-    expect(c.lines.some((x) => x.text === '◧ préserve a')).toBe(true)
+    expect(c.lines.some((x) => x.text === '◧ preserves a')).toBe(true)
+    const fr = cellContent(cellOf(l, left.id), left, m, 'compact', 'fr')
+    expect(fr.lines.some((x) => x.text === '◧ préserve a')).toBe(true)
   })
 
   it('wrap et splitConjuncts', () => {

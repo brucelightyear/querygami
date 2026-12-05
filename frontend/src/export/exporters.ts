@@ -2,6 +2,7 @@
  * Exportations : SVG autonome (rectangles et textes, sans foreignObject), PNG (rastérisation du SVG),
  * JSON du modèle, JSON de la disposition, SQL formaté.
  */
+import { MESSAGES, type Locale } from '../i18n/messages'
 import { cellContent, detailsOf, type DisplayMode } from '../matrix/layout/content'
 import type { MatrixLayout } from '../matrix/layout/types'
 import { connectorPaths } from '../matrix/renderer/MatrixGrid'
@@ -42,7 +43,9 @@ function fit(text: string, maxWidth: number, font: string): string {
 }
 
 /** Construit un SVG autonome à partir de la grille affichée (positions réelles des cellules). */
-export function buildSvg(grid: HTMLElement, layout: MatrixLayout, model: RelationalModel, mode: DisplayMode, title: string): string {
+export function buildSvg(
+  grid: HTMLElement, layout: MatrixLayout, model: RelationalModel, mode: DisplayMode, title: string, locale: Locale = 'en',
+): string {
   const cs = getComputedStyle(grid)
   const v = (name: string) => cs.getPropertyValue(name).trim() || '#888'
   const nodes = new Map<string, ModelNode>(model.nodes.map((n) => [n.id, n]))
@@ -85,7 +88,7 @@ export function buildSvg(grid: HTMLElement, layout: MatrixLayout, model: Relatio
       continue
     }
     out.push(`<rect x="${x}" y="${y}" width="3" height="${h}" fill="${accent}"/>`)
-    const content = cellContent(cell, cell.nodeId ? nodes.get(cell.nodeId) ?? null : null, model, mode)
+    const content = cellContent(cell, cell.nodeId ? nodes.get(cell.nodeId) ?? null : null, model, mode, locale)
     const lineH = 16.5
     const total = lineH * (1 + content.lines.length)
     let ty = y + (h - total) / 2 + 12.5
@@ -140,13 +143,14 @@ export function buildSvg(grid: HTMLElement, layout: MatrixLayout, model: Relatio
   return out.join('\n')
 }
 
-export async function svgToPng(svg: string, scale = 2): Promise<Blob> {
+export async function svgToPng(svg: string, locale: Locale = 'en', scale = 2): Promise<Blob> {
+  const E = MESSAGES[locale].exporter
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
   try {
     const img = new Image()
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve()
-      img.onerror = () => reject(new Error('Rastérisation SVG impossible'))
+      img.onerror = () => reject(new Error(E.rasterError))
       img.src = url
     })
     const c = document.createElement('canvas')
@@ -155,14 +159,14 @@ export async function svgToPng(svg: string, scale = 2): Promise<Blob> {
     const ctx = c.getContext('2d')!
     ctx.scale(scale, scale)
     ctx.drawImage(img, 0, 0)
-    return await new Promise<Blob>((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG vide'))), 'image/png'))
+    return await new Promise<Blob>((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error(E.emptyPng))), 'image/png'))
   } finally {
     URL.revokeObjectURL(url)
   }
 }
 
-export function layoutJson(layout: MatrixLayout, model: RelationalModel): string {
+export function layoutJson(layout: MatrixLayout, model: RelationalModel, locale: Locale = 'en'): string {
   const nodes = new Map(model.nodes.map((n) => [n.id, n]))
-  const cells = layout.cells.map((c) => ({ ...c, details: detailsOf(c, c.nodeId ? nodes.get(c.nodeId) ?? null : null, model) }))
+  const cells = layout.cells.map((c) => ({ ...c, details: detailsOf(c, c.nodeId ? nodes.get(c.nodeId) ?? null : null, model, locale) }))
   return JSON.stringify({ version: '1.0', ...layout, cells }, null, 2)
 }

@@ -1,4 +1,4 @@
-﻿# Contexte de construction : racine du dÃ©pÃ´t.
+# Contexte de construction : racine du dÃ©pÃ´t.
 FROM node:26-alpine AS build
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./

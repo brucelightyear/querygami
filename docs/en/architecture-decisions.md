@@ -104,11 +104,11 @@ For each result attribute, the model provides three facets:
 - **Correlation**: correlation across several levels is represented in a simplified way, with a warning.
 - **Divergence**: CTE reuse is represented by a reference and a connector, never by a vertical split. No other divergence exists in the supported SQL.
 - **Windowing**: all window functions of a block are grouped into a single cell. When there are several, the cell has no overall location; the expressions remain individually located.
-- **SQLGlot messages**: only the most common error messages are translated.
+- **SQLGlot messages**: only the most common error messages are translated into French; in English, the SQLGlot message is shown as is.
 - **Lineage size**: the "rows" and "context" facets are repeated for each attribute. JSON volume therefore grows with the number of attributes times the number of joins (1.3 MB for 120 tables). nginx gzip compression limits the impact.
 - **Large matrices**: the layout of 300 sources is computed in under a second, but rendering is not virtualized. Beyond a few thousand cells, display slows down.
 - **Monaco size**: the production bundle is about 14 MB because Monaco ships all its languages. `npm audit` reports a vulnerability in `dompurify`, a Monaco dependency used to render Markdown hovers. No external data is injected into it.
-- **Language**: the user interface is in French only; strings are grouped by component.
+- **Language**: the interface is available in English and French. Interface strings live in `frontend/src/i18n/messages.ts`, typed so that both languages stay complete; backend messages (diagnostics, business descriptions, labels) are selected by the API `locale` parameter, English by default. Table and column names in the demo queries remain French.
 - **Formatting**: SQLGlot formatting may move or drop some SQL comments.
 - **Vitest under Git Bash (Windows)**: it fails (duplicated module instance); use PowerShell or cmd.
 

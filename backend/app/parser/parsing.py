@@ -15,6 +15,7 @@ from sqlglot.errors import ParseError, TokenError
 from sqlglot.tokens import Token, TokenType
 
 from app.config import Settings
+from app.i18n import DEFAULT_LOCALE, current_locale, t, use_locale
 from app.models.ir import Diagnostic, Severity, Span
 from app.parser.dialects import DIALECT_IDS
 
@@ -182,7 +183,9 @@ _TRANSLATIONS = [
 
 
 def _translate(message: str) -> str:
-    """Traduit les messages SQLGlot les plus courants ; les autres sont conservés tels quels."""
+    """Traduit en français les messages SQLGlot les plus courants ; les autres sont conservés tels quels."""
+    if current_locale() != "fr":
+        return message
     for pattern, replacement in _TRANSLATIONS:
         if pattern.match(message):
             return pattern.sub(replacement, message)
@@ -206,23 +209,25 @@ def _ast_depth(root: exp.Expression) -> int:
 
 def parse_sql(sql: str, dialect: str, settings: Settings) -> ParsedSql:
     if dialect not in DIALECT_IDS:
-        raise AnalysisRejected([_err("DIALECT_UNKNOWN", f"Dialecte inconnu : {dialect}")])
+        raise AnalysisRejected([_err("DIALECT_UNKNOWN", t(f"Dialecte inconnu : {dialect}", f"Unknown dialect: {dialect}"))])
     if len(sql.encode("utf-8")) > settings.max_sql_bytes:
         raise AnalysisRejected(
-            [_err("SQL_TOO_LARGE", f"La requête dépasse la taille maximale ({settings.max_sql_bytes} octets).")]
+            [_err("SQL_TOO_LARGE", t(f"La requête dépasse la taille maximale ({settings.max_sql_bytes} octets).",
+                                    f"The query exceeds the maximum size ({settings.max_sql_bytes} bytes)."))]
         )
     if not sql.strip():
-        raise AnalysisRejected([Diagnostic(code="SQL_EMPTY", severity=Severity.INFO, message="Aucune requête à analyser.")])
+        raise AnalysisRejected([Diagnostic(code="SQL_EMPTY", severity=Severity.INFO, message=t("Aucune requête à analyser.", "No query to analyze."))])
 
     dialect_obj = sqlglot.Dialect.get_or_raise(dialect)
     try:
         tokens = dialect_obj.tokenize(sql)
     except TokenError as e:
-        raise AnalysisRejected([_err("SQL_TOKEN_ERROR", f"Erreur lexicale : {e}")]) from None
+        raise AnalysisRejected([_err("SQL_TOKEN_ERROR", t(f"Erreur lexicale : {e}", f"Lexical error: {e}"))]) from None
 
     locator = Locator(sql, tokens)
     if len(tokens) > settings.max_tokens:
-        raise AnalysisRejected([_err("SQL_TOO_COMPLEX", f"La requête dépasse le nombre maximal de jetons ({settings.max_tokens}).")])
+        raise AnalysisRejected([_err("SQL_TOO_COMPLEX", t(f"La requête dépasse le nombre maximal de jetons ({settings.max_tokens}).",
+                                                         f"The query exceeds the maximum number of tokens ({settings.max_tokens})."))])
 
     depth = 0
     for tok in tokens:
@@ -233,7 +238,8 @@ def parse_sql(sql: str, dialect: str, settings: Settings) -> ParsedSql:
                     [
                         _err(
                             "SQL_TOO_DEEP",
-                            f"Imbrication de parenthèses trop profonde (maximum {settings.max_nesting_depth}).",
+                            t(f"Imbrication de parenthèses trop profonde (maximum {settings.max_nesting_depth}).",
+                              f"Parentheses nested too deeply (maximum {settings.max_nesting_depth})."),
                             locator.span_from_line_col(tok.line, tok.col, 1),
                         )
                     ]
@@ -249,22 +255,25 @@ def parse_sql(sql: str, dialect: str, settings: Settings) -> ParsedSql:
             highlight = detail.get("highlight") or ""
             span = locator.span_from_line_col(detail.get("line") or 0, detail.get("col") or 0, len(highlight))
             description = _translate(detail.get("description") or str(e))
-            near = f" (près de « {highlight} », ligne {detail.get('line')})" if highlight else ""
-            diags.append(_err("SQL_SYNTAX_ERROR", f"Erreur de syntaxe : {description}{near}", span))
-        raise AnalysisRejected(diags or [_err("SQL_SYNTAX_ERROR", f"Erreur de syntaxe : {e}")]) from None
+            near = t(f" (près de « {highlight} », ligne {detail.get('line')})",
+                     f" (near “{highlight}”, line {detail.get('line')})") if highlight else ""
+            diags.append(_err("SQL_SYNTAX_ERROR", t(f"Erreur de syntaxe : {description}{near}", f"Syntax error: {description}{near}"), span))
+        raise AnalysisRejected(diags or [_err("SQL_SYNTAX_ERROR", t(f"Erreur de syntaxe : {e}", f"Syntax error: {e}"))]) from None
     except RecursionError:
-        raise AnalysisRejected([_err("SQL_TOO_DEEP", "Requête trop profondément imbriquée.")]) from None
+        raise AnalysisRejected([_err("SQL_TOO_DEEP", t("Requête trop profondément imbriquée.", "Query nested too deeply."))]) from None
 
     for statement in statements:
         if _ast_depth(statement) > settings.max_ast_depth:
-            raise AnalysisRejected([_err("SQL_TOO_DEEP", f"Arbre syntaxique trop profond (maximum {settings.max_ast_depth}).")])
+            raise AnalysisRejected([_err("SQL_TOO_DEEP", t(f"Arbre syntaxique trop profond (maximum {settings.max_ast_depth}).",
+                                                         f"Syntax tree too deep (maximum {settings.max_ast_depth})."))])
 
     if not statements:
-        raise AnalysisRejected([Diagnostic(code="SQL_EMPTY", severity=Severity.INFO, message="Aucune instruction SQL trouvée.")])
+        raise AnalysisRejected([Diagnostic(code="SQL_EMPTY", severity=Severity.INFO, message=t("Aucune instruction SQL trouvée.", "No SQL statement found."))])
 
     return ParsedSql(sql=sql, dialect=dialect, statements=statements, tokens=tokens, locator=locator)
 
 
-def format_sql(sql: str, dialect: str, settings: Settings) -> str:
-    parsed = parse_sql(sql, dialect, settings)
+def format_sql(sql: str, dialect: str, settings: Settings, locale: str = DEFAULT_LOCALE) -> str:
+    with use_locale(locale):
+        parsed = parse_sql(sql, dialect, settings)
     return ";\n\n".join(s.sql(dialect=dialect, pretty=True) for s in parsed.statements) + ";\n"

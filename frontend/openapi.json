@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SQL Transformation Matrix API",
-    "description": "Analyse des requêtes SQL (sans exécution) et production d'un modèle relationnel intermédiaire.",
+    "description": "Analyzes SQL queries (without executing them) and produces an intermediate relational model.",
     "version": "0.1.0"
   },
   "paths": {
     "/api/v1/sql/analyze": {
       "post": {
-        "summary": "Analyser une requête SQL et produire le modèle relationnel intermédiaire",
+        "summary": "Analyze a SQL query and produce the intermediate relational model",
         "operationId": "analyze_sql_api_v1_sql_analyze_post",
         "requestBody": {
           "content": {
@@ -46,7 +46,7 @@
     },
     "/api/v1/sql/format": {
       "post": {
-        "summary": "Formater une requête SQL",
+        "summary": "Format a SQL query",
         "operationId": "format_endpoint_api_v1_sql_format_post",
         "requestBody": {
           "content": {
@@ -84,7 +84,7 @@
     },
     "/api/v1/dialects": {
       "get": {
-        "summary": "Dialectes SQL disponibles",
+        "summary": "Available SQL dialects",
         "operationId": "dialects_api_v1_dialects_get",
         "responses": {
           "200": {
@@ -106,19 +106,47 @@
     },
     "/api/v1/examples": {
       "get": {
-        "summary": "Requêtes de démonstration",
+        "summary": "Demo queries",
         "operationId": "examples_api_v1_examples_get",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "en",
+                "fr"
+              ],
+              "type": "string",
+              "description": "Language of titles and descriptions: en or fr.",
+              "default": "en",
+              "title": "Locale"
+            },
+            "description": "Language of titles and descriptions: en or fr."
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/Example"
                   },
-                  "type": "array",
                   "title": "Response Examples Api V1 Examples Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -128,7 +156,7 @@
     },
     "/health": {
       "get": {
-        "summary": "État du service",
+        "summary": "Service health",
         "operationId": "health_health_get",
         "responses": {
           "200": {
@@ -183,6 +211,16 @@
             "type": "string",
             "title": "Dialect",
             "default": "postgres"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr"
+            ],
+            "title": "Locale",
+            "description": "Language of messages and labels: en or fr.",
+            "default": "en"
           }
         },
         "type": "object",
@@ -513,6 +551,16 @@
             "type": "string",
             "title": "Dialect",
             "default": "postgres"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr"
+            ],
+            "title": "Locale",
+            "description": "Language of messages: en or fr.",
+            "default": "en"
           }
         },
         "type": "object",

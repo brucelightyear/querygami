@@ -19,6 +19,7 @@ from sqlglot import exp
 from sqlglot.tokens import TokenType
 
 from app.config import Settings
+from app.i18n import t
 from app.models.ir import (
     AmbiguousReference,
     AttributeRef,
@@ -79,8 +80,12 @@ _SELECT_HANDLED = {
     "expressions", "from_", "joins", "where", "group", "having", "qualify", "order",
     "limit", "offset", "distinct", "with_", "windows", "hint", "kind",
 }
-_SELECT_INFO_ONLY = {"locks": "Clause de verrouillage ignorée (sans effet sur le plan logique).",
-                     "options": "Options de requête ignorées (sans effet sur le plan logique)."}
+_SELECT_INFO_ONLY = {
+    "locks": ("Clause de verrouillage ignorée (sans effet sur le plan logique).",
+              "Locking clause ignored (no effect on the logical plan)."),
+    "options": ("Options de requête ignorées (sans effet sur le plan logique).",
+                "Query options ignored (no effect on the logical plan)."),
+}
 _SETOP_HANDLED = {"this", "expression", "distinct", "order", "limit", "offset", "with_"}
 
 
@@ -203,7 +208,8 @@ class ModelBuilder:
         if len(self.nodes) > self.settings.max_nodes:
             raise AnalysisRejected(
                 [Diagnostic(code="SQL_TOO_COMPLEX", severity=Severity.ERROR,
-                            message=f"La requête produit plus de {self.settings.max_nodes} opérateurs.")]
+                            message=t(f"La requête produit plus de {self.settings.max_nodes} opérateurs.",
+                                      f"The query produces more than {self.settings.max_nodes} operators."))]
             )
         return node
 
@@ -216,8 +222,10 @@ class ModelBuilder:
             span=span,
         )
         self.diag("UNSUPPORTED_CONSTRUCT", severity,
-                  f"Construction non prise en charge : {construct}. Elle est représentée par une cellule rouge ; "
-                  "le reste de la requête est conservé.", span, node.id)
+                  t(f"Construction non prise en charge : {construct}. Elle est représentée par une cellule rouge ; "
+                    "le reste de la requête est conservé.",
+                    f"Unsupported construct: {construct}. It is shown as a red cell; the rest of the query is kept."),
+                  span, node.id)
         return node
 
     # ------------------------------------------------------------------ point d'entrée
@@ -226,7 +234,8 @@ class ModelBuilder:
         statements = self.parsed.statements
         if len(statements) > 1:
             self.diag("MULTIPLE_STATEMENTS", Severity.INFO,
-                      f"{len(statements)} instructions détectées : seule la première est représentée.")
+                      t(f"{len(statements)} instructions détectées : seule la première est représentée.",
+                        f"{len(statements)} statements found: only the first one is represented."))
         stmt = statements[0]
         root_scope = self.new_scope(ScopeKind.ROOT, None, None)
 
@@ -243,15 +252,17 @@ class ModelBuilder:
         if query is None:
             kind = type(stmt).__name__.upper()
             self.diag("UNSUPPORTED_STATEMENT", Severity.ERROR,
-                      f"Instruction non prise en charge : {kind}. Seules les requêtes SELECT (et leurs combinaisons) "
-                      "sont représentées dans cette version.", self.loc.span(stmt))
+                      t(f"Instruction non prise en charge : {kind}. Seules les requêtes SELECT (et leurs combinaisons) "
+                        "sont représentées dans cette version.",
+                        f"Unsupported statement: {kind}. Only SELECT queries (and their combinations) "
+                        "are represented in this version."), self.loc.span(stmt))
             return None, [], self.diagnostics
 
         plan = self.build_query(query, root_scope, None)
         chain = self._tail_chain(plan.root)
         producer = self.node_index[chain[-1]]
         result = self.add_node(
-            NodeType.RESULT, "RÉSULTAT", root_scope, [(plan.root, EdgeKind.DATA, EdgeRole.INPUT)],
+            NodeType.RESULT, t("RÉSULTAT", "RESULT"), root_scope, [(plan.root, EdgeKind.DATA, EdgeRole.INPUT)],
             output_attributes=[a.model_copy() for a in producer.output_attributes] or self._result_attributes(plan),
         )
         final = result.id
@@ -259,13 +270,15 @@ class ModelBuilder:
             sink = self.unsupported(sink_label.strip(), stmt.this, root_scope,
                                     [(result.id, EdgeKind.DATA, EdgeRole.INPUT)])
             self.diag("PARTIAL_STATEMENT", Severity.WARNING,
-                      "Seule la partie SELECT de l'instruction est représentée ; l'écriture des données ne l'est pas.",
+                      t("Seule la partie SELECT de l'instruction est représentée ; l'écriture des données ne l'est pas.",
+                        "Only the SELECT part of the statement is represented; the data write is not."),
                       node_id=sink.id)
             final = sink.id
 
         for cte in self.all_ctes:
             if cte.references == 0:
-                self.diag("CTE_UNUSED", Severity.INFO, f"La CTE « {cte.name} » n'est pas utilisée ; elle n'est pas représentée.",
+                self.diag("CTE_UNUSED", Severity.INFO, t(f"La CTE « {cte.name} » n'est pas utilisée ; elle n'est pas représentée.",
+                            f"CTE “{cte.name}” is not used; it is not represented."),
                           self.loc.span(cte.expression.args.get("alias")))
 
         lineage = self._lineage(plan, result.id)
@@ -330,7 +343,7 @@ class ModelBuilder:
             return cte.plan
         cte.scope_id = self.new_scope(ScopeKind.CTE, cte.name, cte.scope_parent)
         if cte.recursive:
-            node = self.unsupported(f"CTE récursive {cte.name}", cte.expression, cte.scope_id)
+            node = self.unsupported(t(f"CTE récursive {cte.name}", f"recursive CTE {cte.name}"), cte.expression, cte.scope_id)
             cte.plan = QueryPlan(root=node.id, columns=[], has_star=True)
             return cte.plan
         saved = self.cte_stack
@@ -366,7 +379,7 @@ class ModelBuilder:
             if alias_expr is not None and alias_expr.columns:
                 plan = self._rename(plan, [c.name for c in alias_expr.columns])
             node = self.add_node(
-                NodeType.SUBQUERY, src.alias or "(sous-requête)", scope,
+                NodeType.SUBQUERY, src.alias or t("(sous-requête)", "(subquery)"), scope,
                 [(plan.root, EdgeKind.DATA, EdgeRole.INPUT)], alias=src.alias or None,
                 parameters={"scope": sub_scope},
                 output_attributes=[OutputAttribute(name=c.name, expression=c.name, kind="COLUMN") for c in plan.columns],
@@ -385,7 +398,7 @@ class ModelBuilder:
         else:
             construct = {exp.Lateral: "LATERAL", exp.Unnest: "UNNEST"}.get(type(src), f"source {type(src).__name__}")
             if isinstance(src, exp.Table):
-                construct = "fonction table"
+                construct = t("fonction table", "table function")
             node = self.unsupported(construct, src, scope)
             source = Source(alias=alias or node.id, kind="unsupported", node_id=node.id)
 
@@ -439,16 +452,19 @@ class ModelBuilder:
             if pc is not None:
                 o.merge(pc.value)
             else:
-                reason = (f"la colonne provient d'un SELECT * dans « {src.alias} » ; son origine dépend du schéma"
-                          if src.plan.has_star else f"colonne introuvable dans « {src.alias} »")
+                reason = (t(f"la colonne provient d'un SELECT * dans « {src.alias} » ; son origine dépend du schéma",
+                            f"the column comes from a SELECT * in “{src.alias}”; its origin depends on the schema")
+                          if src.plan.has_star else
+                          t(f"colonne introuvable dans « {src.alias} »", f"column not found in “{src.alias}”"))
                 o.ambiguities.append(AmbiguousReference(reference=reference, candidates=[src.alias], reason=reason))
                 if not src.plan.has_star:
                     self.diag("COLUMN_NOT_FOUND", Severity.WARNING,
-                              f"La colonne « {column} » n'existe pas dans « {src.alias} ».")
+                              t(f"La colonne « {column} » n'existe pas dans « {src.alias} ».",
+                                f"Column “{column}” does not exist in “{src.alias}”."))
             return o, AttributeRef(reference=reference, table=src.table or src.alias, column=column)
         if src.kind == "unsupported":
             o.ambiguities.append(AmbiguousReference(reference=reference, candidates=[src.alias],
-                                                    reason="la source n'est pas prise en charge"))
+                                                    reason=t("la source n'est pas prise en charge", "the source is not supported")))
         return o, AttributeRef(reference=reference, table=src.alias, column=column)
 
     def resolve_column(self, col: exp.Column, ctx: Ctx, allow_alias: bool = False) -> tuple[Origins, AttributeRef]:
@@ -472,10 +488,11 @@ class ModelBuilder:
                     return o, ref
                 current = current.parent
                 depth += 1
-            self.diag("UNKNOWN_RELATION", Severity.WARNING, f"Relation inconnue dans la référence « {reference} ».",
+            self.diag("UNKNOWN_RELATION", Severity.WARNING, t(f"Relation inconnue dans la référence « {reference} ».",
+                        f"Unknown relation in reference “{reference}”."),
                       self.loc.span(col))
             o = Origins()
-            o.ambiguities.append(AmbiguousReference(reference=reference, candidates=[], reason="relation inconnue"))
+            o.ambiguities.append(AmbiguousReference(reference=reference, candidates=[], reason=t("relation inconnue", "unknown relation")))
             return o, AttributeRef(reference=reference, column=name, ambiguous=True)
 
         # Alias de projection (ORDER BY, GROUP BY, HAVING, QUALIFY)
@@ -501,7 +518,8 @@ class ModelBuilder:
                         o.nodes.add(s.node_id)
                     o.ambiguities.append(AmbiguousReference(
                         reference=reference, candidates=candidates,
-                        reason="colonne non qualifiée et plusieurs relations possibles sans schéma"))
+                        reason=t("colonne non qualifiée et plusieurs relations possibles sans schéma",
+                                 "unqualified column and several possible relations without a schema")))
                     return o, AttributeRef(reference=reference, column=name, ambiguous=True,
                                            candidates=[self._source_label(s) for s in known + unknown])
                 else:
@@ -517,9 +535,9 @@ class ModelBuilder:
 
         o = Origins()
         if not ctx.sources and ctx.parent is None:
-            reason = "aucune relation dans la portée"
+            reason = t("aucune relation dans la portée", "no relation in scope")
         else:
-            reason = "colonne introuvable dans les relations connues"
+            reason = t("colonne introuvable dans les relations connues", "column not found in the known relations")
         o.ambiguities.append(AmbiguousReference(reference=reference, candidates=[], reason=reason))
         return o, AttributeRef(reference=reference, column=name, ambiguous=True)
 
@@ -549,7 +567,8 @@ class ModelBuilder:
             else:
                 o.ambiguities.append(AmbiguousReference(
                     reference=reference, candidates=[self._source_label(s)],
-                    reason=f"les colonnes de « {self._source_label(s)} » dépendent du schéma de la base"))
+                    reason=t(f"les colonnes de « {self._source_label(s)} » dépendent du schéma de la base",
+                             f"the columns of “{self._source_label(s)}” depend on the database schema")))
         return o, AttributeRef(reference=reference, table=qualifier or None, column="*")
 
     def expression_origins(self, e: exp.Expression, ctx: Ctx, allow_alias: bool = False) -> tuple[Origins, list[AttributeRef]]:
@@ -597,7 +616,7 @@ class ModelBuilder:
             sub_ctx_parent = ctx
             plan = self.build_query(query, sub_scope, sub_ctx_parent)
             inputs.append((plan.root, EdgeKind.PREDICATE, role))
-            kind = {"SEMI": "EXISTS / IN", "ANTI": "NOT EXISTS / NOT IN", "SCALAR": "SCALAIRE"}[role.value]
+            kind = {"SEMI": "EXISTS / IN", "ANTI": "NOT EXISTS / NOT IN", "SCALAR": t("SCALAIRE", "SCALAR")}[role.value]
             if isinstance(holder, exp.Exists):
                 kind = "NOT EXISTS" if role == EdgeRole.ANTI else "EXISTS"
             elif isinstance(holder, exp.In):
@@ -608,11 +627,14 @@ class ModelBuilder:
             if plan.correlated:
                 outer_refs = [r for r in plan.correlated if r not in ctx.correlated]
                 self.diag("CORRELATED_SUBQUERY", Severity.INFO,
-                          f"Sous-requête corrélée ({', '.join(plan.correlated)}) : elle est représentée comme une "
-                          "convergence ; la corrélation est détaillée dans l'inspection.", self.loc.span(holder))
+                          t(f"Sous-requête corrélée ({', '.join(plan.correlated)}) : elle est représentée comme une "
+                            "convergence ; la corrélation est détaillée dans l'inspection.",
+                            f"Correlated subquery ({', '.join(plan.correlated)}): it is shown as a convergence; "
+                            "the correlation is detailed in the inspection panel."), self.loc.span(holder))
                 if any(r in ctx.correlated for r in plan.correlated) or outer_refs != plan.correlated:
                     self.diag("COMPLEX_CORRELATION", Severity.WARNING,
-                              "Corrélation sur plusieurs niveaux : la représentation est simplifiée.", self.loc.span(holder))
+                              t("Corrélation sur plusieurs niveaux : la représentation est simplifiée.",
+                                "Correlation across several levels: the representation is simplified."), self.loc.span(holder))
             plans.append(plan)
         return inputs, infos, plans
 
@@ -627,7 +649,7 @@ class ModelBuilder:
             if value in (None, [], False) or key in _SELECT_HANDLED:
                 continue
             if key in _SELECT_INFO_ONLY:
-                self.diag("IGNORED_CLAUSE", Severity.INFO, _SELECT_INFO_ONLY[key])
+                self.diag("IGNORED_CLAUSE", Severity.INFO, t(*_SELECT_INFO_ONLY[key]))
 
         # Sources
         from_ = sel.args.get("from_")
@@ -636,7 +658,7 @@ class ModelBuilder:
             ctx.sources.append(first)
             current = first.node_id
         else:
-            node = self.add_node(NodeType.VALUES, "(ligne unique)", scope, parameters={"implicit": True, "rows": 1})
+            node = self.add_node(NodeType.VALUES, t("(ligne unique)", "(single row)"), scope, parameters={"implicit": True, "rows": 1})
             current = node.id
 
         # Jointures
@@ -747,7 +769,7 @@ class ModelBuilder:
         left_aliases = [s.alias for s in ctx.sources]
         right = self.build_source(join.this, scope, ctx)
         if isinstance(join.this, exp.Lateral):
-            self.diag("LATERAL", Severity.WARNING, "LATERAL n'est pas pris en charge.")
+            self.diag("LATERAL", Severity.WARNING, t("LATERAL n'est pas pris en charge.", "LATERAL is not supported."))
         side = (join.side or "").upper()
         kind = (join.kind or "").upper()
         method = (join.method or "").upper()
@@ -795,7 +817,8 @@ class ModelBuilder:
             exprs.append(ExpressionItem(role="condition", sql=cond_sql))
         if method == "NATURAL":
             self.diag("NATURAL_JOIN", Severity.INFO,
-                      "NATURAL JOIN : les colonnes de jointure dépendent du schéma et ne peuvent pas être déterminées.")
+                      t("NATURAL JOIN : les colonnes de jointure dépendent du schéma et ne peuvent pas être déterminées.",
+                        "NATURAL JOIN: the join columns depend on the schema and cannot be determined."))
         node = self.add_node(
             NodeType.JOIN, label, scope,
             [(current, EdgeKind.DATA, EdgeRole.LEFT), (right.node_id, EdgeKind.DATA, EdgeRole.RIGHT)],
@@ -855,9 +878,12 @@ class ModelBuilder:
                 node.parameters["nullRejecting"] = [{"condition": c, "relation": a, "join": j} for c, a, j in rejects]
                 for c, a, j in rejects:
                     self.diag("OUTER_JOIN_NULL_REJECTED", Severity.WARNING,
-                              f"La condition « {c} » porte sur « {a} », côté non préservé de la jointure externe "
-                              f"{self.node_index[j].label} : les lignes complétées par NULL sont éliminées et la "
-                              "jointure se comporte comme une jointure interne.", node.span, node.id)
+                              t(f"La condition « {c} » porte sur « {a} », côté non préservé de la jointure externe "
+                                f"{self.node_index[j].label} : les lignes complétées par NULL sont éliminées et la "
+                                "jointure se comporte comme une jointure interne.",
+                                f"Condition “{c}” applies to “{a}”, on the non-preserved side of outer join "
+                                f"{self.node_index[j].label}: the NULL-extended rows are removed and the join "
+                                "behaves like an inner join."), node.span, node.id)
         return node.id
 
     def _build_aggregate(self, sel, group, aggregates, projections, current, scope, ctx, context):
@@ -885,7 +911,7 @@ class ModelBuilder:
             agg_items.append(ExpressionItem(role="aggregate", sql=self.sql(a), alias=alias, span=self.loc.span(a)))
         span = self.loc.span(group, leading=(TokenType.GROUP_BY,)) if group is not None else None
         node = self.add_node(
-            NodeType.AGGREGATE, "GROUP BY" if keys else "AGRÉGATION", scope, [(current, EdgeKind.DATA, EdgeRole.INPUT)],
+            NodeType.AGGREGATE, "GROUP BY" if keys else t("AGRÉGATION", "AGGREGATION"), scope, [(current, EdgeKind.DATA, EdgeRole.INPUT)],
             parameters={"groupBy": [i.sql for i in key_items], "aggregates": [
                 {"expression": i.sql, "alias": i.alias} for i in agg_items], "modifiers": modifiers},
             expressions=key_items + agg_items, attributes_used=attrs, span=span,
@@ -922,7 +948,7 @@ class ModelBuilder:
                               "frame": frame, "window": ref_name, "alias": alias, "expression": self.sql(w)})
             items.append(ExpressionItem(role="window", sql=self.sql(w), alias=alias, span=self.loc.span(w)))
         node = self.add_node(
-            NodeType.WINDOW, "FENÊTRAGE", scope, [(current, EdgeKind.DATA, EdgeRole.INPUT)],
+            NodeType.WINDOW, t("FENÊTRAGE", "WINDOW"), scope, [(current, EdgeKind.DATA, EdgeRole.INPUT)],
             parameters={"functions": functions}, expressions=items, attributes_used=attrs,
             span=items[0].span if len(items) == 1 else None,
         )
@@ -1092,11 +1118,14 @@ class ModelBuilder:
         for key, value in q.args.items():
             if value not in (None, [], False) and key not in _SETOP_HANDLED:
                 self.diag("UNSUPPORTED_MODIFIER", Severity.WARNING,
-                          f"Modificateur d'opération ensembliste non pris en charge : {key}.", self.loc.span(q))
+                          t(f"Modificateur d'opération ensembliste non pris en charge : {key}.",
+                            f"Unsupported set operation modifier: {key}."), self.loc.span(q))
         if not left.has_star and not right.has_star and len(left.columns) != len(right.columns):
             self.diag("SETOP_ARITY", Severity.ERROR,
-                      f"{label} : les deux branches n'ont pas le même nombre de colonnes "
-                      f"({len(left.columns)} et {len(right.columns)}).")
+                      t(f"{label} : les deux branches n'ont pas le même nombre de colonnes "
+                        f"({len(left.columns)} et {len(right.columns)}).",
+                        f"{label}: the two branches do not have the same number of columns "
+                        f"({len(left.columns)} and {len(right.columns)})."))
         columns = []
         for i, lc in enumerate(left.columns):
             v = lc.value.copy()

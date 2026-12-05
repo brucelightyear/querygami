@@ -33,7 +33,7 @@ Querygami (internal name: **SQL Transformation Matrix**, STM) borrows the layout
 For the query in the image above, you can see at a glance that `lignes` joins after `clients` and `commandes` are combined, and that `produits` comes in last. No arrows needed.
 
 > [!NOTE]
-> The user interface is currently in **French** (labels such as *Jointure*, *Filtrage*, *Résultat*). The [visual grammar](docs/en/visual-grammar.md) translates every label, and an English interface is on the [roadmap](#roadmap).
+> The interface is available in **English** and **French**. It follows your browser language and can be switched from the top bar. The demo queries use a small French sample schema (`clients` = customers, `commandes` = orders, `lignes` = order lines, `produits` = products).
 
 ## Features
 
@@ -47,6 +47,7 @@ For the query in the image above, you can see at a glance that `lignes` joins af
 - **Exports**: self-contained SVG, PNG, JSON of the relational model, JSON of the layout, formatted SQL, print.
 - **Nine dialects** through SQLGlot: PostgreSQL, SQL Server / T-SQL, MySQL, SQLite, Oracle, Snowflake, BigQuery, Spark SQL, DuckDB.
 - **Safe by design**: SQL is **never executed**, never logged by default, never sent to a third party. Everything runs locally, with no external CDN.
+- **English and French interface**: labels, diagnostics and business descriptions in both languages, chosen from the browser language.
 - **Light and dark themes**, keyboard navigation, and colors always doubled by glyphs and labels.
 
 ## Quick start
@@ -122,13 +123,13 @@ The backend exposes a small REST API, documented in OpenAPI at `/docs`:
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `POST` | `/api/v1/sql/analyze` | `{ "sql": "...", "dialect": "postgres" }` → relational model, edges, lineage, diagnostics, source spans |
+| `POST` | `/api/v1/sql/analyze` | `{ "sql": "...", "dialect": "postgres", "locale": "en" }` → relational model, edges, lineage, diagnostics, source spans |
 | `POST` | `/api/v1/sql/format` | Pretty-print SQL in the given dialect |
 | `GET` | `/api/v1/dialects` | Available dialects |
-| `GET` | `/api/v1/examples` | Built-in demo queries |
+| `GET` | `/api/v1/examples?locale=en` | Built-in demo queries |
 | `GET` | `/health` | Service status |
 
-An invalid query is an expected result, not a server error: the response is `200` with `ok: false` and located diagnostics.
+An invalid query is an expected result, not a server error: the response is `200` with `ok: false` and located diagnostics. The optional `locale` (`en` by default, or `fr`) sets the language of diagnostics, labels and business descriptions.
 
 ```bash
 curl -s localhost:8080/api/v1/sql/analyze \
@@ -188,7 +189,7 @@ On Windows, run Vitest from PowerShell or cmd, not Git Bash (see [known limitati
 | `backend/scripts/export_fixtures.py` | Regenerate the models used by the layout tests |
 | `backend/scripts/dump_examples.py` | Print the relational model of every example |
 | `frontend/scripts/screenshots.mjs` | Screenshot every example for visual review |
-| `frontend/scripts/readme-assets.mjs` | Regenerate the images of this README |
+| `frontend/scripts/readme-assets.mjs [url] [en\|fr]` | Regenerate the images of the README in one language |
 
 ## Project structure
 
@@ -228,7 +229,6 @@ querygami/
 
 Ideas for future versions, roughly in order of priority:
 
-- [ ] English user interface (internationalization)
 - [ ] Optional schema import, to resolve unqualified columns and `SELECT *`
 - [ ] Virtualized rendering for very large matrices
 - [ ] Recursive CTEs and `LATERAL`

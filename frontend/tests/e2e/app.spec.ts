@@ -23,7 +23,14 @@ async function typeSql(page: Page, sql: string) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.clear())
+  // Les scénarios historiques sont écrits en français ; la langue anglaise a ses propres tests plus bas.
+  // Au premier chargement seulement : un rechargement conserve les préférences de l'utilisateur.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('stm.e2e')) return
+    sessionStorage.setItem('stm.e2e', '1')
+    localStorage.clear()
+    localStorage.setItem('stm.locale', 'fr')
+  })
   await page.goto('/')
   await expect(page.locator('[data-testid="example-select"] option')).toHaveCount(16)
   await expect(page.locator('[data-testid="matrix-grid"]')).toBeVisible()
@@ -159,4 +166,65 @@ test('masquer l\'éditeur agrandit la matrice', async ({ page }) => {
   const after = (await page.locator('[data-testid="matrix-viewport"]').boundingBox())!.width
   expect(after).toBeGreaterThan(before + 300)
   expect(after / 1600).toBeGreaterThan(0.6)
+})
+
+test.describe('interface anglaise', () => {
+  test("changer de langue traduit toute l'interface et la mémorise", async ({ page }) => {
+    await loadExample(page, '04')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await page.selectOption('[data-testid="locale-select"]', 'en')
+    await settled(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('.stm-header')).toHaveText([
+      'Sources', 'Join 1', 'Join 2', 'Join 3', 'Filter', 'Aggregation', 'Projection', 'Sort', 'Result',
+    ])
+    await expect(page.locator('[data-testid="visualize"]')).toHaveText('Visualize')
+    await expect(page.locator('[data-testid="example-select"] option[value="04"]')).toHaveText('04. Successive joins (4 tables)')
+    await expect(page.locator('[data-category="result"]')).toContainText('RESULT')
+    await expect(page.locator('[data-testid="inspector-summary"]')).toContainText('4 sources, 3 joins, 1 filter')
+
+    // Libellés produits par le backend : mode métier
+    await page.click('[data-testid="mode-business"]')
+    await expect(cell(page, 'filter_1')).toContainText('Keep rows where o.statut')
+    await page.click('[data-testid="mode-compact"]')
+
+    // Inspection d'une cellule
+    await cell(page, 'join_2').click()
+    await expect(page.locator('[data-testid="inspector-cell"]')).toContainText('Join condition')
+    await page.keyboard.press('Escape')
+
+    // Diagnostics
+    await loadExample(page, '14')
+    await expect(page.locator('[data-testid="matrix-empty"]')).toContainText('cannot be represented')
+    await expect(page.locator('[data-testid="diagnostics"]').first()).toContainText('Syntax error')
+
+    // Préférence mémorisée
+    expect(await page.evaluate(() => localStorage.getItem('stm.locale'))).toBe('en')
+    await page.reload()
+    await expect(page.locator('[data-testid="locale-select"]')).toHaveValue('en')
+    await expect(page.locator('[data-testid="visualize"]')).toHaveText('Visualize')
+  })
+
+  test.describe('sans préférence enregistrée', () => {
+    test.use({ locale: 'en-US' })
+    test("un navigateur anglophone obtient l'anglais", async ({ page }) => {
+      await page.addInitScript(() => localStorage.removeItem('stm.locale'))
+      await page.goto('/')
+      await settled(page)
+      await expect(page.locator('[data-testid="locale-select"]')).toHaveValue('en')
+      await expect(page.locator('.stm-header').first()).toHaveText('Sources')
+      await expect(page.locator('.stm-header').nth(1)).toHaveText('Join 1')
+    })
+  })
+
+  test.describe('sans préférence enregistrée, navigateur francophone', () => {
+    test.use({ locale: 'fr-CA' })
+    test('un navigateur francophone obtient le français', async ({ page }) => {
+      await page.addInitScript(() => localStorage.removeItem('stm.locale'))
+      await page.goto('/')
+      await settled(page)
+      await expect(page.locator('[data-testid="locale-select"]')).toHaveValue('fr')
+      await expect(page.locator('.stm-header').nth(1)).toHaveText('Jointure 1')
+    })
+  })
 })

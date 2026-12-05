@@ -1,10 +1,10 @@
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { MESSAGES, type Locale, type Messages } from '../../i18n/messages'
 import type { ModelNode, RelationalModel } from '../../types/model'
 import type { Highlight } from '../interactions/highlight'
 import { cellContent, type CellContent, type DisplayMode } from '../layout/content'
 import type { MatrixCell, MatrixLayout } from '../layout/types'
 
-const TAG: Partial<Record<Highlight, string>> = { value: 'valeur', filter: 'lignes', context: 'contexte' }
 const TAG_COLOR: Partial<Record<Highlight, string>> = {
   value: 'var(--lineage-value)',
   filter: 'var(--lineage-filter)',
@@ -16,11 +16,12 @@ interface CellProps {
   content: CellContent
   highlight?: Highlight
   activeAttribute: string | null
+  strings: Messages['grid']
   onSelect: (id: string) => void
   onAttribute: (name: string) => void
 }
 
-const Cell = memo(function Cell({ cell, content, highlight, activeAttribute, onSelect, onAttribute }: CellProps) {
+const Cell = memo(function Cell({ cell, content, highlight, activeAttribute, strings, onSelect, onAttribute }: CellProps) {
   const style = {
     gridRow: `${cell.rowStart + 2} / span ${cell.rowSpan}`,
     gridColumn: `${cell.columnStart + 1} / span ${cell.columnSpan}`,
@@ -30,7 +31,7 @@ const Cell = memo(function Cell({ cell, content, highlight, activeAttribute, onS
   if (cell.category === 'transit') {
     return <div className="stm-cell" data-category="transit" data-hl={highlight} data-cell-id={cell.id} style={style} aria-hidden="true" />
   }
-  const tag = highlight ? TAG[highlight] : undefined
+  const tag = highlight ? strings.tags[highlight] : undefined
   return (
     <div
       className="stm-cell"
@@ -64,8 +65,8 @@ const Cell = memo(function Cell({ cell, content, highlight, activeAttribute, onS
         <span>{content.title}</span>
         {content.subtitle && <span className="stm-cell-sub">{content.subtitle}</span>}
         {cell.role && cell.role !== 'INPUT' && cell.role !== 'LEFT' && cell.role !== 'RIGHT' && (
-          <span className="stm-cell-sub" title="rôle dans l'opération consommatrice">
-            · {ROLE_LABEL[cell.role] ?? cell.role}
+          <span className="stm-cell-sub" title={strings.roleTitle}>
+            · {strings.roles[cell.role] ?? cell.role}
           </span>
         )}
       </div>
@@ -93,27 +94,22 @@ const Cell = memo(function Cell({ cell, content, highlight, activeAttribute, onS
   )
 })
 
-export const ROLE_LABEL: Record<string, string> = {
-  SEMI: 'semi',
-  ANTI: 'anti',
-  SCALAR: 'scalaire',
-}
-
 interface GridProps {
   layout: MatrixLayout
   model: RelationalModel
   mode: DisplayMode
+  locale: Locale
   highlights: Map<string, Highlight>
   activeAttribute: string | null
   onSelect: (cellId: string) => void
   onAttribute: (name: string) => void
 }
 
-export function MatrixGrid({ layout, model, mode, highlights, activeAttribute, onSelect, onAttribute }: GridProps) {
+export function MatrixGrid({ layout, model, mode, locale, highlights, activeAttribute, onSelect, onAttribute }: GridProps) {
   const nodes = useMemo(() => new Map<string, ModelNode>(model.nodes.map((n) => [n.id, n])), [model])
   const contents = useMemo(
-    () => new Map(layout.cells.map((c) => [c.id, cellContent(c, c.nodeId ? nodes.get(c.nodeId) ?? null : null, model, mode)])),
-    [layout, nodes, model, mode],
+    () => new Map(layout.cells.map((c) => [c.id, cellContent(c, c.nodeId ? nodes.get(c.nodeId) ?? null : null, model, mode, locale)])),
+    [layout, nodes, model, mode, locale],
   )
   const gridRef = useRef<HTMLDivElement | null>(null)
 
@@ -140,6 +136,7 @@ export function MatrixGrid({ layout, model, mode, highlights, activeAttribute, o
           content={contents.get(c.id)!}
           highlight={highlights.get(c.id)}
           activeAttribute={activeAttribute}
+          strings={MESSAGES[locale].grid}
           onSelect={onSelect}
           onAttribute={onAttribute}
         />

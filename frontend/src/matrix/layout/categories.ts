@@ -55,23 +55,5 @@ export const GLYPH: Record<Category, string> = {
   transit: '',
 }
 
-export const COLUMN_TITLE: Record<Category, string> = {
-  source: 'Sources',
-  reference: 'Sources',
-  scope: 'Portée',
-  join: 'Jointure',
-  filter: 'Filtrage',
-  aggregate: 'Agrégation',
-  window: 'Fenêtrage',
-  projection: 'Projection',
-  distinct: 'Dédoublonnage',
-  sort: 'Tri',
-  limit: 'Limitation',
-  setop: 'Ensembliste',
-  result: 'Résultat',
-  unsupported: 'Non pris en charge',
-  transit: '',
-}
-
 /** Catégories numérotées dans les en-têtes lorsqu'elles apparaissent dans plusieurs colonnes. */
 export const NUMBERED: ReadonlySet<Category> = new Set(['join', 'filter', 'setop', 'projection', 'aggregate'])

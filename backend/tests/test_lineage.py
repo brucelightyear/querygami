@@ -71,7 +71,7 @@ def test_lineage_through_union(run):
 def test_star_is_ambiguous_without_schema(run):
     r = run("SELECT * FROM clients")
     assert r.lineage[0].attribute == "*"
-    assert "schéma" in r.lineage[0].ambiguities[0].reason
+    assert "schema" in r.lineage[0].ambiguities[0].reason
 
 
 def test_star_expands_known_subquery(run):

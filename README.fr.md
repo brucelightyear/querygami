@@ -14,7 +14,7 @@ Querygami transforme les requêtes SQL en *matrices de transformation* : les sou
 
 [English](README.md) · **Français**
 
-<img src="docs/assets/matrix-reference.svg" alt="Matrice de transformation d'une requête qui joint quatre tables, puis filtre, regroupe, projette et trie" width="100%">
+<img src="docs/assets/fr/matrix-reference.svg" alt="Matrice de transformation d'une requête qui joint quatre tables, puis filtre, regroupe, projette et trie" width="100%">
 
 </div>
 
@@ -33,7 +33,7 @@ Querygami (nom interne : **SQL Transformation Matrix**, STM) emprunte plutôt la
 Sur la requête de l'image ci-dessus, on voit immédiatement que `lignes` est jointe après la combinaison de `clients` et `commandes`, et que `produits` intervient en dernier. Aucune flèche n'est nécessaire.
 
 > [!NOTE]
-> L'interface est actuellement en **français**. La [grammaire visuelle](docs/fr/grammaire-visuelle.md) décrit chaque élément ; une interface anglaise figure dans la [feuille de route](#feuille-de-route).
+> L'interface existe en **français** et en **anglais**. Elle suit la langue du navigateur et se change depuis la barre supérieure. La [grammaire visuelle](docs/fr/grammaire-visuelle.md) décrit chaque élément.
 
 ## Fonctionnalités
 
@@ -47,6 +47,7 @@ Sur la requête de l'image ci-dessus, on voit immédiatement que `lignes` est jo
 - **Exportations** : SVG autonome, PNG, JSON du modèle relationnel, JSON de la disposition, SQL formaté, impression.
 - **Neuf dialectes** grâce à SQLGlot : PostgreSQL, SQL Server / T-SQL, MySQL, SQLite, Oracle, Snowflake, BigQuery, Spark SQL, DuckDB.
 - **Sûr par conception** : le SQL n'est **jamais exécuté**, ni journalisé par défaut, ni transmis à un tiers. Tout fonctionne en local, sans CDN externe.
+- **Interface en français et en anglais** : libellés, diagnostics et descriptions métier dans les deux langues, selon la langue du navigateur.
 - **Thèmes clair et sombre**, navigation au clavier, couleurs toujours doublées de pictogrammes et de libellés.
 
 ## Démarrage rapide
@@ -65,11 +66,11 @@ Pour changer de port, définissez `STM_WEB_PORT` (voir [.env.example](.env.examp
 
 ## Captures d'écran
 
-![Interface de Querygami : éditeur SQL à gauche, matrice de transformation au centre, panneau d'inspection à droite](docs/assets/screenshot-reference.png)
+![Interface de Querygami : éditeur SQL à gauche, matrice de transformation au centre, panneau d'inspection à droite](docs/assets/fr/screenshot-reference.png)
 
 | Provenance de l'attribut `total` | CTE, mode détaillé, thème sombre |
 | --- | --- |
-| ![Provenance de l'attribut total : valeur, sélection des lignes et contexte mis en évidence](docs/assets/screenshot-lineage.png) | ![Deux CTE alignées par nature d'opération, puis jointes](docs/assets/screenshot-cte-dark.png) |
+| ![Provenance de l'attribut total : valeur, sélection des lignes et contexte mis en évidence](docs/assets/fr/screenshot-lineage.png) | ![Deux CTE alignées par nature d'opération, puis jointes](docs/assets/fr/screenshot-cte-dark.png) |
 
 ## Lire une matrice
 
@@ -123,18 +124,18 @@ Le backend expose une petite API REST, documentée en OpenAPI sur `/docs` :
 
 | Méthode | Chemin | Rôle |
 | --- | --- | --- |
-| `POST` | `/api/v1/sql/analyze` | `{ "sql": "...", "dialect": "postgres" }` → modèle relationnel, arêtes, provenance, diagnostics, localisations |
+| `POST` | `/api/v1/sql/analyze` | `{ "sql": "...", "dialect": "postgres", "locale": "fr" }` → modèle relationnel, arêtes, provenance, diagnostics, localisations |
 | `POST` | `/api/v1/sql/format` | SQL formaté dans le dialecte indiqué |
 | `GET` | `/api/v1/dialects` | Dialectes disponibles |
-| `GET` | `/api/v1/examples` | Requêtes de démonstration |
+| `GET` | `/api/v1/examples?locale=fr` | Requêtes de démonstration |
 | `GET` | `/health` | État du service |
 
-Une requête invalide est un résultat attendu, pas une erreur du serveur : la réponse est `200` avec `ok: false` et des diagnostics localisés.
+Une requête invalide est un résultat attendu, pas une erreur du serveur : la réponse est `200` avec `ok: false` et des diagnostics localisés. Le paramètre facultatif `locale` (`en` par défaut, ou `fr`) fixe la langue des diagnostics, des libellés et des descriptions métier.
 
 ```bash
 curl -s localhost:8080/api/v1/sql/analyze \
   -H 'Content-Type: application/json' \
-  -d '{"sql": "SELECT c.nom FROM clients c JOIN commandes o ON o.client_id = c.id", "dialect": "postgres"}'
+  -d '{"sql": "SELECT c.nom FROM clients c JOIN commandes o ON o.client_id = c.id", "dialect": "postgres", "locale": "fr"}'
 ```
 
 ## Configuration
@@ -189,7 +190,7 @@ Sous Windows, lancez Vitest depuis PowerShell ou cmd, pas depuis Git Bash (voir 
 | `backend/scripts/export_fixtures.py` | Régénère les modèles utilisés par les tests de disposition |
 | `backend/scripts/dump_examples.py` | Affiche le modèle relationnel de chaque exemple |
 | `frontend/scripts/screenshots.mjs` | Capture chaque exemple pour une revue visuelle |
-| `frontend/scripts/readme-assets.mjs` | Régénère les images de ce README |
+| `frontend/scripts/readme-assets.mjs [url] [en\|fr]` | Régénère les images du README dans une langue |
 
 ## Structure du projet
 
@@ -229,7 +230,6 @@ querygami/
 
 Pistes pour les prochaines versions, approximativement par ordre de priorité :
 
-- [ ] Interface en anglais (internationalisation)
 - [ ] Import facultatif d'un schéma, pour résoudre les colonnes non qualifiées et `SELECT *`
 - [ ] Rendu virtualisé pour les très grandes matrices
 - [ ] CTE récursives et `LATERAL`

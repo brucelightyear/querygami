@@ -13,7 +13,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Analyser une requête SQL et produire le modèle relationnel intermédiaire */
+        /** Analyze a SQL query and produce the intermediate relational model */
         post: operations["analyze_sql_api_v1_sql_analyze_post"];
         delete?: never;
         options?: never;
@@ -30,7 +30,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Formater une requête SQL */
+        /** Format a SQL query */
         post: operations["format_endpoint_api_v1_sql_format_post"];
         delete?: never;
         options?: never;
@@ -45,7 +45,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Dialectes SQL disponibles */
+        /** Available SQL dialects */
         get: operations["dialects_api_v1_dialects_get"];
         put?: never;
         post?: never;
@@ -62,7 +62,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Requêtes de démonstration */
+        /** Demo queries */
         get: operations["examples_api_v1_examples_get"];
         put?: never;
         post?: never;
@@ -79,7 +79,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** État du service */
+        /** Service health */
         get: operations["health_health_get"];
         put?: never;
         post?: never;
@@ -111,6 +111,13 @@ export interface components {
              * @default postgres
              */
             dialect: string;
+            /**
+             * Locale
+             * @description Language of messages and labels: en or fr.
+             * @default en
+             * @enum {string}
+             */
+            locale: "en" | "fr";
         };
         /** AnalyzeResponse */
         AnalyzeResponse: {
@@ -231,6 +238,13 @@ export interface components {
              * @default postgres
              */
             dialect: string;
+            /**
+             * Locale
+             * @description Language of messages: en or fr.
+             * @default en
+             * @enum {string}
+             */
+            locale: "en" | "fr";
         };
         /** FormatResponse */
         FormatResponse: {
@@ -486,7 +500,10 @@ export interface operations {
     };
     examples_api_v1_examples_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Language of titles and descriptions: en or fr. */
+                locale?: "en" | "fr";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -500,6 +517,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Example"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

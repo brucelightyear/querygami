@@ -6,6 +6,11 @@ Toutes les modifications notables du projet sont consignées dans ce fichier. Le
 
 ## [Unreleased] · [Non publié]
 
+### Added · Ajouté
+
+- 🇬🇧 English interface, alongside French: chosen from the browser language, switchable from the top bar and remembered. Diagnostics, labels, business descriptions and demo query titles come in both languages (`locale` parameter of the API, English by default).
+  🇫🇷 Interface en anglais, en plus du français : choisie selon la langue du navigateur, modifiable depuis la barre supérieure et mémorisée. Diagnostics, libellés, descriptions métier et titres des requêtes de démonstration existent dans les deux langues (paramètre `locale` de l'API, anglais par défaut).
+
 ### Changed · Modifié
 
 - 🇬🇧 The project license changes from MIT to the GNU Affero General Public License, version 3 (AGPL-3.0-only). Version 0.1.0 remains available under MIT.

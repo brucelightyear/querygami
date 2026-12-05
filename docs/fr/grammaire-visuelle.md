@@ -2,6 +2,8 @@
 
 > 🇬🇧 [English version](../en/visual-grammar.md)
 
+L'interface existe en français et en anglais (sélecteur dans la barre supérieure). Les libellés ci-dessous sont ceux de l'interface française ; la [version anglaise](../en/visual-grammar.md#column-headers) donne la correspondance.
+
 | Élément | Représentation | Pictogramme | Couleur |
 | --- | --- | --- | --- |
 | Source (table, VALUES) | Une cellule en colonne 0 ; nom, alias, attributs utilisés (mode détaillé) | ▤ | gris |

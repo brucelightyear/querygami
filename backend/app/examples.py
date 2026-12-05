@@ -10,7 +10,7 @@ from app.models.ir import Example
 
 
 @lru_cache
-def load_examples(directory: Path) -> list[Example]:
+def load_examples(directory: Path, locale: str = "en") -> list[Example]:
     index_file = directory / "index.json"
     if not index_file.exists():
         return []
@@ -18,6 +18,7 @@ def load_examples(directory: Path) -> list[Example]:
     examples = []
     for entry in entries:
         sql = (directory / entry["file"]).read_text(encoding="utf-8").strip() + "\n"
-        examples.append(Example(id=entry["id"], title=entry["title"], description=entry["description"],
+        text = entry.get(locale) or entry["en"]
+        examples.append(Example(id=entry["id"], title=text["title"], description=text["description"],
                                 dialect=entry.get("dialect", "postgres"), sql=sql))
     return examples

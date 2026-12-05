@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { MESSAGES } from '../i18n/messages'
 import { useStore } from '../state/store'
 import type { MatrixLayout } from '../matrix/layout/types'
 import type { ModelNode, RelationalModel, Span } from '../types/model'
@@ -28,6 +29,7 @@ export function SqlEditor({ layout, model, onFormat }: Props) {
   const theme = useStore((s) => s.theme)
   const analysis = useStore((s) => s.analysis)
   const selection = useStore((s) => s.selection)
+  const locale = useStore((s) => s.locale)
 
   // Création unique de l'éditeur
   useEffect(() => {
@@ -46,7 +48,7 @@ export function SqlEditor({ layout, model, onFormat }: Props) {
       fixedOverflowWidgets: true,
       tabSize: 4,
       padding: { top: 8 },
-      ariaLabel: 'Éditeur SQL',
+      ariaLabel: MESSAGES[useStore.getState().locale].editor.aria,
     })
     editorRef.current = editor
     decorations.current = editor.createDecorationsCollection()
@@ -68,18 +70,6 @@ export function SqlEditor({ layout, model, onFormat }: Props) {
       if (st.selection.cellId || st.selection.attribute) st.selectCell(null)
     })
 
-    editor.addAction({
-      id: 'stm.format',
-      label: 'Formater le SQL',
-      keybindings: [monaco.KeyMod.Shift | monaco.KeyMod.Alt | monaco.KeyCode.KeyF],
-      run: () => ctx.current.onFormat(),
-    })
-    editor.addAction({
-      id: 'stm.visualize',
-      label: 'Visualiser la requête',
-      keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter],
-      run: () => useStore.getState().requestAnalyze(),
-    })
     ;(window as unknown as { __stmEditor?: unknown }).__stmEditor = editor
     return () => {
       editor.dispose()
@@ -96,6 +86,29 @@ export function SqlEditor({ layout, model, onFormat }: Props) {
     m.pushEditOperations([], [{ range: m.getFullModelRange(), text: sql }], () => null)
     editor.pushUndoStop()
   }, [sql])
+
+  // Actions de l'éditeur (palette de commandes), libellées dans la langue de l'interface
+  useEffect(() => {
+    const editor = editorRef.current
+    if (!editor) return
+    const E = MESSAGES[locale].editor
+    editor.updateOptions({ ariaLabel: E.aria })
+    const actions = [
+      editor.addAction({
+        id: 'stm.format',
+        label: E.format,
+        keybindings: [monaco.KeyMod.Shift | monaco.KeyMod.Alt | monaco.KeyCode.KeyF],
+        run: () => ctx.current.onFormat(),
+      }),
+      editor.addAction({
+        id: 'stm.visualize',
+        label: E.visualize,
+        keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter],
+        run: () => useStore.getState().requestAnalyze(),
+      }),
+    ]
+    return () => actions.forEach((a) => a.dispose())
+  }, [locale])
 
   useEffect(() => {
     monaco.editor.setTheme(theme === 'dark' ? 'vs-dark' : 'vs')

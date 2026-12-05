@@ -29,8 +29,8 @@ def settings() -> Settings:
 
 @pytest.fixture
 def run(settings):
-    def _run(sql: str, dialect: str = "postgres"):
-        return analyze(sql, dialect, settings)
+    def _run(sql: str, dialect: str = "postgres", locale: str = "en"):
+        return analyze(sql, dialect, settings, locale)
 
     return _run
 

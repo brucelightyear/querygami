@@ -20,7 +20,8 @@
  *     La validation finale le vérifie et refuse toute disposition incorrecte.
  */
 import type { ModelNode, RelationalModel } from '../../types/model'
-import { CATEGORY_OF, COLUMN_TITLE, NUMBERED, type Category } from './categories'
+import { MESSAGES, type Locale, type Messages } from '../../i18n/messages'
+import { CATEGORY_OF, NUMBERED, type Category } from './categories'
 import {
   LayoutError,
   type ColumnHeader,
@@ -44,7 +45,10 @@ interface TreeItem {
 
 export const nodeCellId = (nodeId: string) => `c:${nodeId}`
 
-export function computeLayout(model: RelationalModel): MatrixLayout {
+type Strings = Messages['layout']
+
+export function computeLayout(model: RelationalModel, locale: Locale = 'en'): MatrixLayout {
+  const L = MESSAGES[locale].layout
   const nodes = new Map<string, ModelNode>(model.nodes.map((n) => [n.id, n]))
   const roleOf = new Map<string, string>()
   const consumers = new Map<string, string[]>()
@@ -54,7 +58,7 @@ export function computeLayout(model: RelationalModel): MatrixLayout {
     list.push(e.target)
     consumers.set(e.source, list)
   }
-  if (model.outputs.length === 0) throw new LayoutError('Le modèle ne déclare aucune sortie.')
+  if (model.outputs.length === 0) throw new LayoutError(L.errors.noOutput)
 
   const placed = new Set<string>()
   const visiting = new Set<string>()
@@ -63,14 +67,14 @@ export function computeLayout(model: RelationalModel): MatrixLayout {
 
   const visit = (nodeId: string, parentNodeId: string | null): TreeItem => {
     const node = nodes.get(nodeId)
-    if (!node) throw new LayoutError(`Nœud inconnu : ${nodeId}`)
-    if (visiting.has(nodeId)) throw new LayoutError(`Cycle détecté au nœud ${nodeId}`)
+    if (!node) throw new LayoutError(L.errors.unknownNode(nodeId))
+    if (visiting.has(nodeId)) throw new LayoutError(L.errors.cycle(nodeId))
     visiting.add(nodeId)
     placed.add(nodeId)
     const children: TreeItem[] = []
     for (const input of node.inputs) {
       const role = roleOf.get(`${input}->${nodeId}`) ?? null
-      if (visiting.has(input)) throw new LayoutError(`Cycle détecté au nœud ${input}`)
+      if (visiting.has(input)) throw new LayoutError(L.errors.cycle(input))
       if (placed.has(input)) {
         const ref: TreeItem = {
           cellId: `r:${nodeId}:${input}`,
@@ -116,7 +120,7 @@ export function computeLayout(model: RelationalModel): MatrixLayout {
   const warnings: string[] = []
   const unplaced = model.nodes.filter((n) => !placed.has(n.id))
   if (unplaced.length) {
-    warnings.push(`Nœuds non reliés à la sortie, non représentés : ${unplaced.map((n) => n.id).join(', ')}`)
+    warnings.push(L.errors.unplaced(unplaced.map((n) => n.id).join(', ')))
   }
 
   const rows = root.rowEnd
@@ -176,15 +180,15 @@ export function computeLayout(model: RelationalModel): MatrixLayout {
     kind: 'REFERENCE',
   }))
 
-  validate(cells, rows, columns)
+  validate(cells, rows, columns, L)
 
   return {
     rows,
     columns,
     cells,
     connectors,
-    frames: computeFrames(model, cells, nodes),
-    headers: computeHeaders(cells, columns),
+    frames: computeFrames(model, cells, nodes, L),
+    headers: computeHeaders(cells, columns, L),
     cellByNode,
     warnings,
   }
@@ -244,28 +248,28 @@ function referenceLabel(target: ModelNode, nodes: Map<string, ModelNode>): strin
 }
 
 /** Vérifie que la matrice est exactement pavée : aucune cellule ne chevauche une autre, aucun trou. */
-export function validate(cells: MatrixCell[], rows: number, columns: number): void {
+export function validate(cells: MatrixCell[], rows: number, columns: number, L: Strings = MESSAGES.en.layout): void {
   const grid: (string | null)[] = new Array(rows * columns).fill(null)
   for (const c of cells) {
-    if (c.rowSpan < 1 || c.columnSpan < 1) throw new LayoutError(`Dimensions invalides pour ${c.id}`)
+    if (c.rowSpan < 1 || c.columnSpan < 1) throw new LayoutError(L.errors.dimensions(c.id))
     if (c.rowStart < 0 || c.columnStart < 0 || c.rowStart + c.rowSpan > rows || c.columnStart + c.columnSpan > columns) {
-      throw new LayoutError(`Cellule hors de la matrice : ${c.id}`)
+      throw new LayoutError(L.errors.outside(c.id))
     }
     for (let r = c.rowStart; r < c.rowStart + c.rowSpan; r++) {
       for (let k = c.columnStart; k < c.columnStart + c.columnSpan; k++) {
         const i = r * columns + k
-        if (grid[i] !== null) throw new LayoutError(`Chevauchement entre ${grid[i]} et ${c.id} (ligne ${r}, colonne ${k})`)
+        if (grid[i] !== null) throw new LayoutError(L.errors.overlap(grid[i]!, c.id, r, k))
         grid[i] = c.id
       }
     }
   }
   const hole = grid.indexOf(null)
   if (hole >= 0) {
-    throw new LayoutError(`Case non couverte (ligne ${Math.floor(hole / columns)}, colonne ${hole % columns})`)
+    throw new LayoutError(L.errors.hole(Math.floor(hole / columns), hole % columns))
   }
 }
 
-function computeHeaders(cells: MatrixCell[], columns: number): ColumnHeader[] {
+function computeHeaders(cells: MatrixCell[], columns: number, L: Strings): ColumnHeader[] {
   const perColumn: Category[][] = Array.from({ length: columns }, () => [])
   for (const c of cells) {
     if (c.category === 'transit') continue
@@ -277,16 +281,16 @@ function computeHeaders(cells: MatrixCell[], columns: number): ColumnHeader[] {
   for (const s of single) if (s) totals.set(s, (totals.get(s) ?? 0) + 1)
   const seen = new Map<Category, number>()
   return single.map((cat, index) => {
-    if (index === 0) return { index, title: COLUMN_TITLE.source }
-    if (!cat) return { index, title: `Étape ${index}` }
+    if (index === 0) return { index, title: L.columns.source }
+    if (!cat) return { index, title: L.step(index) }
     const n = (seen.get(cat) ?? 0) + 1
     seen.set(cat, n)
     const numbered = NUMBERED.has(cat) && (totals.get(cat) ?? 0) > 1
-    return { index, title: numbered ? `${COLUMN_TITLE[cat]} ${n}` : COLUMN_TITLE[cat] }
+    return { index, title: numbered ? `${L.columns[cat]} ${n}` : L.columns[cat] }
   })
 }
 
-function computeFrames(model: RelationalModel, cells: MatrixCell[], nodes: Map<string, ModelNode>): ScopeFrame[] {
+function computeFrames(model: RelationalModel, cells: MatrixCell[], nodes: Map<string, ModelNode>, L: Strings): ScopeFrame[] {
   const frames: ScopeFrame[] = []
   for (const scope of model.scopes) {
     if (scope.kind === 'ROOT') continue
@@ -297,14 +301,14 @@ function computeFrames(model: RelationalModel, cells: MatrixCell[], nodes: Map<s
     const c0 = Math.min(...inScope.map((c) => c.columnStart))
     const c1 = Math.max(...inScope.map((c) => c.columnStart + c.columnSpan))
     let label: string
-    if (scope.kind === 'CTE') label = `CTE ${scope.name ?? ''}`.trim()
-    else if (scope.name) label = `sous-requête ${scope.name}`
+    if (scope.kind === 'CTE') label = L.frameCte(scope.name ?? '')
+    else if (scope.name) label = L.frameNamed(scope.name)
     else {
       const exitCell = inScope.find((c) => c.outputIds.some((o) => !inScope.some((x) => x.id === o)))
       const role = exitCell?.role
-      label = role === 'SCALAR' ? 'sous-requête scalaire'
-        : role === 'ANTI' ? 'sous-requête (NOT EXISTS / NOT IN)'
-          : role === 'SEMI' ? 'sous-requête (EXISTS / IN)' : 'sous-requête'
+      label = role === 'SCALAR' ? L.frameScalar
+        : role === 'ANTI' ? L.frameAnti
+          : role === 'SEMI' ? L.frameSemi : L.frame
     }
     frames.push({ scopeId: scope.id, kind: scope.kind, label, rowStart: r0, rowSpan: r1 - r0, columnStart: c0, columnSpan: c1 - c0 })
   }

@@ -173,7 +173,7 @@ def test_predicate_subqueries_converge(run):
     roles = [e.role.value for e in r.model.edges if e.target == f.id]
     assert roles == ["INPUT", "SEMI", "ANTI", "SCALAR"]
     subs = f.parameters["subqueries"]
-    assert [s["kind"] for s in subs] == ["EXISTS", "NOT IN", "SCALAIRE"]
+    assert [s["kind"] for s in subs] == ["EXISTS", "NOT IN", "SCALAR"]
     assert subs[0]["correlated"] is True and subs[0]["correlatedReferences"] == ["c.id"]
     assert subs[1]["correlated"] is False
     assert any(d.code == "CORRELATED_SUBQUERY" for d in r.diagnostics)
@@ -225,14 +225,14 @@ def test_outer_join_null_rejection_warning(run):
 def test_recursive_cte_unsupported_but_rest_kept(run):
     r = run("WITH RECURSIVE h AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM h WHERE n < 5) SELECT n FROM h ORDER BY n")
     u = by_type(r.model, "UNSUPPORTED")
-    assert len(u) == 1 and "récursive" in u[0].label
+    assert len(u) == 1 and "recursive" in u[0].label
     assert by_type(r.model, "SORT")
     assert any(d.code == "UNSUPPORTED_CONSTRUCT" for d in r.diagnostics)
 
 
 @pytest.mark.parametrize("sql,construct", [
     ("SELECT * FROM t1 LEFT JOIN LATERAL (SELECT 1) s ON TRUE", "LATERAL"),
-    ("SELECT * FROM generate_series(1, 3) g", "fonction table"),
+    ("SELECT * FROM generate_series(1, 3) g", "table function"),
 ])
 def test_unsupported_sources(run, sql, construct):
     r = run(sql)

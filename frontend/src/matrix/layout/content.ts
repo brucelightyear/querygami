@@ -5,6 +5,7 @@
  * la mise en page reste déterministe et l'export SVG reproduit exactement l'écran.
  */
 import type { ModelNode, RelationalModel } from '../../types/model'
+import { MESSAGES, type Locale } from '../../i18n/messages'
 import { GLYPH } from './categories'
 import type { MatrixCell } from './types'
 
@@ -107,15 +108,17 @@ export function cellContent(
   node: ModelNode | null,
   model: RelationalModel,
   mode: DisplayMode,
+  locale: Locale = 'en',
 ): CellContent {
+  const L = MESSAGES[locale].layout
   const W = LINE_WIDTH[mode]
   if (cell.category === 'transit') return { glyph: '', title: '', lines: [] }
   if (cell.category === 'reference') {
     return {
       glyph: GLYPH.reference,
       title: cell.label,
-      subtitle: 'référence',
-      lines: mode === 'compact' ? [] : [{ text: 'résultat déjà représenté', kind: 'meta' }],
+      subtitle: L.reference,
+      lines: mode === 'compact' ? [] : [{ text: L.alreadyShown, kind: 'meta' }],
     }
   }
   if (!node) return { glyph: '', title: cell.label, lines: [] }
@@ -140,7 +143,7 @@ export function cellContent(
     case 'TABLE_SCAN': {
       if (node.alias && node.alias !== node.label) base.subtitle = node.alias
       if (detailed) {
-        if (p.schema) lines.push({ text: `schéma ${p.schema}`, kind: 'meta' })
+        if (p.schema) lines.push({ text: L.schema(p.schema), kind: 'meta' })
         const attrs = usedAttributes(node, model)
         if (attrs.length) for (const l of wrap(attrs.join(', '), W, 4)) lines.push({ text: l, kind: 'meta' })
       }
@@ -168,19 +171,19 @@ export function cellContent(
         if (detailed) for (const c of splitConjuncts(p.condition)) exprLines(c)
         else exprLines(p.condition)
       }
-      if (p.preserved === 'LEFT') lines.push({ text: `◧ préserve ${(p.leftRelations ?? []).join(', ')}`, kind: 'key' })
-      if (p.preserved === 'RIGHT') lines.push({ text: `◨ préserve ${p.rightRelation}`, kind: 'key' })
-      if (p.preserved === 'BOTH') lines.push({ text: '◼ préserve les deux côtés', kind: 'key' })
-      if (p.implicit) lines.push({ text: 'jointure implicite (virgule)', kind: 'meta' })
+      if (p.preserved === 'LEFT') lines.push({ text: `◧ ${L.preserves((p.leftRelations ?? []).join(', '))}`, kind: 'key' })
+      if (p.preserved === 'RIGHT') lines.push({ text: `◨ ${L.preserves(p.rightRelation)}`, kind: 'key' })
+      if (p.preserved === 'BOTH') lines.push({ text: `◼ ${L.preservesBoth}`, kind: 'key' })
+      if (p.implicit) lines.push({ text: L.implicitJoin, kind: 'meta' })
       break
     }
     case 'FILTER': {
       if (detailed) for (const c of splitConjuncts(p.condition ?? '')) exprLines(c)
       else exprLines(p.condition ?? '')
       for (const s of p.subqueries ?? []) {
-        lines.push({ text: `⟵ ${s.kind}${s.correlated ? ' (corrélée)' : ''}`, kind: 'key' })
+        lines.push({ text: `⟵ ${s.kind}${s.correlated ? L.correlated : ''}`, kind: 'key' })
       }
-      if (p.nullRejecting?.length) lines.push({ text: '⚠ annule la jointure externe', kind: 'warn' })
+      if (p.nullRejecting?.length) lines.push({ text: `⚠ ${L.cancelsOuterJoin}`, kind: 'warn' })
       break
     }
     case 'AGGREGATE': {
@@ -234,18 +237,18 @@ export function cellContent(
       if (p.offset) lines.push({ text: `OFFSET ${p.offset}`, kind: 'expr' })
       break
     case 'SET_OP':
-      lines.push({ text: p.distinct ? 'doublons éliminés' : 'doublons conservés', kind: 'meta' })
+      lines.push({ text: p.distinct ? L.duplicatesRemoved : L.duplicatesKept, kind: 'meta' })
       break
     case 'RESULT':
       break
     case 'UNSUPPORTED':
-      lines.push({ text: 'non pris en charge', kind: 'warn' })
+      lines.push({ text: L.unsupported, kind: 'warn' })
       if (detailed && p.fragment) exprLines(p.fragment, 'meta')
       break
   }
 
   if (node.type === 'RESULT') {
-    base.title = 'RÉSULTAT'
+    base.title = L.result
     for (const a of node.outputAttributes) {
       const text = detailed && a.expression !== a.name && bare(a.expression) !== a.name ? `${a.name} ← ${a.expression}` : a.name
       lines.push({ text: truncate(text, W), kind: 'attr', attribute: a.name, title: a.expression })
@@ -255,6 +258,6 @@ export function cellContent(
 }
 
 /** Lignes détaillées pour l'export JSON de la disposition. */
-export function detailsOf(cell: MatrixCell, node: ModelNode | null, model: RelationalModel): string[] {
-  return cellContent(cell, node, model, 'detailed').lines.map((l) => l.text)
+export function detailsOf(cell: MatrixCell, node: ModelNode | null, model: RelationalModel, locale: Locale = 'en'): string[] {
+  return cellContent(cell, node, model, 'detailed', locale).lines.map((l) => l.text)
 }

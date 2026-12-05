@@ -104,11 +104,11 @@ Pour chaque attribut du résultat, le modèle fournit trois facettes :
 - **Corrélation** : une corrélation sur plusieurs niveaux est représentée de façon simplifiée, avec un avertissement.
 - **Divergence** : la réutilisation d'une CTE est représentée par une référence et un connecteur, jamais par une division verticale. Aucune autre divergence n'existe dans le SQL pris en charge.
 - **Fenêtrage** : toutes les fonctions de fenêtrage d'un bloc sont regroupées dans une seule cellule. Lorsqu'il y en a plusieurs, la cellule n'a pas de localisation globale ; les expressions restent localisées individuellement.
-- **Messages SQLGlot** : seuls les messages d'erreur les plus courants sont traduits.
+- **Messages SQLGlot** : seuls les messages d'erreur les plus courants sont traduits en français ; en anglais, le message de SQLGlot est affiché tel quel.
 - **Taille de la provenance** : les facettes « lignes » et « contexte » sont répétées pour chaque attribut. Le volume JSON croît donc avec le produit du nombre d'attributs par le nombre de jointures (1,3 Mo pour 120 tables). La compression gzip de nginx en limite l'effet.
 - **Grandes matrices** : la disposition de 300 sources est calculée en moins d'une seconde, mais le rendu n'est pas virtualisé. Au-delà de quelques milliers de cellules, l'affichage ralentit.
 - **Volume de Monaco** : l'archive de production pèse environ 14 Mo, car Monaco embarque tous ses langages. `npm audit` signale une vulnérabilité de `dompurify`, dépendance de Monaco utilisée pour le rendu des infobulles Markdown. Aucune donnée externe n'y est injectée.
-- **Langue** : l'interface est uniquement en français ; les chaînes sont regroupées par composant.
+- **Langue** : l'interface existe en anglais et en français. Les textes de l'interface sont dans `frontend/src/i18n/messages.ts`, typé pour que les deux langues restent complètes ; les messages du backend (diagnostics, descriptions métier, libellés) sont choisis par le paramètre `locale` de l'API, en anglais par défaut. Les noms de tables et de colonnes des requêtes de démonstration restent en français.
 - **Formatage** : le formatage par SQLGlot peut déplacer ou supprimer certains commentaires SQL.
 - **Vitest sous Git Bash (Windows)** : il échoue (instance de module dupliquée) ; utiliser PowerShell ou cmd.
 

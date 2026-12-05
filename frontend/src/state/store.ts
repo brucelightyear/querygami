@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { detectLocale, type Locale } from '../i18n/messages'
 import type { DisplayMode } from '../matrix/layout/content'
 import type { AnalyzeResponse, DialectInfo, Example } from '../types/model'
 
@@ -31,6 +32,7 @@ interface State {
   editorHits: string[]
   mode: DisplayMode
   theme: Theme
+  locale: Locale
   editorVisible: boolean
   inspectorVisible: boolean
   editorWidth: number
@@ -48,6 +50,8 @@ interface Actions {
   setEditorHits: (ids: string[]) => void
   setMode: (m: DisplayMode) => void
   setTheme: (t: Theme) => void
+  setLocale: (l: Locale) => void
+  setExamples: (examples: Example[]) => void
   toggleEditor: () => void
   toggleInspector: () => void
   setEditorWidth: (w: number) => void
@@ -76,6 +80,12 @@ const initialTheme = (): Theme => {
   return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
+const initialLocale = (): Locale => {
+  const saved = storage.get('stm.locale')
+  if (saved === 'en' || saved === 'fr') return saved
+  return detectLocale(typeof navigator !== 'undefined' ? navigator.languages ?? [navigator.language] : undefined)
+}
+
 export const useStore = create<State & Actions>((set, get) => ({
   sql: '',
   dialect: 'postgres',
@@ -90,6 +100,7 @@ export const useStore = create<State & Actions>((set, get) => ({
   editorHits: [],
   mode: (storage.get('stm.mode') as DisplayMode) ?? 'compact',
   theme: initialTheme(),
+  locale: initialLocale(),
   editorVisible: true,
   inspectorVisible: true,
   editorWidth: Number(storage.get('stm.editorWidth')) || 420,
@@ -127,6 +138,12 @@ export const useStore = create<State & Actions>((set, get) => ({
     storage.set('stm.theme', theme)
     set({ theme })
   },
+  // Changer de langue relance l'analyse : messages et libellés viennent aussi du backend.
+  setLocale: (locale) => {
+    storage.set('stm.locale', locale)
+    set((s) => ({ locale, status: s.sql.trim() ? 'loading' : s.status }))
+  },
+  setExamples: (examples) => set({ examples }),
   toggleEditor: () => set((s) => ({ editorVisible: !s.editorVisible })),
   toggleInspector: () => set((s) => ({ inspectorVisible: !s.inspectorVisible })),
   setEditorWidth: (editorWidth) => {

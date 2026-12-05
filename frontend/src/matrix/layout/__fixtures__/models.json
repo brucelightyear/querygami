@@ -22,7 +22,7 @@
      "start": 23,
      "end": 30
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "project_1",
@@ -112,12 +112,12 @@
      "start": 0,
      "end": 17
     },
-    "business": "Produire nom et ville"
+    "business": "Output nom and ville"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -149,7 +149,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 2 attribut(s)"
+    "business": "Result: 2 attributes"
    }
   ],
   "edges": [
@@ -201,7 +201,7 @@
      "start": 73,
      "end": 83
     },
-    "business": "Lire la table produits"
+    "business": "Read table produits"
    },
    {
     "id": "filter_1",
@@ -251,7 +251,7 @@
      "start": 84,
      "end": 123
     },
-    "business": "Garder les lignes où p.actif = TRUE AND p.prix > 100"
+    "business": "Keep rows where p.actif = TRUE AND p.prix > 100"
    },
    {
     "id": "project_1",
@@ -373,12 +373,12 @@
      "start": 0,
      "end": 67
     },
-    "business": "Produire reference, libelle et prix_ttc ; calculer prix_ttc"
+    "business": "Output reference, libelle and prix_ttc; compute prix_ttc"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -420,7 +420,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -478,7 +478,7 @@
      "start": 58,
      "end": 67
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "source_2",
@@ -499,7 +499,7 @@
      "start": 73,
      "end": 84
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "join_1",
@@ -557,7 +557,7 @@
      "start": 68,
      "end": 110
     },
-    "business": "Associer clients (c) et commandes (o) lorsque o.client_id = c.id"
+    "business": "Match clients (c) with commandes (o) when o.client_id = c.id"
    },
    {
     "id": "project_1",
@@ -679,12 +679,12 @@
      "start": 0,
      "end": 52
     },
-    "business": "Produire nom, date_commande et montant"
+    "business": "Output nom, date_commande and montant"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -726,7 +726,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -790,7 +790,7 @@
      "start": 78,
      "end": 87
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "source_2",
@@ -811,7 +811,7 @@
      "start": 93,
      "end": 104
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "join_1",
@@ -869,7 +869,7 @@
      "start": 88,
      "end": 130
     },
-    "business": "Associer clients (c) et commandes (o) lorsque o.client_id = c.id"
+    "business": "Match clients (c) with commandes (o) when o.client_id = c.id"
    },
    {
     "id": "source_3",
@@ -890,7 +890,7 @@
      "start": 136,
      "end": 144
     },
-    "business": "Lire la table lignes"
+    "business": "Read table lignes"
    },
    {
     "id": "join_2",
@@ -949,7 +949,7 @@
      "start": 131,
      "end": 172
     },
-    "business": "Ajouter lignes (l) lorsque l.commande_id = o.id"
+    "business": "Add lignes (l) when l.commande_id = o.id"
    },
    {
     "id": "source_4",
@@ -970,7 +970,7 @@
      "start": 178,
      "end": 188
     },
-    "business": "Lire la table produits"
+    "business": "Read table produits"
    },
    {
     "id": "join_3",
@@ -1030,7 +1030,7 @@
      "start": 173,
      "end": 215
     },
-    "business": "Ajouter produits (p) lorsque p.id = l.produit_id"
+    "business": "Add produits (p) when p.id = l.produit_id"
    },
    {
     "id": "filter_1",
@@ -1072,7 +1072,7 @@
      "start": 216,
      "end": 240
     },
-    "business": "Garder les lignes où o.statut = 'PAYEE'"
+    "business": "Keep rows where o.statut = 'PAYEE'"
    },
    {
     "id": "aggregate_1",
@@ -1164,7 +1164,7 @@
      "start": 241,
      "end": 276
     },
-    "business": "Regrouper par nom et categorie ; calculer total"
+    "business": "Group by nom and categorie; compute total"
    },
    {
     "id": "project_1",
@@ -1294,7 +1294,7 @@
      "start": 0,
      "end": 72
     },
-    "business": "Produire nom, categorie et total"
+    "business": "Output nom, categorie and total"
    },
    {
     "id": "sort_1",
@@ -1341,12 +1341,12 @@
      "start": 277,
      "end": 296
     },
-    "business": "Trier les résultats par total décroissant"
+    "business": "Sort the results by total descending"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -1388,7 +1388,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -1494,7 +1494,7 @@
      "start": 94,
      "end": 105
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "filter_1",
@@ -1536,7 +1536,7 @@
      "start": 106,
      "end": 148
     },
-    "business": "Garder les lignes où o.date_commande >= CAST('2026-01-01' AS DATE)"
+    "business": "Keep rows where o.date_commande >= CAST('2026-01-01' AS DATE)"
    },
    {
     "id": "aggregate_1",
@@ -1615,7 +1615,7 @@
      "start": 149,
      "end": 169
     },
-    "business": "Regrouper par client_id ; calculer nb_commandes et panier_moyen"
+    "business": "Group by client_id; compute nb_commandes and panier_moyen"
    },
    {
     "id": "filter_2",
@@ -1648,7 +1648,7 @@
      "start": 170,
      "end": 190
     },
-    "business": "Garder les groupes où COUNT(*) >= 5"
+    "business": "Keep groups where COUNT(*) >= 5"
    },
    {
     "id": "project_1",
@@ -1762,7 +1762,7 @@
      "start": 0,
      "end": 88
     },
-    "business": "Produire client_id, nb_commandes et panier_moyen"
+    "business": "Output client_id, nb_commandes and panier_moyen"
    },
    {
     "id": "sort_1",
@@ -1809,7 +1809,7 @@
      "start": 191,
      "end": 217
     },
-    "business": "Trier les résultats par nb_commandes décroissant"
+    "business": "Sort the results by nb_commandes descending"
    },
    {
     "id": "limit_1",
@@ -1834,12 +1834,12 @@
      "start": 218,
      "end": 235
     },
-    "business": "Ignorer les 0 premières lignes puis en garder 20"
+    "business": "Skip the first 0 rows, then keep 20"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -1881,7 +1881,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -1963,7 +1963,7 @@
      "start": 330,
      "end": 344
     },
-    "business": "Lire la table faits_ventes"
+    "business": "Read table faits_ventes"
    },
    {
     "id": "source_2",
@@ -1984,7 +1984,7 @@
      "start": 350,
      "end": 359
     },
-    "business": "Lire la table regions"
+    "business": "Read table regions"
    },
    {
     "id": "join_1",
@@ -2042,7 +2042,7 @@
      "start": 345,
      "end": 385
     },
-    "business": "Associer faits_ventes (f) et regions (r) lorsque r.id = f.region_id"
+    "business": "Match faits_ventes (f) with regions (r) when r.id = f.region_id"
    },
    {
     "id": "source_3",
@@ -2063,7 +2063,7 @@
      "start": 391,
      "end": 403
     },
-    "business": "Lire la table calendrier"
+    "business": "Read table calendrier"
    },
    {
     "id": "join_2",
@@ -2122,7 +2122,7 @@
      "start": 386,
      "end": 437
     },
-    "business": "Ajouter calendrier (k) lorsque k.date_jour = f.date_vente"
+    "business": "Add calendrier (k) when k.date_jour = f.date_vente"
    },
    {
     "id": "filter_1",
@@ -2164,7 +2164,7 @@
      "start": 438,
      "end": 458
     },
-    "business": "Garder les lignes où k.annee = 2026"
+    "business": "Keep rows where k.annee = 2026"
    },
    {
     "id": "aggregate_1",
@@ -2272,7 +2272,7 @@
      "start": 459,
      "end": 473
     },
-    "business": "Regrouper par nom ; calculer ca, marge_brute et ca_web"
+    "business": "Group by nom; compute ca, marge_brute and ca_web"
    },
    {
     "id": "filter_2",
@@ -2314,7 +2314,7 @@
      "start": 474,
      "end": 508
     },
-    "business": "Garder les groupes où SUM(f.chiffre_affaires) > 0"
+    "business": "Keep groups where SUM(f.chiffre_affaires) > 0"
    },
    {
     "id": "project_1",
@@ -2492,7 +2492,7 @@
      "start": 0,
      "end": 324
     },
-    "business": "Produire region, ca, marge_brute, taux_marge et ca_web"
+    "business": "Output region, ca, marge_brute, taux_marge and ca_web"
    },
    {
     "id": "sort_1",
@@ -2539,12 +2539,12 @@
      "start": 509,
      "end": 534
     },
-    "business": "Trier les résultats par marge_brute décroissant"
+    "business": "Sort the results by marge_brute descending"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -2606,7 +2606,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 5 attribut(s)"
+    "business": "Result: 5 attributes"
    }
   ],
   "edges": [
@@ -2706,7 +2706,7 @@
      "start": 358,
      "end": 367
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "source_2",
@@ -2727,7 +2727,7 @@
      "start": 88,
      "end": 99
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "filter_1",
@@ -2769,7 +2769,7 @@
      "start": 104,
      "end": 128
     },
-    "business": "Garder les lignes où o.statut = 'PAYEE'"
+    "business": "Keep rows where o.statut = 'PAYEE'"
    },
    {
     "id": "aggregate_1",
@@ -2835,7 +2835,7 @@
      "start": 133,
      "end": 153
     },
-    "business": "Regrouper par client_id ; calculer total_achats"
+    "business": "Group by client_id; compute total_achats"
    },
    {
     "id": "project_1",
@@ -2925,7 +2925,7 @@
      "start": 28,
      "end": 78
     },
-    "business": "Produire client_id et total_achats"
+    "business": "Output client_id and total_achats"
    },
    {
     "id": "cteref_1",
@@ -2963,7 +2963,7 @@
      "start": 373,
      "end": 388
     },
-    "business": "Reprendre le résultat de la CTE ventes_client"
+    "business": "Reuse the result of CTE ventes_client"
    },
    {
     "id": "join_1",
@@ -3021,7 +3021,7 @@
      "start": 368,
      "end": 414
     },
-    "business": "Associer clients (c) et ventes_client (v) lorsque v.client_id = c.id"
+    "business": "Match clients (c) with ventes_client (v) when v.client_id = c.id"
    },
    {
     "id": "source_3",
@@ -3042,7 +3042,7 @@
      "start": 233,
      "end": 242
     },
-    "business": "Lire la table retours"
+    "business": "Read table retours"
    },
    {
     "id": "aggregate_2",
@@ -3100,7 +3100,7 @@
      "start": 247,
      "end": 267
     },
-    "business": "Regrouper par client_id ; calculer nb_retours"
+    "business": "Group by client_id; compute nb_retours"
    },
    {
     "id": "project_2",
@@ -3182,7 +3182,7 @@
      "start": 181,
      "end": 223
     },
-    "business": "Produire client_id et nb_retours"
+    "business": "Output client_id and nb_retours"
    },
    {
     "id": "cteref_2",
@@ -3220,7 +3220,7 @@
      "start": 425,
      "end": 442
     },
-    "business": "Reprendre le résultat de la CTE retours_client"
+    "business": "Reuse the result of CTE retours_client"
    },
    {
     "id": "join_2",
@@ -3279,7 +3279,7 @@
      "start": 415,
      "end": 469
     },
-    "business": "Conserver toutes les lignes de l'ensemble précédent et compléter avec retours_client (rc) si rc.client_id = c.id"
+    "business": "Keep all rows of the previous result and add retours_client (rc) when rc.client_id = c.id"
    },
    {
     "id": "project_3",
@@ -3401,7 +3401,7 @@
      "start": 270,
      "end": 352
     },
-    "business": "Produire nom, total_achats et nb_retours ; calculer nb_retours"
+    "business": "Output nom, total_achats and nb_retours; compute nb_retours"
    },
    {
     "id": "sort_1",
@@ -3448,12 +3448,12 @@
      "start": 470,
      "end": 498
     },
-    "business": "Trier les résultats par total_achats décroissant"
+    "business": "Sort the results by total_achats descending"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -3495,7 +3495,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -3631,7 +3631,7 @@
      "start": 44,
      "end": 51
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "filter_1",
@@ -3673,7 +3673,7 @@
      "start": 52,
      "end": 70
     },
-    "business": "Garder les lignes où actif = TRUE"
+    "business": "Keep rows where actif = TRUE"
    },
    {
     "id": "project_1",
@@ -3787,7 +3787,7 @@
      "start": 0,
      "end": 38
     },
-    "business": "Produire id, nom et type_tiers"
+    "business": "Output id, nom and type_tiers"
    },
    {
     "id": "source_2",
@@ -3808,7 +3808,7 @@
      "start": 141,
      "end": 153
     },
-    "business": "Lire la table fournisseurs"
+    "business": "Read table fournisseurs"
    },
    {
     "id": "filter_2",
@@ -3850,7 +3850,7 @@
      "start": 154,
      "end": 171
     },
-    "business": "Garder les lignes où pays = 'FR'"
+    "business": "Keep rows where pays = 'FR'"
    },
    {
     "id": "project_2",
@@ -3964,7 +3964,7 @@
      "start": 81,
      "end": 135
     },
-    "business": "Produire id, raison_sociale et type_tiers"
+    "business": "Output id, raison_sociale and type_tiers"
    },
    {
     "id": "setop_1",
@@ -4010,7 +4010,7 @@
      "start": 71,
      "end": 80
     },
-    "business": "Empiler les deux ensembles (doublons conservés)"
+    "business": "Stack both inputs (duplicates kept)"
    },
    {
     "id": "sort_1",
@@ -4057,12 +4057,12 @@
      "start": 172,
      "end": 184
     },
-    "business": "Trier les résultats par nom croissant"
+    "business": "Sort the results by nom ascending"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -4095,7 +4095,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -4183,7 +4183,7 @@
      "start": 108,
      "end": 119
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "aggregate_1",
@@ -4241,7 +4241,7 @@
      "start": 124,
      "end": 144
     },
-    "business": "Regrouper par client_id ; calculer nb_commandes"
+    "business": "Group by client_id; compute nb_commandes"
    },
    {
     "id": "project_1",
@@ -4323,7 +4323,7 @@
      "start": 54,
      "end": 98
     },
-    "business": "Produire client_id et nb_commandes"
+    "business": "Output client_id and nb_commandes"
    },
    {
     "id": "subquery_1",
@@ -4359,7 +4359,7 @@
      "start": 150,
      "end": 151
     },
-    "business": "Nommer le résultat intermédiaire « t »"
+    "business": "Name the intermediate result “t”"
    },
    {
     "id": "filter_1",
@@ -4401,7 +4401,7 @@
      "start": 152,
      "end": 177
     },
-    "business": "Garder les lignes où t.nb_commandes > 10"
+    "business": "Keep rows where t.nb_commandes > 10"
    },
    {
     "id": "project_2",
@@ -4491,12 +4491,12 @@
      "start": 0,
      "end": 42
     },
-    "business": "Produire client_id et nb_commandes"
+    "business": "Output client_id and nb_commandes"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -4528,7 +4528,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 2 attribut(s)"
+    "business": "Result: 2 attributes"
    }
   ],
   "edges": [
@@ -4610,7 +4610,7 @@
      "start": 233,
      "end": 244
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "filter_1",
@@ -4652,12 +4652,12 @@
      "start": 245,
      "end": 269
     },
-    "business": "Garder les lignes où o.statut = 'PAYEE'"
+    "business": "Keep rows where o.statut = 'PAYEE'"
    },
    {
     "id": "window_1",
     "type": "WINDOW",
-    "label": "FENÊTRAGE",
+    "label": "WINDOW",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -4737,7 +4737,7 @@
     ],
     "outputAttributes": [],
     "span": null,
-    "business": "Calculer rang et cumul sur une fenêtre par client_id, sans réduire les lignes"
+    "business": "Compute rang and cumul over a window by client_id, keeping every row"
    },
    {
     "id": "project_1",
@@ -4907,12 +4907,12 @@
      "start": 0,
      "end": 227
     },
-    "business": "Produire client_id, date_commande, montant, rang et cumul"
+    "business": "Output client_id, date_commande, montant, rang and cumul"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -4974,7 +4974,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 5 attribut(s)"
+    "business": "Result: 5 attributes"
    }
   ],
   "edges": [
@@ -5038,7 +5038,7 @@
      "start": 55,
      "end": 65
     },
-    "business": "Lire la table employes"
+    "business": "Read table employes"
    },
    {
     "id": "source_2",
@@ -5059,7 +5059,7 @@
      "start": 76,
      "end": 86
     },
-    "business": "Lire la table employes"
+    "business": "Read table employes"
    },
    {
     "id": "join_1",
@@ -5117,7 +5117,7 @@
      "start": 66,
      "end": 113
     },
-    "business": "Conserver toutes les lignes de employes (e) et compléter avec employes (m) si m.id = e.manager_id"
+    "business": "Keep all rows of employes (e) and add employes (m) when m.id = e.manager_id"
    },
    {
     "id": "project_1",
@@ -5207,12 +5207,12 @@
      "start": 0,
      "end": 49
     },
-    "business": "Produire employe et manager"
+    "business": "Output employe and manager"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -5244,7 +5244,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 2 attribut(s)"
+    "business": "Result: 2 attributes"
    }
   ],
   "edges": [
@@ -5308,7 +5308,7 @@
      "start": 62,
      "end": 71
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "source_2",
@@ -5329,7 +5329,7 @@
      "start": 82,
      "end": 93
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "join_1",
@@ -5387,7 +5387,7 @@
      "start": 72,
      "end": 119
     },
-    "business": "Conserver toutes les lignes de clients (c) et compléter avec commandes (o) si o.client_id = c.id"
+    "business": "Keep all rows of clients (c) and add commandes (o) when o.client_id = c.id"
    },
    {
     "id": "filter_1",
@@ -5436,7 +5436,7 @@
      "start": 120,
      "end": 144
     },
-    "business": "Garder les lignes où o.statut = 'PAYEE'"
+    "business": "Keep rows where o.statut = 'PAYEE'"
    },
    {
     "id": "project_1",
@@ -5558,12 +5558,12 @@
      "start": 0,
      "end": 56
     },
-    "business": "Produire nom, commande_id et montant"
+    "business": "Output nom, commande_id and montant"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -5605,7 +5605,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -5675,7 +5675,7 @@
      "start": 93,
      "end": 104
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "filter_1",
@@ -5717,7 +5717,7 @@
      "start": 109,
      "end": 133
     },
-    "business": "Garder les lignes où o.statut = 'PAYEE'"
+    "business": "Keep rows where o.statut = 'PAYEE'"
    },
    {
     "id": "project_1",
@@ -5871,7 +5871,7 @@
      "start": 31,
      "end": 83
     },
-    "business": "Produire id, client_id, montant et date_commande"
+    "business": "Output id, client_id, montant and date_commande"
    },
    {
     "id": "cteref_1",
@@ -5923,7 +5923,7 @@
      "start": 234,
      "end": 252
     },
-    "business": "Reprendre le résultat de la CTE commandes_payees"
+    "business": "Reuse the result of CTE commandes_payees"
    },
    {
     "id": "cteref_2",
@@ -5975,7 +5975,7 @@
      "start": 258,
      "end": 276
     },
-    "business": "Reprendre le résultat de la CTE commandes_payees"
+    "business": "Reuse the result of CTE commandes_payees"
    },
    {
     "id": "join_1",
@@ -6049,7 +6049,7 @@
      "start": 253,
      "end": 350
     },
-    "business": "Associer commandes_payees (a) et commandes_payees (b) lorsque b.client_id = a.client_id AND b.date_commande < a…"
+    "business": "Match commandes_payees (a) with commandes_payees (b) when b.client_id = a.client_id AND b.date_commande < a…"
    },
    {
     "id": "project_2",
@@ -6171,12 +6171,12 @@
      "start": 136,
      "end": 228
     },
-    "business": "Produire client_id, montant_courant et montant_precedent"
+    "business": "Output client_id, montant_courant and montant_precedent"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -6218,7 +6218,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 3 attribut(s)"
+    "business": "Result: 3 attributes"
    }
   ],
   "edges": [
@@ -6297,12 +6297,12 @@
    {
     "id": "unsupported_1",
     "type": "UNSUPPORTED",
-    "label": "CTE récursive hierarchie",
+    "label": "recursive CTE hierarchie",
     "alias": null,
     "scope": "cte_1",
     "inputs": [],
     "parameters": {
-     "construct": "CTE récursive hierarchie",
+     "construct": "recursive CTE hierarchie",
      "fragment": "hierarchie AS (SELECT id, manager_id, nom, 1 AS niveau FROM employes WHERE manager_id IS NULL UNION ALL SELECT e.id, e.manager_id, e.nom, h.niveau + 1 FROM employes AS e JOIN hierarchie AS h ON e.manager_id = h.id)"
     },
     "expressions": [],
@@ -6312,7 +6312,7 @@
      "start": 15,
      "end": 253
     },
-    "business": "Opération non représentée : CTE récursive hierarchie"
+    "business": "Operation not represented: recursive CTE hierarchie"
    },
    {
     "id": "cteref_1",
@@ -6335,7 +6335,7 @@
      "start": 278,
      "end": 288
     },
-    "business": "Reprendre le résultat de la CTE hierarchie"
+    "business": "Reuse the result of CTE hierarchie"
    },
    {
     "id": "project_1",
@@ -6425,7 +6425,7 @@
      "start": 254,
      "end": 272
     },
-    "business": "Produire nom et niveau"
+    "business": "Output nom and niveau"
    },
    {
     "id": "sort_1",
@@ -6495,12 +6495,12 @@
      "start": 289,
      "end": 309
     },
-    "business": "Trier les résultats par niveau croissant et nom croissant"
+    "business": "Sort the results by niveau ascending and nom ascending"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -6532,7 +6532,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 2 attribut(s)"
+    "business": "Result: 2 attributes"
    }
   ],
   "edges": [
@@ -6602,7 +6602,7 @@
      "start": 14,
      "end": 15
     },
-    "business": "Lire la table a"
+    "business": "Read table a"
    },
    {
     "id": "source_2",
@@ -6623,7 +6623,7 @@
      "start": 26,
      "end": 27
     },
-    "business": "Lire la table b"
+    "business": "Read table b"
    },
    {
     "id": "join_1",
@@ -6681,7 +6681,7 @@
      "start": 16,
      "end": 42
     },
-    "business": "Conserver toutes les lignes de a et compléter avec b si a.id = b.id"
+    "business": "Keep all rows of a and add b when a.id = b.id"
    },
    {
     "id": "source_3",
@@ -6702,7 +6702,7 @@
      "start": 54,
      "end": 55
     },
-    "business": "Lire la table c"
+    "business": "Read table c"
    },
    {
     "id": "join_2",
@@ -6761,7 +6761,7 @@
      "start": 43,
      "end": 70
     },
-    "business": "Conserver toutes les lignes de c et compléter avec l'ensemble précédent si c.id = b.id"
+    "business": "Keep all rows of c and add the previous result when c.id = b.id"
    },
    {
     "id": "source_4",
@@ -6782,7 +6782,7 @@
      "start": 81,
      "end": 82
     },
-    "business": "Lire la table d"
+    "business": "Read table d"
    },
    {
     "id": "join_3",
@@ -6842,7 +6842,7 @@
      "start": 71,
      "end": 97
     },
-    "business": "Conserver toutes les lignes de l'ensemble précédent et de d, associées si d.id = a.id"
+    "business": "Keep all rows of the previous result and d, matched when d.id = a.id"
    },
    {
     "id": "project_1",
@@ -6891,12 +6891,12 @@
      "start": 0,
      "end": 8
     },
-    "business": "Produire *"
+    "business": "Output *"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -6918,7 +6918,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 1 attribut(s)"
+    "business": "Result: 1 attribute"
    }
   ],
   "edges": [
@@ -7006,7 +7006,7 @@
      "start": 17,
      "end": 26
     },
-    "business": "Lire la table clients"
+    "business": "Read table clients"
    },
    {
     "id": "source_2",
@@ -7027,7 +7027,7 @@
      "start": 55,
      "end": 66
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "filter_1",
@@ -7077,7 +7077,7 @@
      "start": 67,
      "end": 91
     },
-    "business": "Garder les lignes où o.client_id = c.id"
+    "business": "Keep rows where o.client_id = c.id"
    },
    {
     "id": "project_1",
@@ -7126,7 +7126,7 @@
      "start": 41,
      "end": 49
     },
-    "business": "Produire 1"
+    "business": "Output 1"
    },
    {
     "id": "source_3",
@@ -7147,7 +7147,7 @@
      "start": 131,
      "end": 137
     },
-    "business": "Lire la table pays"
+    "business": "Read table pays"
    },
    {
     "id": "project_2",
@@ -7205,7 +7205,7 @@
      "start": 112,
      "end": 125
     },
-    "business": "Produire code"
+    "business": "Output code"
    },
    {
     "id": "filter_2",
@@ -7270,7 +7270,7 @@
      "start": 27,
      "end": 138
     },
-    "business": "Garder les lignes où EXISTS(SELECT 1 FROM commandes AS o WHERE o.client_id = c.id) AND NOT…"
+    "business": "Keep rows where EXISTS(SELECT 1 FROM commandes AS o WHERE o.client_id = c.id) AND NOT…"
    },
    {
     "id": "project_3",
@@ -7328,12 +7328,12 @@
      "start": 0,
      "end": 11
     },
-    "business": "Produire id"
+    "business": "Output id"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -7355,7 +7355,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 1 attribut(s)"
+    "business": "Result: 1 attribute"
    }
   ],
   "edges": [
@@ -7455,7 +7455,7 @@
      "start": 50,
      "end": 51
     },
-    "business": "Lire la table t"
+    "business": "Read table t"
    },
    {
     "id": "project_1",
@@ -7513,7 +7513,7 @@
      "start": 34,
      "end": 44
     },
-    "business": "Produire a"
+    "business": "Output a"
    },
    {
     "id": "subquery_1",
@@ -7542,7 +7542,7 @@
      "start": 53,
      "end": 54
     },
-    "business": "Nommer le résultat intermédiaire « y »"
+    "business": "Name the intermediate result “y”"
    },
    {
     "id": "source_2",
@@ -7563,7 +7563,7 @@
      "start": 60,
      "end": 61
     },
-    "business": "Lire la table u"
+    "business": "Read table u"
    },
    {
     "id": "join_1",
@@ -7621,7 +7621,7 @@
      "start": 55,
      "end": 74
     },
-    "business": "Associer y et u lorsque u.a = y.a"
+    "business": "Match y with u when u.a = y.a"
    },
    {
     "id": "project_2",
@@ -7679,7 +7679,7 @@
      "start": 17,
      "end": 27
     },
-    "business": "Produire a"
+    "business": "Output a"
    },
    {
     "id": "subquery_2",
@@ -7708,7 +7708,7 @@
      "start": 76,
      "end": 77
     },
-    "business": "Nommer le résultat intermédiaire « x »"
+    "business": "Name the intermediate result “x”"
    },
    {
     "id": "project_3",
@@ -7766,12 +7766,12 @@
      "start": 0,
      "end": 10
     },
-    "business": "Produire a"
+    "business": "Output a"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -7793,7 +7793,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 1 attribut(s)"
+    "business": "Result: 1 attribute"
    }
   ],
   "edges": [
@@ -7893,7 +7893,7 @@
      "start": 14,
      "end": 15
     },
-    "business": "Lire la table t"
+    "business": "Read table t"
    },
    {
     "id": "project_1",
@@ -7951,7 +7951,7 @@
      "start": 0,
      "end": 8
     },
-    "business": "Produire a"
+    "business": "Output a"
    },
    {
     "id": "source_2",
@@ -7972,7 +7972,7 @@
      "start": 36,
      "end": 37
     },
-    "business": "Lire la table u"
+    "business": "Read table u"
    },
    {
     "id": "project_2",
@@ -8030,7 +8030,7 @@
      "start": 22,
      "end": 30
     },
-    "business": "Produire b"
+    "business": "Output b"
    },
    {
     "id": "source_3",
@@ -8051,7 +8051,7 @@
      "start": 62,
      "end": 63
     },
-    "business": "Lire la table v"
+    "business": "Read table v"
    },
    {
     "id": "project_3",
@@ -8109,7 +8109,7 @@
      "start": 48,
      "end": 56
     },
-    "business": "Produire c"
+    "business": "Output c"
    },
    {
     "id": "setop_1",
@@ -8141,7 +8141,7 @@
      "start": 38,
      "end": 47
     },
-    "business": "Garder les lignes présentes dans les deux ensembles"
+    "business": "Keep rows present in both inputs"
    },
    {
     "id": "setop_2",
@@ -8173,12 +8173,12 @@
      "start": 16,
      "end": 21
     },
-    "business": "Empiler les deux ensembles et éliminer les doublons"
+    "business": "Stack both inputs and remove duplicates"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -8197,7 +8197,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 1 attribut(s)"
+    "business": "Result: 1 attribute"
    }
   ],
   "edges": [
@@ -8285,7 +8285,7 @@
      "start": 28,
      "end": 39
     },
-    "business": "Lire la table commandes"
+    "business": "Read table commandes"
    },
    {
     "id": "project_1",
@@ -8343,7 +8343,7 @@
      "start": 11,
      "end": 22
     },
-    "business": "Produire id"
+    "business": "Output id"
    },
    {
     "id": "cteref_1",
@@ -8374,7 +8374,7 @@
      "start": 58,
      "end": 61
     },
-    "business": "Reprendre le résultat de la CTE p"
+    "business": "Reuse the result of CTE p"
    },
    {
     "id": "cteref_2",
@@ -8405,7 +8405,7 @@
      "start": 67,
      "end": 70
     },
-    "business": "Reprendre le résultat de la CTE p"
+    "business": "Reuse the result of CTE p"
    },
    {
     "id": "join_1",
@@ -8463,7 +8463,7 @@
      "start": 62,
      "end": 85
     },
-    "business": "Associer p (a) et p (b) lorsque a.id = b.id"
+    "business": "Match p (a) with p (b) when a.id = b.id"
    },
    {
     "id": "cteref_3",
@@ -8494,7 +8494,7 @@
      "start": 91,
      "end": 94
     },
-    "business": "Reprendre le résultat de la CTE p"
+    "business": "Reuse the result of CTE p"
    },
    {
     "id": "join_2",
@@ -8553,7 +8553,7 @@
      "start": 86,
      "end": 109
     },
-    "business": "Ajouter p (c) lorsque c.id = a.id"
+    "business": "Add p (c) when c.id = a.id"
    },
    {
     "id": "project_2",
@@ -8611,12 +8611,12 @@
      "start": 41,
      "end": 52
     },
-    "business": "Produire id"
+    "business": "Output id"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -8638,7 +8638,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 1 attribut(s)"
+    "business": "Result: 1 attribute"
    }
   ],
   "edges": [
@@ -8744,7 +8744,7 @@
      "start": 32,
      "end": 33
     },
-    "business": "Lire la table t"
+    "business": "Read table t"
    },
    {
     "id": "project_1",
@@ -8802,12 +8802,12 @@
      "start": 18,
      "end": 26
     },
-    "business": "Produire a"
+    "business": "Output a"
    },
    {
     "id": "result",
     "type": "RESULT",
-    "label": "RÉSULTAT",
+    "label": "RESULT",
     "alias": null,
     "scope": "root",
     "inputs": [
@@ -8829,7 +8829,7 @@
      }
     ],
     "span": null,
-    "business": "Résultat : 1 attribut(s)"
+    "business": "Result: 1 attribute"
    },
    {
     "id": "unsupported_1",
@@ -8851,7 +8851,7 @@
      "start": 12,
      "end": 17
     },
-    "business": "Opération non représentée : INSERT INTO cible"
+    "business": "Operation not represented: INSERT INTO cible"
    }
   ],
   "edges": [

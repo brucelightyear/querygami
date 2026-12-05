@@ -1,16 +1,22 @@
-// Regenerates the README images from the running application.
-// Usage: node scripts/readme-assets.mjs [url]   (default http://localhost:8080)
+// Regenerates the README images from the running application, in one language.
+// Usage: node scripts/readme-assets.mjs [url] [locale]   (defaults: http://localhost:8080, en)
+//   en → docs/assets/      (README.md)
+//   fr → docs/assets/fr/   (README.fr.md)
 import { chromium } from '@playwright/test'
 import { copyFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const url = process.argv[2] ?? 'http://localhost:8080'
-const out = fileURLToPath(new URL('../../docs/assets/', import.meta.url))
+const locale = process.argv[3] ?? 'en'
+const out = fileURLToPath(new URL(`../../docs/assets/${locale === 'en' ? '' : locale + '/'}`, import.meta.url))
 mkdirSync(out, { recursive: true })
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1440, height: 660 }, deviceScaleFactor: 1.5, acceptDownloads: true })
-await page.addInitScript(() => localStorage.setItem('stm.theme', 'light'))
+await page.addInitScript((l) => {
+  localStorage.setItem('stm.theme', 'light')
+  localStorage.setItem('stm.locale', l)
+}, locale)
 await page.goto(url)
 
 const ready = () => page.waitForSelector('[data-status="ready"]')
@@ -38,11 +44,11 @@ copyFileSync(await (await download).path(), `${out}matrix-reference.svg`)
 
 await page.click('[data-testid="theme-toggle"]')
 await page.click('[data-testid="toggle-editor"]')
-await page.getByRole('button', { name: 'Inspection' }).click()
+await page.click('[data-testid="toggle-inspector"]')
 await page.setViewportSize({ width: 1440, height: 520 })
 await page.click('[data-testid="mode-detailed"]')
 await example('07')
 await page.screenshot({ path: `${out}screenshot-cte-dark.png` })
 
 await browser.close()
-console.log(`README assets written to ${out}`)
+console.log(`README assets (${locale}) written to ${out}`)
