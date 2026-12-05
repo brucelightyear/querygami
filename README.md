@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/social-card.png" alt="Querygami: see a SQL query instead of deciphering it. A transformation matrix where every table is a row, every step a column and every join a merged cell." width="100%">
+
 # Querygami
 
 **Read SQL like a recipe.**<br>
@@ -13,8 +15,6 @@ Querygami turns SQL queries into *transformation matrices*: sources stacked on t
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **English** · [Français](README.fr.md)
-
-<img src="docs/assets/matrix-reference.svg" alt="Transformation matrix of a query joining four tables, then filtering, grouping, projecting and sorting" width="100%">
 
 </div>
 

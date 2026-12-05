@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/fr/social-card.png" alt="Querygami : voir une requête SQL au lieu de la déchiffrer. Une matrice de transformation où chaque table est une ligne, chaque étape une colonne et chaque jointure une cellule fusionnée." width="100%">
+
 # Querygami
 
 **Lire le SQL comme une recette.**<br>
@@ -13,8 +15,6 @@ Querygami transforme les requêtes SQL en *matrices de transformation* : les sou
 [![Contributions bienvenues](https://img.shields.io/badge/contributions-bienvenues-brightgreen.svg)](CONTRIBUTING.md)
 
 [English](README.md) · **Français**
-
-<img src="docs/assets/fr/matrix-reference.svg" alt="Matrice de transformation d'une requête qui joint quatre tables, puis filtre, regroupe, projette et trie" width="100%">
 
 </div>
 
