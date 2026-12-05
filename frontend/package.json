@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Querygami (SQL Transformation Matrix) web interface: Monaco editor and matrix layout engine",
-  "license": "GPL-2.0-only",
+  "license": "AGPL-3.0-only",
   "author": "Francis Couture (https://github.com/brucelightyear)",
   "repository": {
     "type": "git",

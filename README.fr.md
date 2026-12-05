@@ -6,7 +6,7 @@
 Querygami transforme les requêtes SQL en *matrices de transformation* : les sources empilées à gauche, les opérations qui progressent vers la droite, les jointures dessinées comme des cellules fusionnées.
 
 [![CI](https://github.com/brucelightyear/querygami/actions/workflows/ci.yml/badge.svg)](https://github.com/brucelightyear/querygami/actions/workflows/ci.yml)
-[![Licence : GPL v2](https://img.shields.io/badge/licence-GPLv2-blue.svg)](LICENSE)
+[![Licence : AGPL v3](https://img.shields.io/badge/licence-AGPLv3-blue.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
 ![Node 22+](https://img.shields.io/badge/node-22%2B-339933)
 ![SQLGlot](https://img.shields.io/badge/analyseur-SQLGlot-7c3aed)
@@ -253,6 +253,6 @@ Querygami s'appuie sur [SQLGlot](https://github.com/tobymao/sqlglot) (analyse et
 
 Copyright © 2026 Francis Couture
 
-Querygami est un logiciel libre, distribué sous la [licence publique générale GNU, version 2](LICENSE) (GPL-2.0-only). Vous pouvez l'utiliser, l'étudier, le modifier et le redistribuer ; toute œuvre dérivée distribuée doit l'être sous la même licence, avec son code source.
+Querygami est un logiciel libre, distribué sous la [licence publique générale GNU Affero, version 3](LICENSE) (AGPL-3.0-only). Vous pouvez l'utiliser, l'étudier, le modifier et le redistribuer ; toute œuvre dérivée distribuée doit l'être sous la même licence, avec son code source. Si vous exploitez une version modifiée comme service en réseau, vous devez en proposer le code source aux utilisateurs de ce service.
 
-La version 0.1.0 a été publiée sous licence MIT ; les versions suivantes sont sous GPLv2.
+La version 0.1.0 a été publiée sous licence MIT ; les versions suivantes sont sous AGPLv3.
