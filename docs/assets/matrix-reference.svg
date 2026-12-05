@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1135" height="249" viewBox="0 0 1135 249" font-family="Inter, Segoe UI, Arial, sans-serif">
+<title>SQL Transformation Matrix — postgres</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="24" font-size="12" font-weight="600" fill="#64748b">SQL Transformation Matrix — postgres</text>
+<g transform="translate(12,34)">
+<rect x="0" y="0" width="1111" height="203" fill="#fff" stroke="#cbd5e1"/>
+<text x="11" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">SOURCES</text>
+<text x="128" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">JOINTURE 1</text>
+<text x="271" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">JOINTURE 2</text>
+<text x="426" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">JOINTURE 3</text>
+<text x="575" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">FILTRAGE</text>
+<text x="718" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">AGRÉGATION</text>
+<text x="833" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">PROJECTION</text>
+<text x="929" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">TRI</text>
+<text x="1025" y="19" font-size="10" letter-spacing="0.7" fill="#64748b">RÉSULTAT</text>
+<g data-cell="c:source_1">
+<rect x="0" y="26" width="117" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="0" y="26" width="3" height="44" fill="#475569"/>
+<text x="11" y="52.25" font-size="11.5" font-weight="650" fill="#475569">▤ clients<tspan font-weight="400" fill="#64748b"> c</tspan></text>
+</g>
+<g data-cell="c:source_2">
+<rect x="0" y="70" width="117" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="0" y="70" width="3" height="44" fill="#475569"/>
+<text x="11" y="96.25" font-size="11.5" font-weight="650" fill="#475569">▤ commandes<tspan font-weight="400" fill="#64748b"> o</tspan></text>
+</g>
+<g data-cell="c:join_1">
+<rect x="117" y="26" width="142" height="88" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="117" y="26" width="3" height="88" fill="#15803d"/>
+<text x="128" y="66" font-size="11.5" font-weight="650" fill="#15803d">⋈ INNER JOIN</text>
+<text x="128" y="82.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">o.client_id = c.id</text>
+</g>
+<g data-cell="c:source_3">
+<rect x="0" y="114" width="117" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="0" y="114" width="3" height="44" fill="#475569"/>
+<text x="11" y="140.25" font-size="11.5" font-weight="650" fill="#475569">▤ lignes<tspan font-weight="400" fill="#64748b"> l</tspan></text>
+</g>
+<g data-cell="c:join_2">
+<rect x="260" y="26" width="156" height="132" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="260" y="26" width="3" height="132" fill="#15803d"/>
+<text x="271" y="88" font-size="11.5" font-weight="650" fill="#15803d">⋈ INNER JOIN</text>
+<text x="271" y="104.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">l.commande_id = o.id</text>
+</g>
+<g data-cell="t:c:source_3">
+<rect x="117" y="114" width="142" height="44" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="123" y1="136" x2="253" y2="136" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+</g>
+<g data-cell="c:source_4">
+<rect x="0" y="158" width="117" height="44" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="0" y="158" width="3" height="44" fill="#475569"/>
+<text x="11" y="184.25" font-size="11.5" font-weight="650" fill="#475569">▤ produits<tspan font-weight="400" fill="#64748b"> p</tspan></text>
+</g>
+<g data-cell="c:join_3">
+<rect x="415" y="26" width="149" height="176" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="415" y="26" width="3" height="176" fill="#15803d"/>
+<text x="426" y="110" font-size="11.5" font-weight="650" fill="#15803d">⋈ INNER JOIN</text>
+<text x="426" y="126.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">p.id = l.produit_id</text>
+</g>
+<g data-cell="t:c:source_4">
+<rect x="117" y="158" width="298" height="44" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="123" y1="180" x2="409" y2="180" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+</g>
+<g data-cell="c:filter_1">
+<rect x="564" y="26" width="142" height="176" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="564" y="26" width="3" height="176" fill="#1d4ed8"/>
+<text x="575" y="110" font-size="11.5" font-weight="650" fill="#1d4ed8">σ WHERE</text>
+<text x="575" y="126.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">o.statut = 'PAYEE'</text>
+</g>
+<g data-cell="c:aggregate_1">
+<rect x="707" y="26" width="115" height="176" fill="#fff7ed" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="707" y="26" width="3" height="176" fill="#c2410c"/>
+<text x="718" y="101.75" font-size="11.5" font-weight="650" fill="#c2410c">Σ GROUP BY</text>
+<text x="718" y="118.25" font-size="11.5" fill="#c2410c" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">nom, categorie</text>
+<text x="718" y="134.75" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">total</text>
+</g>
+<g data-cell="c:project_1">
+<rect x="822" y="26" width="96" height="176" fill="#f5f3ff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="822" y="26" width="3" height="176" fill="#6d28d9"/>
+<text x="833" y="93.5" font-size="11.5" font-weight="650" fill="#6d28d9">π SELECT</text>
+<text x="833" y="110" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">nom</text>
+<text x="833" y="126.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">categorie</text>
+<text x="833" y="143" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">ƒ total</text>
+</g>
+<g data-cell="c:sort_1">
+<rect x="918" y="26" width="96" height="176" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="918" y="26" width="3" height="176" fill="#334155"/>
+<text x="929" y="110" font-size="11.5" font-weight="650" fill="#334155">↓ ORDER BY</text>
+<text x="929" y="126.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">total ↓</text>
+</g>
+<g data-cell="c:result">
+<rect x="1014" y="26" width="96" height="176" fill="#ede9fe" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="1014" y="26" width="3" height="176" fill="#5b21b6"/>
+<text x="1025" y="93.5" font-size="11.5" font-weight="650" fill="#5b21b6">▶ RÉSULTAT</text>
+<text x="1025" y="110" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">nom</text>
+<text x="1025" y="126.5" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">categorie</text>
+<text x="1025" y="143" font-size="11.5" fill="#0f172a" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">total</text>
+</g>
+</g></svg>

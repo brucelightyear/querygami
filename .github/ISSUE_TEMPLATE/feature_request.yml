@@ -1,0 +1,24 @@
+name: Feature request · Proposer une fonctionnalité
+description: Suggest an idea or a SQL construct to support · Suggérer une idée ou une construction SQL à prendre en charge
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: English or French welcome · Français ou anglais bienvenus.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case · Problème ou cas d'usage
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution · Solution proposée
+      description: For a new SQL construct, include an example query and how you would expect it to appear in the matrix · Pour une nouvelle construction SQL, joignez une requête d'exemple et la représentation attendue dans la matrice.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered · Alternatives envisagées

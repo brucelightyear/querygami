@@ -1,0 +1,17 @@
+[
+  {"id": "01", "file": "01-selection-simple.sql", "title": "Sélection simple", "description": "Projection de deux colonnes d'une table.", "dialect": "postgres"},
+  {"id": "02", "file": "02-filtrage-projection.sql", "title": "Filtrage et projection", "description": "Filtre WHERE et expression calculée.", "dialect": "postgres"},
+  {"id": "03", "file": "03-jointure-deux-tables.sql", "title": "Jointure entre deux tables", "description": "INNER JOIN entre clients et commandes.", "dialect": "postgres"},
+  {"id": "04", "file": "04-jointures-quatre-tables.sql", "title": "Jointures successives (4 tables)", "description": "Scénario de référence : trois jointures, filtre, agrégation, tri.", "dialect": "postgres"},
+  {"id": "05", "file": "05-agregation-having.sql", "title": "Agrégation, GROUP BY et HAVING", "description": "Regroupement avec filtre sur les groupes, tri et pagination.", "dialect": "postgres"},
+  {"id": "06", "file": "06-indicateurs-financiers.sql", "title": "Indicateurs financiers", "description": "Chiffre d'affaires, marge et taux de marge par région, avec CASE WHEN.", "dialect": "postgres"},
+  {"id": "07", "file": "07-cte-independantes.sql", "title": "CTE indépendantes puis jointures", "description": "Deux CTE agrégées jointes à la table clients.", "dialect": "postgres"},
+  {"id": "08", "file": "08-union-all.sql", "title": "UNION ALL", "description": "Empilement de clients et de fournisseurs.", "dialect": "postgres"},
+  {"id": "09", "file": "09-sous-requete-from.sql", "title": "Sous-requête dans FROM", "description": "Table dérivée agrégée puis filtrée.", "dialect": "postgres"},
+  {"id": "10", "file": "10-fenetrage.sql", "title": "Fonctions de fenêtrage", "description": "Rang et cumul par client.", "dialect": "postgres"},
+  {"id": "11", "file": "11-autojointure.sql", "title": "Autojointure", "description": "Employés et leur manager (même table, alias distincts).", "dialect": "postgres"},
+  {"id": "12", "file": "12-left-join-filtre-droite.sql", "title": "LEFT JOIN filtré à droite", "description": "Le filtre WHERE sur la relation de droite annule l'effet de la jointure externe.", "dialect": "postgres"},
+  {"id": "13", "file": "13-cte-reutilisee.sql", "title": "CTE réutilisée", "description": "Une même CTE utilisée dans deux branches d'une jointure.", "dialect": "postgres"},
+  {"id": "14", "file": "14-requete-invalide.sql", "title": "Requête invalide", "description": "Erreur de syntaxe (parenthèse non fermée).", "dialect": "postgres"},
+  {"id": "15", "file": "15-non-prise-en-charge.sql", "title": "Construction non prise en charge", "description": "CTE récursive : valide, mais non représentée dans cette version.", "dialect": "postgres"}
+]

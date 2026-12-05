@@ -1,0 +1,44 @@
+name: Bug report · Signaler un bogue
+description: Something is wrong or the matrix is misleading · Quelque chose ne fonctionne pas ou la matrice est trompeuse
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or French welcome · Français ou anglais bienvenus.
+        Please anonymize table and column names if needed · Anonymisez les noms de tables et de colonnes si nécessaire.
+  - type: textarea
+    id: sql
+    attributes:
+      label: SQL query · Requête SQL
+      render: sql
+    validations:
+      required: true
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: Dialect · Dialecte
+      options: [PostgreSQL, SQL Server / T-SQL, MySQL, SQLite, Oracle, Snowflake, BigQuery, Spark SQL, DuckDB]
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior · Comportement attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior · Comportement observé
+      description: Screenshots or the exported layout JSON help a lot · Une capture ou le JSON de disposition exporté aide beaucoup.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit · Version ou commit
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and deployment (Docker, local…) · Navigateur et déploiement (Docker, local…)

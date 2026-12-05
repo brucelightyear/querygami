@@ -1,0 +1,8889 @@
+{
+ "ex01": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 23,
+     "end": 30
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "nom",
+       "expression": "nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "ville",
+       "expression": "ville",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "nom",
+      "alias": null,
+      "span": {
+       "start": 7,
+       "end": 10
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "ville",
+      "alias": null,
+      "span": {
+       "start": 12,
+       "end": 17
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "ville",
+      "table": "clients",
+      "column": "ville",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 10
+      }
+     },
+     {
+      "name": "ville",
+      "expression": "ville",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 12,
+       "end": 17
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 17
+    },
+    "business": "Produire nom et ville"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 10
+      }
+     },
+     {
+      "name": "ville",
+      "expression": "ville",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 12,
+       "end": 17
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 2 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex02": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "produits",
+    "alias": "p",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "produits",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 73,
+     "end": 83
+    },
+    "business": "Lire la table produits"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "p.actif = TRUE AND p.prix > 100",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "p.actif = TRUE AND p.prix > 100",
+      "alias": null,
+      "span": {
+       "start": 90,
+       "end": 123
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "p.actif",
+      "table": "produits",
+      "column": "actif",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "p.prix",
+      "table": "produits",
+      "column": "prix",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 84,
+     "end": 123
+    },
+    "business": "Garder les lignes où p.actif = TRUE AND p.prix > 100"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "reference",
+       "expression": "p.reference",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "libelle",
+       "expression": "p.libelle",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "prix_ttc",
+       "expression": "p.prix * 1.2",
+       "kind": "COMPUTED"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "p.reference",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "p.libelle",
+      "alias": null,
+      "span": {
+       "start": 28,
+       "end": 37
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "p.prix * 1.2",
+      "alias": "prix_ttc",
+      "span": {
+       "start": 43,
+       "end": 67
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "p.reference",
+      "table": "produits",
+      "column": "reference",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "p.libelle",
+      "table": "produits",
+      "column": "libelle",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "p.prix",
+      "table": "produits",
+      "column": "prix",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "reference",
+      "expression": "p.reference",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "libelle",
+      "expression": "p.libelle",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 37
+      }
+     },
+     {
+      "name": "prix_ttc",
+      "expression": "p.prix * 1.2",
+      "kind": "COMPUTED",
+      "conditional": false,
+      "span": {
+       "start": 43,
+       "end": 67
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 67
+    },
+    "business": "Produire reference, libelle et prix_ttc ; calculer prix_ttc"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "reference",
+      "expression": "p.reference",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "libelle",
+      "expression": "p.libelle",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 37
+      }
+     },
+     {
+      "name": "prix_ttc",
+      "expression": "p.prix * 1.2",
+      "kind": "COMPUTED",
+      "conditional": false,
+      "span": {
+       "start": 43,
+       "end": 67
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex03": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": "c",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 58,
+     "end": 67
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 73,
+     "end": 84
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "o.client_id = c.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "c"
+     ],
+     "rightRelation": "o"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.client_id = c.id",
+      "alias": null,
+      "span": {
+       "start": 92,
+       "end": 110
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 68,
+     "end": 110
+    },
+    "business": "Associer clients (c) et commandes (o) lorsque o.client_id = c.id"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "nom",
+       "expression": "c.nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "date_commande",
+       "expression": "o.date_commande",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "montant",
+       "expression": "o.montant",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "c.nom",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.date_commande",
+      "alias": null,
+      "span": {
+       "start": 22,
+       "end": 37
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.montant",
+      "alias": null,
+      "span": {
+       "start": 43,
+       "end": 52
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.date_commande",
+      "table": "commandes",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "name": "date_commande",
+      "expression": "o.date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 22,
+       "end": 37
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 43,
+       "end": 52
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 52
+    },
+    "business": "Produire nom, date_commande et montant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "name": "date_commande",
+      "expression": "o.date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 22,
+       "end": 37
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 43,
+       "end": 52
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex04": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": "c",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 78,
+     "end": 87
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 93,
+     "end": 104
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "o.client_id = c.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "c"
+     ],
+     "rightRelation": "o"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.client_id = c.id",
+      "alias": null,
+      "span": {
+       "start": 112,
+       "end": 130
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 88,
+     "end": 130
+    },
+    "business": "Associer clients (c) et commandes (o) lorsque o.client_id = c.id"
+   },
+   {
+    "id": "source_3",
+    "type": "TABLE_SCAN",
+    "label": "lignes",
+    "alias": "l",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "lignes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 136,
+     "end": 144
+    },
+    "business": "Lire la table lignes"
+   },
+   {
+    "id": "join_2",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1",
+     "source_3"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "l.commande_id = o.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "c",
+      "o"
+     ],
+     "rightRelation": "l"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "l.commande_id = o.id",
+      "alias": null,
+      "span": {
+       "start": 152,
+       "end": 172
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "l.commande_id",
+      "table": "lignes",
+      "column": "commande_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.id",
+      "table": "commandes",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 131,
+     "end": 172
+    },
+    "business": "Ajouter lignes (l) lorsque l.commande_id = o.id"
+   },
+   {
+    "id": "source_4",
+    "type": "TABLE_SCAN",
+    "label": "produits",
+    "alias": "p",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "produits",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 178,
+     "end": 188
+    },
+    "business": "Lire la table produits"
+   },
+   {
+    "id": "join_3",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_2",
+     "source_4"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "p.id = l.produit_id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "c",
+      "o",
+      "l"
+     ],
+     "rightRelation": "p"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "p.id = l.produit_id",
+      "alias": null,
+      "span": {
+       "start": 196,
+       "end": 215
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "p.id",
+      "table": "produits",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "l.produit_id",
+      "table": "lignes",
+      "column": "produit_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 173,
+     "end": 215
+    },
+    "business": "Ajouter produits (p) lorsque p.id = l.produit_id"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_3"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.statut = 'PAYEE'",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.statut = 'PAYEE'",
+      "alias": null,
+      "span": {
+       "start": 222,
+       "end": 240
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.statut",
+      "table": "commandes",
+      "column": "statut",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 216,
+     "end": 240
+    },
+    "business": "Garder les lignes où o.statut = 'PAYEE'"
+   },
+   {
+    "id": "aggregate_1",
+    "type": "AGGREGATE",
+    "label": "GROUP BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "groupBy": [
+      "c.nom",
+      "p.categorie"
+     ],
+     "aggregates": [
+      {
+       "expression": "SUM(l.quantite * l.prix)",
+       "alias": "total"
+      }
+     ],
+     "modifiers": []
+    },
+    "expressions": [
+     {
+      "role": "group key",
+      "sql": "c.nom",
+      "alias": null,
+      "span": {
+       "start": 254,
+       "end": 259
+      }
+     },
+     {
+      "role": "group key",
+      "sql": "p.categorie",
+      "alias": null,
+      "span": {
+       "start": 265,
+       "end": 276
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "SUM(l.quantite * l.prix)",
+      "alias": "total",
+      "span": {
+       "start": 39,
+       "end": 63
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "p.categorie",
+      "table": "produits",
+      "column": "categorie",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "l.quantite",
+      "table": "lignes",
+      "column": "quantite",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "l.prix",
+      "table": "lignes",
+      "column": "prix",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 241,
+     "end": 276
+    },
+    "business": "Regrouper par nom et categorie ; calculer total"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "aggregate_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "nom",
+       "expression": "c.nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "categorie",
+       "expression": "p.categorie",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "total",
+       "expression": "SUM(l.quantite * l.prix)",
+       "kind": "AGGREGATE"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "c.nom",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "p.categorie",
+      "alias": null,
+      "span": {
+       "start": 22,
+       "end": 33
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "SUM(l.quantite * l.prix)",
+      "alias": "total",
+      "span": {
+       "start": 39,
+       "end": 72
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "p.categorie",
+      "table": "produits",
+      "column": "categorie",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "l.quantite",
+      "table": "lignes",
+      "column": "quantite",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "l.prix",
+      "table": "lignes",
+      "column": "prix",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "name": "categorie",
+      "expression": "p.categorie",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 22,
+       "end": 33
+      }
+     },
+     {
+      "name": "total",
+      "expression": "SUM(l.quantite * l.prix)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 39,
+       "end": 72
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 72
+    },
+    "business": "Produire nom, categorie et total"
+   },
+   {
+    "id": "sort_1",
+    "type": "SORT",
+    "label": "ORDER BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "keys": [
+      {
+       "expression": "total",
+       "direction": "DESC",
+       "nulls": "FIRST",
+       "position": null
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "sort key",
+      "sql": "total DESC",
+      "alias": null,
+      "span": {
+       "start": 286,
+       "end": 296
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "total",
+      "table": null,
+      "column": "total",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 277,
+     "end": 296
+    },
+    "business": "Trier les résultats par total décroissant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "sort_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "name": "categorie",
+      "expression": "p.categorie",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 22,
+       "end": 33
+      }
+     },
+     {
+      "name": "total",
+      "expression": "SUM(l.quantite * l.prix)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 39,
+       "end": 72
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_3",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_2",
+    "target": "join_3",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_4",
+    "target": "join_3",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_3",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "aggregate_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "aggregate_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "sort_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "sort_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex05": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 94,
+     "end": 105
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.date_commande >= CAST('2026-01-01' AS DATE)",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.date_commande >= CAST('2026-01-01' AS DATE)",
+      "alias": null,
+      "span": {
+       "start": 112,
+       "end": 148
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.date_commande",
+      "table": "commandes",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 106,
+     "end": 148
+    },
+    "business": "Garder les lignes où o.date_commande >= CAST('2026-01-01' AS DATE)"
+   },
+   {
+    "id": "aggregate_1",
+    "type": "AGGREGATE",
+    "label": "GROUP BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "groupBy": [
+      "o.client_id"
+     ],
+     "aggregates": [
+      {
+       "expression": "COUNT(*)",
+       "alias": "nb_commandes"
+      },
+      {
+       "expression": "AVG(o.montant)",
+       "alias": "panier_moyen"
+      }
+     ],
+     "modifiers": []
+    },
+    "expressions": [
+     {
+      "role": "group key",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 158,
+       "end": 169
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "COUNT(*)",
+      "alias": "nb_commandes",
+      "span": {
+       "start": 28,
+       "end": 36
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "AVG(o.montant)",
+      "alias": "panier_moyen",
+      "span": {
+       "start": 58,
+       "end": 72
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 149,
+     "end": 169
+    },
+    "business": "Regrouper par client_id ; calculer nb_commandes et panier_moyen"
+   },
+   {
+    "id": "filter_2",
+    "type": "FILTER",
+    "label": "HAVING",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "aggregate_1"
+    ],
+    "parameters": {
+     "phase": "HAVING",
+     "condition": "COUNT(*) >= 5",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "COUNT(*) >= 5",
+      "alias": null,
+      "span": {
+       "start": 177,
+       "end": 190
+      }
+     }
+    ],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 170,
+     "end": 190
+    },
+    "business": "Garder les groupes où COUNT(*) >= 5"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "o.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "nb_commandes",
+       "expression": "COUNT(*)",
+       "kind": "AGGREGATE"
+      },
+      {
+       "name": "panier_moyen",
+       "expression": "AVG(o.montant)",
+       "kind": "AGGREGATE"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "COUNT(*)",
+      "alias": "nb_commandes",
+      "span": {
+       "start": 28,
+       "end": 52
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "AVG(o.montant)",
+      "alias": "panier_moyen",
+      "span": {
+       "start": 58,
+       "end": 88
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "nb_commandes",
+      "expression": "COUNT(*)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 52
+      }
+     },
+     {
+      "name": "panier_moyen",
+      "expression": "AVG(o.montant)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 58,
+       "end": 88
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 88
+    },
+    "business": "Produire client_id, nb_commandes et panier_moyen"
+   },
+   {
+    "id": "sort_1",
+    "type": "SORT",
+    "label": "ORDER BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "keys": [
+      {
+       "expression": "nb_commandes",
+       "direction": "DESC",
+       "nulls": "FIRST",
+       "position": null
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "sort key",
+      "sql": "nb_commandes DESC",
+      "alias": null,
+      "span": {
+       "start": 200,
+       "end": 217
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "nb_commandes",
+      "table": null,
+      "column": "nb_commandes",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 191,
+     "end": 217
+    },
+    "business": "Trier les résultats par nb_commandes décroissant"
+   },
+   {
+    "id": "limit_1",
+    "type": "LIMIT",
+    "label": "LIMIT / OFFSET",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "sort_1"
+    ],
+    "parameters": {
+     "limit": "20",
+     "offset": "0",
+     "style": "LIMIT",
+     "withTies": false,
+     "percent": false
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 218,
+     "end": 235
+    },
+    "business": "Ignorer les 0 premières lignes puis en garder 20"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "limit_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "nb_commandes",
+      "expression": "COUNT(*)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 52
+      }
+     },
+     {
+      "name": "panier_moyen",
+      "expression": "AVG(o.montant)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 58,
+       "end": 88
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "aggregate_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "aggregate_1",
+    "target": "filter_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_2",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "sort_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "sort_1",
+    "target": "limit_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "limit_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex06": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "faits_ventes",
+    "alias": "f",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "faits_ventes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 330,
+     "end": 344
+    },
+    "business": "Lire la table faits_ventes"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "regions",
+    "alias": "r",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "regions",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 350,
+     "end": 359
+    },
+    "business": "Lire la table regions"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "r.id = f.region_id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "f"
+     ],
+     "rightRelation": "r"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "r.id = f.region_id",
+      "alias": null,
+      "span": {
+       "start": 367,
+       "end": 385
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "r.id",
+      "table": "regions",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.region_id",
+      "table": "faits_ventes",
+      "column": "region_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 345,
+     "end": 385
+    },
+    "business": "Associer faits_ventes (f) et regions (r) lorsque r.id = f.region_id"
+   },
+   {
+    "id": "source_3",
+    "type": "TABLE_SCAN",
+    "label": "calendrier",
+    "alias": "k",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "calendrier",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 391,
+     "end": 403
+    },
+    "business": "Lire la table calendrier"
+   },
+   {
+    "id": "join_2",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1",
+     "source_3"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "k.date_jour = f.date_vente",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "f",
+      "r"
+     ],
+     "rightRelation": "k"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "k.date_jour = f.date_vente",
+      "alias": null,
+      "span": {
+       "start": 411,
+       "end": 437
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "k.date_jour",
+      "table": "calendrier",
+      "column": "date_jour",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.date_vente",
+      "table": "faits_ventes",
+      "column": "date_vente",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 386,
+     "end": 437
+    },
+    "business": "Ajouter calendrier (k) lorsque k.date_jour = f.date_vente"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_2"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "k.annee = 2026",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "k.annee = 2026",
+      "alias": null,
+      "span": {
+       "start": 444,
+       "end": 458
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "k.annee",
+      "table": "calendrier",
+      "column": "annee",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 438,
+     "end": 458
+    },
+    "business": "Garder les lignes où k.annee = 2026"
+   },
+   {
+    "id": "aggregate_1",
+    "type": "AGGREGATE",
+    "label": "GROUP BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "groupBy": [
+      "r.nom"
+     ],
+     "aggregates": [
+      {
+       "expression": "SUM(f.chiffre_affaires)",
+       "alias": "ca"
+      },
+      {
+       "expression": "SUM(f.chiffre_affaires - f.cout_achat)",
+       "alias": "marge_brute"
+      },
+      {
+       "expression": "SUM(CASE WHEN f.canal = 'WEB' THEN f.chiffre_affaires ELSE 0 END)",
+       "alias": "ca_web"
+      }
+     ],
+     "modifiers": []
+    },
+    "expressions": [
+     {
+      "role": "group key",
+      "sql": "r.nom",
+      "alias": null,
+      "span": {
+       "start": 468,
+       "end": 473
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "SUM(f.chiffre_affaires)",
+      "alias": "ca",
+      "span": {
+       "start": 32,
+       "end": 55
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "SUM(f.chiffre_affaires - f.cout_achat)",
+      "alias": "marge_brute",
+      "span": {
+       "start": 67,
+       "end": 105
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "SUM(CASE WHEN f.canal = 'WEB' THEN f.chiffre_affaires ELSE 0 END)",
+      "alias": "ca_web",
+      "span": {
+       "start": 249,
+       "end": 314
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "r.nom",
+      "table": "regions",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.chiffre_affaires",
+      "table": "faits_ventes",
+      "column": "chiffre_affaires",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.cout_achat",
+      "table": "faits_ventes",
+      "column": "cout_achat",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.canal",
+      "table": "faits_ventes",
+      "column": "canal",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 459,
+     "end": 473
+    },
+    "business": "Regrouper par nom ; calculer ca, marge_brute et ca_web"
+   },
+   {
+    "id": "filter_2",
+    "type": "FILTER",
+    "label": "HAVING",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "aggregate_1"
+    ],
+    "parameters": {
+     "phase": "HAVING",
+     "condition": "SUM(f.chiffre_affaires) > 0",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "SUM(f.chiffre_affaires) > 0",
+      "alias": null,
+      "span": {
+       "start": 481,
+       "end": 508
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "f.chiffre_affaires",
+      "table": "faits_ventes",
+      "column": "chiffre_affaires",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 474,
+     "end": 508
+    },
+    "business": "Garder les groupes où SUM(f.chiffre_affaires) > 0"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "region",
+       "expression": "r.nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "ca",
+       "expression": "SUM(f.chiffre_affaires)",
+       "kind": "AGGREGATE"
+      },
+      {
+       "name": "marge_brute",
+       "expression": "SUM(f.chiffre_affaires - f.cout_achat)",
+       "kind": "AGGREGATE"
+      },
+      {
+       "name": "taux_marge",
+       "expression": "ROUND(100.0 * SUM(f.chiffre_affaires - f.cout_achat) / NULLIF(SUM(f.chiffre_affaires), 0), 2)",
+       "kind": "AGGREGATE"
+      },
+      {
+       "name": "ca_web",
+       "expression": "SUM(CASE WHEN f.canal = 'WEB' THEN f.chiffre_affaires ELSE 0 END)",
+       "kind": "AGGREGATE"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "r.nom",
+      "alias": "region",
+      "span": {
+       "start": 11,
+       "end": 26
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "SUM(f.chiffre_affaires)",
+      "alias": "ca",
+      "span": {
+       "start": 32,
+       "end": 61
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "SUM(f.chiffre_affaires - f.cout_achat)",
+      "alias": "marge_brute",
+      "span": {
+       "start": 67,
+       "end": 120
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "ROUND(100.0 * SUM(f.chiffre_affaires - f.cout_achat) / NULLIF(SUM(f.chiffre_affaires), 0), 2)",
+      "alias": "taux_marge",
+      "span": {
+       "start": 126,
+       "end": 243
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "SUM(CASE WHEN f.canal = 'WEB' THEN f.chiffre_affaires ELSE 0 END)",
+      "alias": "ca_web",
+      "span": {
+       "start": 249,
+       "end": 324
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "r.nom",
+      "table": "regions",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.chiffre_affaires",
+      "table": "faits_ventes",
+      "column": "chiffre_affaires",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.cout_achat",
+      "table": "faits_ventes",
+      "column": "cout_achat",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "f.canal",
+      "table": "faits_ventes",
+      "column": "canal",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "region",
+      "expression": "r.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 26
+      }
+     },
+     {
+      "name": "ca",
+      "expression": "SUM(f.chiffre_affaires)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 32,
+       "end": 61
+      }
+     },
+     {
+      "name": "marge_brute",
+      "expression": "SUM(f.chiffre_affaires - f.cout_achat)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 67,
+       "end": 120
+      }
+     },
+     {
+      "name": "taux_marge",
+      "expression": "ROUND(100.0 * SUM(f.chiffre_affaires - f.cout_achat) / NULLIF(SUM(f.chiffre_affaires), 0), 2)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 126,
+       "end": 243
+      }
+     },
+     {
+      "name": "ca_web",
+      "expression": "SUM(CASE WHEN f.canal = 'WEB' THEN f.chiffre_affaires ELSE 0 END)",
+      "kind": "AGGREGATE",
+      "conditional": true,
+      "span": {
+       "start": 249,
+       "end": 324
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 324
+    },
+    "business": "Produire region, ca, marge_brute, taux_marge et ca_web"
+   },
+   {
+    "id": "sort_1",
+    "type": "SORT",
+    "label": "ORDER BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "keys": [
+      {
+       "expression": "marge_brute",
+       "direction": "DESC",
+       "nulls": "FIRST",
+       "position": null
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "sort key",
+      "sql": "marge_brute DESC",
+      "alias": null,
+      "span": {
+       "start": 518,
+       "end": 534
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "marge_brute",
+      "table": null,
+      "column": "marge_brute",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 509,
+     "end": 534
+    },
+    "business": "Trier les résultats par marge_brute décroissant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "sort_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "region",
+      "expression": "r.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 26
+      }
+     },
+     {
+      "name": "ca",
+      "expression": "SUM(f.chiffre_affaires)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 32,
+       "end": 61
+      }
+     },
+     {
+      "name": "marge_brute",
+      "expression": "SUM(f.chiffre_affaires - f.cout_achat)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 67,
+       "end": 120
+      }
+     },
+     {
+      "name": "taux_marge",
+      "expression": "ROUND(100.0 * SUM(f.chiffre_affaires - f.cout_achat) / NULLIF(SUM(f.chiffre_affaires), 0), 2)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 126,
+       "end": 243
+      }
+     },
+     {
+      "name": "ca_web",
+      "expression": "SUM(CASE WHEN f.canal = 'WEB' THEN f.chiffre_affaires ELSE 0 END)",
+      "kind": "AGGREGATE",
+      "conditional": true,
+      "span": {
+       "start": 249,
+       "end": 324
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 5 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_3",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_2",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "aggregate_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "aggregate_1",
+    "target": "filter_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_2",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "sort_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "sort_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex07": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": "c",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 358,
+     "end": 367
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "cte_1",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 88,
+     "end": 99
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [
+     "source_2"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.statut = 'PAYEE'",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.statut = 'PAYEE'",
+      "alias": null,
+      "span": {
+       "start": 110,
+       "end": 128
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.statut",
+      "table": "commandes",
+      "column": "statut",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 104,
+     "end": 128
+    },
+    "business": "Garder les lignes où o.statut = 'PAYEE'"
+   },
+   {
+    "id": "aggregate_1",
+    "type": "AGGREGATE",
+    "label": "GROUP BY",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "groupBy": [
+      "o.client_id"
+     ],
+     "aggregates": [
+      {
+       "expression": "SUM(o.montant)",
+       "alias": "total_achats"
+      }
+     ],
+     "modifiers": []
+    },
+    "expressions": [
+     {
+      "role": "group key",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 142,
+       "end": 153
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "SUM(o.montant)",
+      "alias": "total_achats",
+      "span": {
+       "start": 48,
+       "end": 62
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 133,
+     "end": 153
+    },
+    "business": "Regrouper par client_id ; calculer total_achats"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [
+     "aggregate_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "o.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "total_achats",
+       "expression": "SUM(o.montant)",
+       "kind": "AGGREGATE"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 35,
+       "end": 46
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "SUM(o.montant)",
+      "alias": "total_achats",
+      "span": {
+       "start": 48,
+       "end": 78
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 35,
+       "end": 46
+      }
+     },
+     {
+      "name": "total_achats",
+      "expression": "SUM(o.montant)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 48,
+       "end": 78
+      }
+     }
+    ],
+    "span": {
+     "start": 28,
+     "end": 78
+    },
+    "business": "Produire client_id et total_achats"
+   },
+   {
+    "id": "cteref_1",
+    "type": "CTE_REF",
+    "label": "ventes_client",
+    "alias": "v",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "cte": "ventes_client",
+     "reference": 1,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "total_achats",
+      "expression": "total_achats",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 373,
+     "end": 388
+    },
+    "business": "Reprendre le résultat de la CTE ventes_client"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "cteref_1"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "v.client_id = c.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "c"
+     ],
+     "rightRelation": "v"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "v.client_id = c.id",
+      "alias": null,
+      "span": {
+       "start": 396,
+       "end": 414
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "v.client_id",
+      "table": "ventes_client",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 368,
+     "end": 414
+    },
+    "business": "Associer clients (c) et ventes_client (v) lorsque v.client_id = c.id"
+   },
+   {
+    "id": "source_3",
+    "type": "TABLE_SCAN",
+    "label": "retours",
+    "alias": "r",
+    "scope": "cte_2",
+    "inputs": [],
+    "parameters": {
+     "table": "retours",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 233,
+     "end": 242
+    },
+    "business": "Lire la table retours"
+   },
+   {
+    "id": "aggregate_2",
+    "type": "AGGREGATE",
+    "label": "GROUP BY",
+    "alias": null,
+    "scope": "cte_2",
+    "inputs": [
+     "source_3"
+    ],
+    "parameters": {
+     "groupBy": [
+      "r.client_id"
+     ],
+     "aggregates": [
+      {
+       "expression": "COUNT(*)",
+       "alias": "nb_retours"
+      }
+     ],
+     "modifiers": []
+    },
+    "expressions": [
+     {
+      "role": "group key",
+      "sql": "r.client_id",
+      "alias": null,
+      "span": {
+       "start": 256,
+       "end": 267
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "COUNT(*)",
+      "alias": "nb_retours",
+      "span": {
+       "start": 201,
+       "end": 209
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "r.client_id",
+      "table": "retours",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 247,
+     "end": 267
+    },
+    "business": "Regrouper par client_id ; calculer nb_retours"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "cte_2",
+    "inputs": [
+     "aggregate_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "r.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "nb_retours",
+       "expression": "COUNT(*)",
+       "kind": "AGGREGATE"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "r.client_id",
+      "alias": null,
+      "span": {
+       "start": 188,
+       "end": 199
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "COUNT(*)",
+      "alias": "nb_retours",
+      "span": {
+       "start": 201,
+       "end": 223
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "r.client_id",
+      "table": "retours",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "r.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 188,
+       "end": 199
+      }
+     },
+     {
+      "name": "nb_retours",
+      "expression": "COUNT(*)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 201,
+       "end": 223
+      }
+     }
+    ],
+    "span": {
+     "start": 181,
+     "end": 223
+    },
+    "business": "Produire client_id et nb_retours"
+   },
+   {
+    "id": "cteref_2",
+    "type": "CTE_REF",
+    "label": "retours_client",
+    "alias": "rc",
+    "scope": "root",
+    "inputs": [
+     "project_2"
+    ],
+    "parameters": {
+     "cte": "retours_client",
+     "reference": 1,
+     "cteScope": "cte_2"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "nb_retours",
+      "expression": "nb_retours",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 425,
+     "end": 442
+    },
+    "business": "Reprendre le résultat de la CTE retours_client"
+   },
+   {
+    "id": "join_2",
+    "type": "JOIN",
+    "label": "LEFT JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1",
+     "cteref_2"
+    ],
+    "parameters": {
+     "joinType": "LEFT",
+     "condition": "rc.client_id = c.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "LEFT",
+     "leftRelations": [
+      "c",
+      "v"
+     ],
+     "rightRelation": "rc"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "rc.client_id = c.id",
+      "alias": null,
+      "span": {
+       "start": 450,
+       "end": 469
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "rc.client_id",
+      "table": "retours_client",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 415,
+     "end": 469
+    },
+    "business": "Conserver toutes les lignes de l'ensemble précédent et compléter avec retours_client (rc) si rc.client_id = c.id"
+   },
+   {
+    "id": "project_3",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "nom",
+       "expression": "c.nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "total_achats",
+       "expression": "v.total_achats",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "nb_retours",
+       "expression": "COALESCE(rc.nb_retours, 0)",
+       "kind": "COMPUTED"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "c.nom",
+      "alias": null,
+      "span": {
+       "start": 281,
+       "end": 286
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "v.total_achats",
+      "alias": null,
+      "span": {
+       "start": 292,
+       "end": 306
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "COALESCE(rc.nb_retours, 0)",
+      "alias": "nb_retours",
+      "span": {
+       "start": 312,
+       "end": 352
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "v.total_achats",
+      "table": "ventes_client",
+      "column": "total_achats",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "rc.nb_retours",
+      "table": "retours_client",
+      "column": "nb_retours",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 281,
+       "end": 286
+      }
+     },
+     {
+      "name": "total_achats",
+      "expression": "v.total_achats",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 292,
+       "end": 306
+      }
+     },
+     {
+      "name": "nb_retours",
+      "expression": "COALESCE(rc.nb_retours, 0)",
+      "kind": "COMPUTED",
+      "conditional": false,
+      "span": {
+       "start": 312,
+       "end": 352
+      }
+     }
+    ],
+    "span": {
+     "start": 270,
+     "end": 352
+    },
+    "business": "Produire nom, total_achats et nb_retours ; calculer nb_retours"
+   },
+   {
+    "id": "sort_1",
+    "type": "SORT",
+    "label": "ORDER BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_3"
+    ],
+    "parameters": {
+     "keys": [
+      {
+       "expression": "v.total_achats",
+       "direction": "DESC",
+       "nulls": "FIRST",
+       "position": null
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "sort key",
+      "sql": "v.total_achats DESC",
+      "alias": null,
+      "span": {
+       "start": 479,
+       "end": 498
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "v.total_achats",
+      "table": "ventes_client",
+      "column": "total_achats",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 470,
+     "end": 498
+    },
+    "business": "Trier les résultats par total_achats décroissant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "sort_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 281,
+       "end": 286
+      }
+     },
+     {
+      "name": "total_achats",
+      "expression": "v.total_achats",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 292,
+       "end": 306
+      }
+     },
+     {
+      "name": "nb_retours",
+      "expression": "COALESCE(rc.nb_retours, 0)",
+      "kind": "COMPUTED",
+      "conditional": false,
+      "span": {
+       "start": 312,
+       "end": 352
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_2",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "aggregate_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "aggregate_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "cteref_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "cteref_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "source_3",
+    "target": "aggregate_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "aggregate_2",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_2",
+    "target": "cteref_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "join_1",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "cteref_2",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_2",
+    "target": "project_3",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_3",
+    "target": "sort_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "sort_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "cte_1",
+    "kind": "CTE",
+    "name": "ventes_client",
+    "parent": "root"
+   },
+   {
+    "id": "cte_2",
+    "kind": "CTE",
+    "name": "retours_client",
+    "parent": "root"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex08": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 44,
+     "end": 51
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "actif = TRUE",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "actif = TRUE",
+      "alias": null,
+      "span": {
+       "start": 58,
+       "end": 70
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "actif",
+      "table": "clients",
+      "column": "actif",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 52,
+     "end": 70
+    },
+    "business": "Garder les lignes où actif = TRUE"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "id",
+       "expression": "id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "nom",
+       "expression": "nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "type_tiers",
+       "expression": "'CLIENT'",
+       "kind": "CONSTANT"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "id",
+      "alias": null,
+      "span": {
+       "start": 7,
+       "end": 9
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "nom",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 14
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "'CLIENT'",
+      "alias": "type_tiers",
+      "span": {
+       "start": 16,
+       "end": 38
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 9
+      }
+     },
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 14
+      }
+     },
+     {
+      "name": "type_tiers",
+      "expression": "'CLIENT'",
+      "kind": "CONSTANT",
+      "conditional": false,
+      "span": {
+       "start": 16,
+       "end": 38
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 38
+    },
+    "business": "Produire id, nom et type_tiers"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "fournisseurs",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "fournisseurs",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 141,
+     "end": 153
+    },
+    "business": "Lire la table fournisseurs"
+   },
+   {
+    "id": "filter_2",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_2"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "pays = 'FR'",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "pays = 'FR'",
+      "alias": null,
+      "span": {
+       "start": 160,
+       "end": 171
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "pays",
+      "table": "fournisseurs",
+      "column": "pays",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 154,
+     "end": 171
+    },
+    "business": "Garder les lignes où pays = 'FR'"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "id",
+       "expression": "id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "raison_sociale",
+       "expression": "raison_sociale",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "type_tiers",
+       "expression": "'FOURNISSEUR'",
+       "kind": "CONSTANT"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "id",
+      "alias": null,
+      "span": {
+       "start": 88,
+       "end": 90
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "raison_sociale",
+      "alias": null,
+      "span": {
+       "start": 92,
+       "end": 106
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "'FOURNISSEUR'",
+      "alias": "type_tiers",
+      "span": {
+       "start": 108,
+       "end": 135
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "id",
+      "table": "fournisseurs",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "raison_sociale",
+      "table": "fournisseurs",
+      "column": "raison_sociale",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 88,
+       "end": 90
+      }
+     },
+     {
+      "name": "raison_sociale",
+      "expression": "raison_sociale",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 92,
+       "end": 106
+      }
+     },
+     {
+      "name": "type_tiers",
+      "expression": "'FOURNISSEUR'",
+      "kind": "CONSTANT",
+      "conditional": false,
+      "span": {
+       "start": 108,
+       "end": 135
+      }
+     }
+    ],
+    "span": {
+     "start": 81,
+     "end": 135
+    },
+    "business": "Produire id, raison_sociale et type_tiers"
+   },
+   {
+    "id": "setop_1",
+    "type": "SET_OP",
+    "label": "UNION ALL",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1",
+     "project_2"
+    ],
+    "parameters": {
+     "operator": "UNION",
+     "distinct": false,
+     "branches": 2
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "type_tiers",
+      "expression": "type_tiers",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 71,
+     "end": 80
+    },
+    "business": "Empiler les deux ensembles (doublons conservés)"
+   },
+   {
+    "id": "sort_1",
+    "type": "SORT",
+    "label": "ORDER BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "setop_1"
+    ],
+    "parameters": {
+     "keys": [
+      {
+       "expression": "nom",
+       "direction": "ASC",
+       "nulls": "LAST",
+       "position": null
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "sort key",
+      "sql": "nom",
+      "alias": null,
+      "span": {
+       "start": 181,
+       "end": 184
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "nom",
+      "table": "",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 172,
+     "end": 184
+    },
+    "business": "Trier les résultats par nom croissant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "sort_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "type_tiers",
+      "expression": "type_tiers",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "source_2",
+    "target": "filter_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_2",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "setop_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "project_2",
+    "target": "setop_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "setop_1",
+    "target": "sort_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "sort_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex09": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "subquery_1",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 108,
+     "end": 119
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "aggregate_1",
+    "type": "AGGREGATE",
+    "label": "GROUP BY",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "groupBy": [
+      "o.client_id"
+     ],
+     "aggregates": [
+      {
+       "expression": "COUNT(*)",
+       "alias": "nb_commandes"
+      }
+     ],
+     "modifiers": []
+    },
+    "expressions": [
+     {
+      "role": "group key",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 133,
+       "end": 144
+      }
+     },
+     {
+      "role": "aggregate",
+      "sql": "COUNT(*)",
+      "alias": "nb_commandes",
+      "span": {
+       "start": 74,
+       "end": 82
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 124,
+     "end": 144
+    },
+    "business": "Regrouper par client_id ; calculer nb_commandes"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [
+     "aggregate_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "o.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "nb_commandes",
+       "expression": "COUNT(*)",
+       "kind": "AGGREGATE"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 61,
+       "end": 72
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "COUNT(*)",
+      "alias": "nb_commandes",
+      "span": {
+       "start": 74,
+       "end": 98
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 61,
+       "end": 72
+      }
+     },
+     {
+      "name": "nb_commandes",
+      "expression": "COUNT(*)",
+      "kind": "AGGREGATE",
+      "conditional": false,
+      "span": {
+       "start": 74,
+       "end": 98
+      }
+     }
+    ],
+    "span": {
+     "start": 54,
+     "end": 98
+    },
+    "business": "Produire client_id et nb_commandes"
+   },
+   {
+    "id": "subquery_1",
+    "type": "SUBQUERY",
+    "label": "t",
+    "alias": "t",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "scope": "subquery_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "nb_commandes",
+      "expression": "nb_commandes",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 150,
+     "end": 151
+    },
+    "business": "Nommer le résultat intermédiaire « t »"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "subquery_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "t.nb_commandes > 10",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "t.nb_commandes > 10",
+      "alias": null,
+      "span": {
+       "start": 158,
+       "end": 177
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "t.nb_commandes",
+      "table": "t",
+      "column": "nb_commandes",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 152,
+     "end": 177
+    },
+    "business": "Garder les lignes où t.nb_commandes > 10"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "t.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "nb_commandes",
+       "expression": "t.nb_commandes",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "t.client_id",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "t.nb_commandes",
+      "alias": null,
+      "span": {
+       "start": 28,
+       "end": 42
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "t.client_id",
+      "table": "t",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "t.nb_commandes",
+      "table": "t",
+      "column": "nb_commandes",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "t.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "nb_commandes",
+      "expression": "t.nb_commandes",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 42
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 42
+    },
+    "business": "Produire client_id et nb_commandes"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_2"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "t.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "nb_commandes",
+      "expression": "t.nb_commandes",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 42
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 2 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "aggregate_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "aggregate_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "subquery_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "subquery_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_2",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "subquery_1",
+    "kind": "SUBQUERY",
+    "name": "t",
+    "parent": "root"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex10": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 233,
+     "end": 244
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.statut = 'PAYEE'",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.statut = 'PAYEE'",
+      "alias": null,
+      "span": {
+       "start": 251,
+       "end": 269
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.statut",
+      "table": "commandes",
+      "column": "statut",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 245,
+     "end": 269
+    },
+    "business": "Garder les lignes où o.statut = 'PAYEE'"
+   },
+   {
+    "id": "window_1",
+    "type": "WINDOW",
+    "label": "FENÊTRAGE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "functions": [
+      {
+       "function": "ROW_NUMBER()",
+       "partitionBy": [
+        "o.client_id"
+       ],
+       "orderBy": "ORDER BY o.date_commande",
+       "frame": null,
+       "window": null,
+       "alias": "rang",
+       "expression": "ROW_NUMBER() OVER (PARTITION BY o.client_id ORDER BY o.date_commande)"
+      },
+      {
+       "function": "SUM(o.montant)",
+       "partitionBy": [
+        "o.client_id"
+       ],
+       "orderBy": "ORDER BY o.date_commande",
+       "frame": null,
+       "window": null,
+       "alias": "cumul",
+       "expression": "SUM(o.montant) OVER (PARTITION BY o.client_id ORDER BY o.date_commande)"
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "window",
+      "sql": "ROW_NUMBER() OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "alias": "rang",
+      "span": {
+       "start": 64,
+       "end": 133
+      }
+     },
+     {
+      "role": "window",
+      "sql": "SUM(o.montant) OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "alias": "cumul",
+      "span": {
+       "start": 147,
+       "end": 218
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.date_commande",
+      "table": "commandes",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": null,
+    "business": "Calculer rang et cumul sur une fenêtre par client_id, sans réduire les lignes"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "window_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "o.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "date_commande",
+       "expression": "o.date_commande",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "montant",
+       "expression": "o.montant",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "rang",
+       "expression": "ROW_NUMBER() OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+       "kind": "WINDOW"
+      },
+      {
+       "name": "cumul",
+       "expression": "SUM(o.montant) OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+       "kind": "WINDOW"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.date_commande",
+      "alias": null,
+      "span": {
+       "start": 28,
+       "end": 43
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.montant",
+      "alias": null,
+      "span": {
+       "start": 49,
+       "end": 58
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "ROW_NUMBER() OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "alias": "rang",
+      "span": {
+       "start": 64,
+       "end": 141
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "SUM(o.montant) OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "alias": "cumul",
+      "span": {
+       "start": 147,
+       "end": 227
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.date_commande",
+      "table": "commandes",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "date_commande",
+      "expression": "o.date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 43
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 49,
+       "end": 58
+      }
+     },
+     {
+      "name": "rang",
+      "expression": "ROW_NUMBER() OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "kind": "WINDOW",
+      "conditional": false,
+      "span": {
+       "start": 64,
+       "end": 141
+      }
+     },
+     {
+      "name": "cumul",
+      "expression": "SUM(o.montant) OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "kind": "WINDOW",
+      "conditional": false,
+      "span": {
+       "start": 147,
+       "end": 227
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 227
+    },
+    "business": "Produire client_id, date_commande, montant, rang et cumul"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 22
+      }
+     },
+     {
+      "name": "date_commande",
+      "expression": "o.date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 28,
+       "end": 43
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 49,
+       "end": 58
+      }
+     },
+     {
+      "name": "rang",
+      "expression": "ROW_NUMBER() OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "kind": "WINDOW",
+      "conditional": false,
+      "span": {
+       "start": 64,
+       "end": 141
+      }
+     },
+     {
+      "name": "cumul",
+      "expression": "SUM(o.montant) OVER (PARTITION BY o.client_id ORDER BY o.date_commande)",
+      "kind": "WINDOW",
+      "conditional": false,
+      "span": {
+       "start": 147,
+       "end": 227
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 5 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "window_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "window_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex11": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "employes",
+    "alias": "e",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "employes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 55,
+     "end": 65
+    },
+    "business": "Lire la table employes"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "employes",
+    "alias": "m",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "employes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 76,
+     "end": 86
+    },
+    "business": "Lire la table employes"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "LEFT JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "LEFT",
+     "condition": "m.id = e.manager_id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "LEFT",
+     "leftRelations": [
+      "e"
+     ],
+     "rightRelation": "m"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "m.id = e.manager_id",
+      "alias": null,
+      "span": {
+       "start": 94,
+       "end": 113
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "m.id",
+      "table": "employes",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "e.manager_id",
+      "table": "employes",
+      "column": "manager_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 66,
+     "end": 113
+    },
+    "business": "Conserver toutes les lignes de employes (e) et compléter avec employes (m) si m.id = e.manager_id"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "employe",
+       "expression": "e.nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "manager",
+       "expression": "m.nom",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "e.nom",
+      "alias": "employe",
+      "span": {
+       "start": 11,
+       "end": 27
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "m.nom",
+      "alias": "manager",
+      "span": {
+       "start": 33,
+       "end": 49
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "e.nom",
+      "table": "employes",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "m.nom",
+      "table": "employes",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "employe",
+      "expression": "e.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 27
+      }
+     },
+     {
+      "name": "manager",
+      "expression": "m.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 33,
+       "end": 49
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 49
+    },
+    "business": "Produire employe et manager"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "employe",
+      "expression": "e.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 27
+      }
+     },
+     {
+      "name": "manager",
+      "expression": "m.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 33,
+       "end": 49
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 2 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex12": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": "c",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 62,
+     "end": 71
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 82,
+     "end": 93
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "LEFT JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "LEFT",
+     "condition": "o.client_id = c.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "LEFT",
+     "leftRelations": [
+      "c"
+     ],
+     "rightRelation": "o"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.client_id = c.id",
+      "alias": null,
+      "span": {
+       "start": 101,
+       "end": 119
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 72,
+     "end": 119
+    },
+    "business": "Conserver toutes les lignes de clients (c) et compléter avec commandes (o) si o.client_id = c.id"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.statut = 'PAYEE'",
+     "subqueries": [],
+     "nullRejecting": [
+      {
+       "condition": "o.statut = 'PAYEE'",
+       "relation": "o",
+       "join": "join_1"
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.statut = 'PAYEE'",
+      "alias": null,
+      "span": {
+       "start": 126,
+       "end": 144
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.statut",
+      "table": "commandes",
+      "column": "statut",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 120,
+     "end": 144
+    },
+    "business": "Garder les lignes où o.statut = 'PAYEE'"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "nom",
+       "expression": "c.nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "commande_id",
+       "expression": "o.id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "montant",
+       "expression": "o.montant",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "c.nom",
+      "alias": null,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.id",
+      "alias": "commande_id",
+      "span": {
+       "start": 22,
+       "end": 41
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.montant",
+      "alias": null,
+      "span": {
+       "start": 47,
+       "end": 56
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.nom",
+      "table": "clients",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.id",
+      "table": "commandes",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "name": "commande_id",
+      "expression": "o.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 22,
+       "end": 41
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 47,
+       "end": 56
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 56
+    },
+    "business": "Produire nom, commande_id et montant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "c.nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 11,
+       "end": 16
+      }
+     },
+     {
+      "name": "commande_id",
+      "expression": "o.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 22,
+       "end": 41
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 47,
+       "end": 56
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex13": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "cte_1",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 93,
+     "end": 104
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.statut = 'PAYEE'",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.statut = 'PAYEE'",
+      "alias": null,
+      "span": {
+       "start": 115,
+       "end": 133
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.statut",
+      "table": "commandes",
+      "column": "statut",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 109,
+     "end": 133
+    },
+    "business": "Garder les lignes où o.statut = 'PAYEE'"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "id",
+       "expression": "o.id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "client_id",
+       "expression": "o.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "montant",
+       "expression": "o.montant",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "date_commande",
+       "expression": "o.date_commande",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "o.id",
+      "alias": null,
+      "span": {
+       "start": 38,
+       "end": 42
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.client_id",
+      "alias": null,
+      "span": {
+       "start": 44,
+       "end": 55
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.montant",
+      "alias": null,
+      "span": {
+       "start": 57,
+       "end": 66
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "o.date_commande",
+      "alias": null,
+      "span": {
+       "start": 68,
+       "end": 83
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.id",
+      "table": "commandes",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.montant",
+      "table": "commandes",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "o.date_commande",
+      "table": "commandes",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "o.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 38,
+       "end": 42
+      }
+     },
+     {
+      "name": "client_id",
+      "expression": "o.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 44,
+       "end": 55
+      }
+     },
+     {
+      "name": "montant",
+      "expression": "o.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 57,
+       "end": 66
+      }
+     },
+     {
+      "name": "date_commande",
+      "expression": "o.date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 68,
+       "end": 83
+      }
+     }
+    ],
+    "span": {
+     "start": 31,
+     "end": 83
+    },
+    "business": "Produire id, client_id, montant et date_commande"
+   },
+   {
+    "id": "cteref_1",
+    "type": "CTE_REF",
+    "label": "commandes_payees",
+    "alias": "a",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "cte": "commandes_payees",
+     "reference": 1,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "client_id",
+      "expression": "client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "montant",
+      "expression": "montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "date_commande",
+      "expression": "date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 234,
+     "end": 252
+    },
+    "business": "Reprendre le résultat de la CTE commandes_payees"
+   },
+   {
+    "id": "cteref_2",
+    "type": "CTE_REF",
+    "label": "commandes_payees",
+    "alias": "b",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "cte": "commandes_payees",
+     "reference": 2,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "client_id",
+      "expression": "client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "montant",
+      "expression": "montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     },
+     {
+      "name": "date_commande",
+      "expression": "date_commande",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 258,
+     "end": 276
+    },
+    "business": "Reprendre le résultat de la CTE commandes_payees"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "cteref_1",
+     "cteref_2"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "b.client_id = a.client_id AND b.date_commande < a.date_commande",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "a"
+     ],
+     "rightRelation": "b"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "b.client_id = a.client_id AND b.date_commande < a.date_commande",
+      "alias": null,
+      "span": {
+       "start": 284,
+       "end": 350
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "b.client_id",
+      "table": "commandes_payees",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "a.client_id",
+      "table": "commandes_payees",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "b.date_commande",
+      "table": "commandes_payees",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "a.date_commande",
+      "table": "commandes_payees",
+      "column": "date_commande",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 253,
+     "end": 350
+    },
+    "business": "Associer commandes_payees (a) et commandes_payees (b) lorsque b.client_id = a.client_id AND b.date_commande < a…"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "client_id",
+       "expression": "a.client_id",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "montant_courant",
+       "expression": "a.montant",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "montant_precedent",
+       "expression": "b.montant",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "a.client_id",
+      "alias": null,
+      "span": {
+       "start": 147,
+       "end": 158
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "a.montant",
+      "alias": "montant_courant",
+      "span": {
+       "start": 164,
+       "end": 192
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "b.montant",
+      "alias": "montant_precedent",
+      "span": {
+       "start": 198,
+       "end": 228
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "a.client_id",
+      "table": "commandes_payees",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "a.montant",
+      "table": "commandes_payees",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "b.montant",
+      "table": "commandes_payees",
+      "column": "montant",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "a.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 147,
+       "end": 158
+      }
+     },
+     {
+      "name": "montant_courant",
+      "expression": "a.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 164,
+       "end": 192
+      }
+     },
+     {
+      "name": "montant_precedent",
+      "expression": "b.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 198,
+       "end": 228
+      }
+     }
+    ],
+    "span": {
+     "start": 136,
+     "end": 228
+    },
+    "business": "Produire client_id, montant_courant et montant_precedent"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_2"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "client_id",
+      "expression": "a.client_id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 147,
+       "end": 158
+      }
+     },
+     {
+      "name": "montant_courant",
+      "expression": "a.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 164,
+       "end": 192
+      }
+     },
+     {
+      "name": "montant_precedent",
+      "expression": "b.montant",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 198,
+       "end": 228
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 3 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "cteref_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "cteref_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "cteref_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "cteref_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_2",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "cte_1",
+    "kind": "CTE",
+    "name": "commandes_payees",
+    "parent": "root"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "ex14": null,
+ "ex15": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "unsupported_1",
+    "type": "UNSUPPORTED",
+    "label": "CTE récursive hierarchie",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [],
+    "parameters": {
+     "construct": "CTE récursive hierarchie",
+     "fragment": "hierarchie AS (SELECT id, manager_id, nom, 1 AS niveau FROM employes WHERE manager_id IS NULL UNION ALL SELECT e.id, e.manager_id, e.nom, h.niveau + 1 FROM employes AS e JOIN hierarchie AS h ON e.manager_id = h.id)"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 15,
+     "end": 253
+    },
+    "business": "Opération non représentée : CTE récursive hierarchie"
+   },
+   {
+    "id": "cteref_1",
+    "type": "CTE_REF",
+    "label": "hierarchie",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "unsupported_1"
+    ],
+    "parameters": {
+     "cte": "hierarchie",
+     "reference": 1,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 278,
+     "end": 288
+    },
+    "business": "Reprendre le résultat de la CTE hierarchie"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "cteref_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "nom",
+       "expression": "nom",
+       "kind": "COLUMN"
+      },
+      {
+       "name": "niveau",
+       "expression": "niveau",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "nom",
+      "alias": null,
+      "span": {
+       "start": 261,
+       "end": 264
+      }
+     },
+     {
+      "role": "projection",
+      "sql": "niveau",
+      "alias": null,
+      "span": {
+       "start": 266,
+       "end": 272
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "nom",
+      "table": "hierarchie",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "niveau",
+      "table": "hierarchie",
+      "column": "niveau",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 261,
+       "end": 264
+      }
+     },
+     {
+      "name": "niveau",
+      "expression": "niveau",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 266,
+       "end": 272
+      }
+     }
+    ],
+    "span": {
+     "start": 254,
+     "end": 272
+    },
+    "business": "Produire nom et niveau"
+   },
+   {
+    "id": "sort_1",
+    "type": "SORT",
+    "label": "ORDER BY",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "keys": [
+      {
+       "expression": "niveau",
+       "direction": "ASC",
+       "nulls": "LAST",
+       "position": null
+      },
+      {
+       "expression": "nom",
+       "direction": "ASC",
+       "nulls": "LAST",
+       "position": null
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "sort key",
+      "sql": "niveau",
+      "alias": null,
+      "span": {
+       "start": 298,
+       "end": 304
+      }
+     },
+     {
+      "role": "sort key",
+      "sql": "nom",
+      "alias": null,
+      "span": {
+       "start": 306,
+       "end": 309
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "niveau",
+      "table": "hierarchie",
+      "column": "niveau",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "nom",
+      "table": "hierarchie",
+      "column": "nom",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 289,
+     "end": 309
+    },
+    "business": "Trier les résultats par niveau croissant et nom croissant"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "sort_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "nom",
+      "expression": "nom",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 261,
+       "end": 264
+      }
+     },
+     {
+      "name": "niveau",
+      "expression": "niveau",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 266,
+       "end": 272
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 2 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "unsupported_1",
+    "target": "cteref_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "cteref_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "sort_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "sort_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "cte_1",
+    "kind": "CTE",
+    "name": "hierarchie",
+    "parent": "root"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "outer_joins": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "a",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "a",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 14,
+     "end": 15
+    },
+    "business": "Lire la table a"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "b",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "b",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 26,
+     "end": 27
+    },
+    "business": "Lire la table b"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "LEFT JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "LEFT",
+     "condition": "a.id = b.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "LEFT",
+     "leftRelations": [
+      "a"
+     ],
+     "rightRelation": "b"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "a.id = b.id",
+      "alias": null,
+      "span": {
+       "start": 31,
+       "end": 42
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "a.id",
+      "table": "a",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "b.id",
+      "table": "b",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 16,
+     "end": 42
+    },
+    "business": "Conserver toutes les lignes de a et compléter avec b si a.id = b.id"
+   },
+   {
+    "id": "source_3",
+    "type": "TABLE_SCAN",
+    "label": "c",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "c",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 54,
+     "end": 55
+    },
+    "business": "Lire la table c"
+   },
+   {
+    "id": "join_2",
+    "type": "JOIN",
+    "label": "RIGHT JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1",
+     "source_3"
+    ],
+    "parameters": {
+     "joinType": "RIGHT",
+     "condition": "c.id = b.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "RIGHT",
+     "leftRelations": [
+      "a",
+      "b"
+     ],
+     "rightRelation": "c"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "c.id = b.id",
+      "alias": null,
+      "span": {
+       "start": 59,
+       "end": 70
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.id",
+      "table": "c",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "b.id",
+      "table": "b",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 43,
+     "end": 70
+    },
+    "business": "Conserver toutes les lignes de c et compléter avec l'ensemble précédent si c.id = b.id"
+   },
+   {
+    "id": "source_4",
+    "type": "TABLE_SCAN",
+    "label": "d",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "d",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 81,
+     "end": 82
+    },
+    "business": "Lire la table d"
+   },
+   {
+    "id": "join_3",
+    "type": "JOIN",
+    "label": "FULL OUTER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_2",
+     "source_4"
+    ],
+    "parameters": {
+     "joinType": "FULL",
+     "condition": "d.id = a.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "BOTH",
+     "leftRelations": [
+      "a",
+      "b",
+      "c"
+     ],
+     "rightRelation": "d"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "d.id = a.id",
+      "alias": null,
+      "span": {
+       "start": 86,
+       "end": 97
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "d.id",
+      "table": "d",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "a.id",
+      "table": "a",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 71,
+     "end": 97
+    },
+    "business": "Conserver toutes les lignes de l'ensemble précédent et de d, associées si d.id = a.id"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_3"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "*",
+       "expression": "*",
+       "kind": "STAR"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "*",
+      "alias": null,
+      "span": {
+       "start": 7,
+       "end": 8
+      }
+     }
+    ],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "*",
+      "expression": "*",
+      "kind": "STAR",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 8
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 8
+    },
+    "business": "Produire *"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "*",
+      "expression": "*",
+      "kind": "STAR",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 8
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 1 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_3",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_2",
+    "target": "join_3",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_4",
+    "target": "join_3",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_3",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "predicates": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "clients",
+    "alias": "c",
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "clients",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 17,
+     "end": 26
+    },
+    "business": "Lire la table clients"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "subquery_1",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 55,
+     "end": 66
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "filter_1",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [
+     "source_2"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "o.client_id = c.id",
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "o.client_id = c.id",
+      "alias": null,
+      "span": {
+       "start": 73,
+       "end": 91
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.client_id",
+      "table": "commandes",
+      "column": "client_id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": true
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 67,
+     "end": 91
+    },
+    "business": "Garder les lignes où o.client_id = c.id"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [
+     "filter_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "1",
+       "expression": "1",
+       "kind": "CONSTANT"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "1",
+      "alias": null,
+      "span": {
+       "start": 48,
+       "end": 49
+      }
+     }
+    ],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "1",
+      "expression": "1",
+      "kind": "CONSTANT",
+      "conditional": false,
+      "span": {
+       "start": 48,
+       "end": 49
+      }
+     }
+    ],
+    "span": {
+     "start": 41,
+     "end": 49
+    },
+    "business": "Produire 1"
+   },
+   {
+    "id": "source_3",
+    "type": "TABLE_SCAN",
+    "label": "pays",
+    "alias": "p",
+    "scope": "subquery_2",
+    "inputs": [],
+    "parameters": {
+     "table": "pays",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 131,
+     "end": 137
+    },
+    "business": "Lire la table pays"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "subquery_2",
+    "inputs": [
+     "source_3"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "code",
+       "expression": "p.code",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "p.code",
+      "alias": null,
+      "span": {
+       "start": 119,
+       "end": 125
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "p.code",
+      "table": "pays",
+      "column": "code",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "code",
+      "expression": "p.code",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 119,
+       "end": 125
+      }
+     }
+    ],
+    "span": {
+     "start": 112,
+     "end": 125
+    },
+    "business": "Produire code"
+   },
+   {
+    "id": "filter_2",
+    "type": "FILTER",
+    "label": "WHERE",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1",
+     "project_1",
+     "project_2"
+    ],
+    "parameters": {
+     "phase": "WHERE",
+     "condition": "EXISTS(SELECT 1 FROM commandes AS o WHERE o.client_id = c.id) AND NOT c.pays IN (SELECT p.code FROM pays AS p)",
+     "subqueries": [
+      {
+       "role": "SEMI",
+       "kind": "EXISTS",
+       "expression": "EXISTS(SELECT 1 FROM commandes AS o WHERE o.client_id = c.id)",
+       "correlated": true,
+       "correlatedReferences": [
+        "c.id"
+       ],
+       "input": "project_1",
+       "scope": "subquery_1"
+      },
+      {
+       "role": "ANTI",
+       "kind": "NOT IN",
+       "expression": "c.pays IN (SELECT p.code FROM pays AS p)",
+       "correlated": false,
+       "correlatedReferences": [],
+       "input": "project_2",
+       "scope": "subquery_2"
+      }
+     ]
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "EXISTS(SELECT 1 FROM commandes AS o WHERE o.client_id = c.id) AND NOT c.pays IN (SELECT p.code FROM pays AS p)",
+      "alias": null,
+      "span": {
+       "start": 33,
+       "end": 138
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.pays",
+      "table": "clients",
+      "column": "pays",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 27,
+     "end": 138
+    },
+    "business": "Garder les lignes où EXISTS(SELECT 1 FROM commandes AS o WHERE o.client_id = c.id) AND NOT…"
+   },
+   {
+    "id": "project_3",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "filter_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "id",
+       "expression": "c.id",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "c.id",
+      "alias": null,
+      "span": {
+       "start": 7,
+       "end": 11
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.id",
+      "table": "clients",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "c.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 11
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 11
+    },
+    "business": "Produire id"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_3"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "c.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 11
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 1 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_2",
+    "target": "filter_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "filter_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "source_3",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "source_1",
+    "target": "filter_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "filter_2",
+    "kind": "PREDICATE",
+    "role": "SEMI"
+   },
+   {
+    "source": "project_2",
+    "target": "filter_2",
+    "kind": "PREDICATE",
+    "role": "ANTI"
+   },
+   {
+    "source": "filter_2",
+    "target": "project_3",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_3",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "subquery_1",
+    "kind": "SUBQUERY",
+    "name": null,
+    "parent": "root"
+   },
+   {
+    "id": "subquery_2",
+    "kind": "SUBQUERY",
+    "name": null,
+    "parent": "root"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "nested": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "t",
+    "alias": null,
+    "scope": "subquery_2",
+    "inputs": [],
+    "parameters": {
+     "table": "t",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 50,
+     "end": 51
+    },
+    "business": "Lire la table t"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "subquery_2",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "a",
+       "expression": "t.a",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "t.a",
+      "alias": null,
+      "span": {
+       "start": 41,
+       "end": 44
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "t.a",
+      "table": "t",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "t.a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 41,
+       "end": 44
+      }
+     }
+    ],
+    "span": {
+     "start": 34,
+     "end": 44
+    },
+    "business": "Produire a"
+   },
+   {
+    "id": "subquery_1",
+    "type": "SUBQUERY",
+    "label": "y",
+    "alias": "y",
+    "scope": "subquery_1",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "scope": "subquery_2"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 53,
+     "end": 54
+    },
+    "business": "Nommer le résultat intermédiaire « y »"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "u",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [],
+    "parameters": {
+     "table": "u",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 60,
+     "end": 61
+    },
+    "business": "Lire la table u"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [
+     "subquery_1",
+     "source_2"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "u.a = y.a",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "y"
+     ],
+     "rightRelation": "u"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "u.a = y.a",
+      "alias": null,
+      "span": {
+       "start": 65,
+       "end": 74
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "u.a",
+      "table": "u",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "y.a",
+      "table": "y",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 55,
+     "end": 74
+    },
+    "business": "Associer y et u lorsque u.a = y.a"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "subquery_1",
+    "inputs": [
+     "join_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "a",
+       "expression": "y.a",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "y.a",
+      "alias": null,
+      "span": {
+       "start": 24,
+       "end": 27
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "y.a",
+      "table": "y",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "y.a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 24,
+       "end": 27
+      }
+     }
+    ],
+    "span": {
+     "start": 17,
+     "end": 27
+    },
+    "business": "Produire a"
+   },
+   {
+    "id": "subquery_2",
+    "type": "SUBQUERY",
+    "label": "x",
+    "alias": "x",
+    "scope": "root",
+    "inputs": [
+     "project_2"
+    ],
+    "parameters": {
+     "scope": "subquery_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 76,
+     "end": 77
+    },
+    "business": "Nommer le résultat intermédiaire « x »"
+   },
+   {
+    "id": "project_3",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "subquery_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "a",
+       "expression": "x.a",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "x.a",
+      "alias": null,
+      "span": {
+       "start": 7,
+       "end": 10
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "x.a",
+      "table": "x",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "x.a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 10
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 10
+    },
+    "business": "Produire a"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_3"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "x.a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 10
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 1 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "subquery_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "subquery_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "source_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_1",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_2",
+    "target": "subquery_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "subquery_2",
+    "target": "project_3",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_3",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "subquery_1",
+    "kind": "SUBQUERY",
+    "name": "x",
+    "parent": "root"
+   },
+   {
+    "id": "subquery_2",
+    "kind": "SUBQUERY",
+    "name": "y",
+    "parent": "subquery_1"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "set_ops": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "t",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "t",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 14,
+     "end": 15
+    },
+    "business": "Lire la table t"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "a",
+       "expression": "a",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "a",
+      "alias": null,
+      "span": {
+       "start": 7,
+       "end": 8
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "a",
+      "table": "t",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 7,
+       "end": 8
+      }
+     }
+    ],
+    "span": {
+     "start": 0,
+     "end": 8
+    },
+    "business": "Produire a"
+   },
+   {
+    "id": "source_2",
+    "type": "TABLE_SCAN",
+    "label": "u",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "u",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 36,
+     "end": 37
+    },
+    "business": "Lire la table u"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "b",
+       "expression": "b",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "b",
+      "alias": null,
+      "span": {
+       "start": 29,
+       "end": 30
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "b",
+      "table": "u",
+      "column": "b",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "b",
+      "expression": "b",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 29,
+       "end": 30
+      }
+     }
+    ],
+    "span": {
+     "start": 22,
+     "end": 30
+    },
+    "business": "Produire b"
+   },
+   {
+    "id": "source_3",
+    "type": "TABLE_SCAN",
+    "label": "v",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "v",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 62,
+     "end": 63
+    },
+    "business": "Lire la table v"
+   },
+   {
+    "id": "project_3",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_3"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "c",
+       "expression": "c",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "c",
+      "alias": null,
+      "span": {
+       "start": 55,
+       "end": 56
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c",
+      "table": "v",
+      "column": "c",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "c",
+      "expression": "c",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 55,
+       "end": 56
+      }
+     }
+    ],
+    "span": {
+     "start": 48,
+     "end": 56
+    },
+    "business": "Produire c"
+   },
+   {
+    "id": "setop_1",
+    "type": "SET_OP",
+    "label": "INTERSECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_2",
+     "project_3"
+    ],
+    "parameters": {
+     "operator": "INTERSECT",
+     "distinct": true,
+     "branches": 2
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "b",
+      "expression": "b",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 38,
+     "end": 47
+    },
+    "business": "Garder les lignes présentes dans les deux ensembles"
+   },
+   {
+    "id": "setop_2",
+    "type": "SET_OP",
+    "label": "UNION",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1",
+     "setop_1"
+    ],
+    "parameters": {
+     "operator": "UNION",
+     "distinct": true,
+     "branches": 2
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 16,
+     "end": 21
+    },
+    "business": "Empiler les deux ensembles et éliminer les doublons"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "setop_2"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 1 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "source_2",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "source_3",
+    "target": "project_3",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_2",
+    "target": "setop_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "project_3",
+    "target": "setop_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "project_1",
+    "target": "setop_2",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "setop_1",
+    "target": "setop_2",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "setop_2",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "cte_three_refs": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "commandes",
+    "alias": "o",
+    "scope": "cte_1",
+    "inputs": [],
+    "parameters": {
+     "table": "commandes",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 28,
+     "end": 39
+    },
+    "business": "Lire la table commandes"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "cte_1",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "id",
+       "expression": "o.id",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "o.id",
+      "alias": null,
+      "span": {
+       "start": 18,
+       "end": 22
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "o.id",
+      "table": "commandes",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "o.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 18,
+       "end": 22
+      }
+     }
+    ],
+    "span": {
+     "start": 11,
+     "end": 22
+    },
+    "business": "Produire id"
+   },
+   {
+    "id": "cteref_1",
+    "type": "CTE_REF",
+    "label": "p",
+    "alias": "a",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "cte": "p",
+     "reference": 1,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 58,
+     "end": 61
+    },
+    "business": "Reprendre le résultat de la CTE p"
+   },
+   {
+    "id": "cteref_2",
+    "type": "CTE_REF",
+    "label": "p",
+    "alias": "b",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "cte": "p",
+     "reference": 2,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 67,
+     "end": 70
+    },
+    "business": "Reprendre le résultat de la CTE p"
+   },
+   {
+    "id": "join_1",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "cteref_1",
+     "cteref_2"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "a.id = b.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "a"
+     ],
+     "rightRelation": "b"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "a.id = b.id",
+      "alias": null,
+      "span": {
+       "start": 74,
+       "end": 85
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "a.id",
+      "table": "p",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "b.id",
+      "table": "p",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 62,
+     "end": 85
+    },
+    "business": "Associer p (a) et p (b) lorsque a.id = b.id"
+   },
+   {
+    "id": "cteref_3",
+    "type": "CTE_REF",
+    "label": "p",
+    "alias": "c",
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {
+     "cte": "p",
+     "reference": 3,
+     "cteScope": "cte_1"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": null
+     }
+    ],
+    "span": {
+     "start": 91,
+     "end": 94
+    },
+    "business": "Reprendre le résultat de la CTE p"
+   },
+   {
+    "id": "join_2",
+    "type": "JOIN",
+    "label": "INNER JOIN",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_1",
+     "cteref_3"
+    ],
+    "parameters": {
+     "joinType": "INNER",
+     "condition": "c.id = a.id",
+     "using": [],
+     "natural": false,
+     "implicit": false,
+     "preserved": "NONE",
+     "leftRelations": [
+      "a",
+      "b"
+     ],
+     "rightRelation": "c"
+    },
+    "expressions": [
+     {
+      "role": "condition",
+      "sql": "c.id = a.id",
+      "alias": null,
+      "span": {
+       "start": 98,
+       "end": 109
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "c.id",
+      "table": "p",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     },
+     {
+      "reference": "a.id",
+      "table": "p",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [],
+    "span": {
+     "start": 86,
+     "end": 109
+    },
+    "business": "Ajouter p (c) lorsque c.id = a.id"
+   },
+   {
+    "id": "project_2",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "join_2"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "id",
+       "expression": "a.id",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "a.id",
+      "alias": null,
+      "span": {
+       "start": 48,
+       "end": 52
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "a.id",
+      "table": "p",
+      "column": "id",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "a.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 48,
+       "end": 52
+      }
+     }
+    ],
+    "span": {
+     "start": 41,
+     "end": 52
+    },
+    "business": "Produire id"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_2"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "id",
+      "expression": "a.id",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 48,
+       "end": 52
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 1 attribut(s)"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "cteref_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "cteref_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "cteref_1",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "cteref_2",
+    "target": "join_1",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "project_1",
+    "target": "cteref_3",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "join_1",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "LEFT"
+   },
+   {
+    "source": "cteref_3",
+    "target": "join_2",
+    "kind": "DATA",
+    "role": "RIGHT"
+   },
+   {
+    "source": "join_2",
+    "target": "project_2",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_2",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   },
+   {
+    "id": "cte_1",
+    "kind": "CTE",
+    "name": "p",
+    "parent": "root"
+   }
+  ],
+  "outputs": [
+   "result"
+  ]
+ },
+ "insert": {
+  "version": "1.0",
+  "dialect": "postgres",
+  "nodes": [
+   {
+    "id": "source_1",
+    "type": "TABLE_SCAN",
+    "label": "t",
+    "alias": null,
+    "scope": "root",
+    "inputs": [],
+    "parameters": {
+     "table": "t",
+     "schema": null,
+     "catalog": null
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 32,
+     "end": 33
+    },
+    "business": "Lire la table t"
+   },
+   {
+    "id": "project_1",
+    "type": "PROJECT",
+    "label": "SELECT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "source_1"
+    ],
+    "parameters": {
+     "columns": [
+      {
+       "name": "a",
+       "expression": "a",
+       "kind": "COLUMN"
+      }
+     ],
+     "subqueries": []
+    },
+    "expressions": [
+     {
+      "role": "projection",
+      "sql": "a",
+      "alias": null,
+      "span": {
+       "start": 25,
+       "end": 26
+      }
+     }
+    ],
+    "attributesUsed": [
+     {
+      "reference": "a",
+      "table": "t",
+      "column": "a",
+      "ambiguous": false,
+      "candidates": [],
+      "correlated": false
+     }
+    ],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 25,
+       "end": 26
+      }
+     }
+    ],
+    "span": {
+     "start": 18,
+     "end": 26
+    },
+    "business": "Produire a"
+   },
+   {
+    "id": "result",
+    "type": "RESULT",
+    "label": "RÉSULTAT",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "project_1"
+    ],
+    "parameters": {},
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [
+     {
+      "name": "a",
+      "expression": "a",
+      "kind": "COLUMN",
+      "conditional": false,
+      "span": {
+       "start": 25,
+       "end": 26
+      }
+     }
+    ],
+    "span": null,
+    "business": "Résultat : 1 attribut(s)"
+   },
+   {
+    "id": "unsupported_1",
+    "type": "UNSUPPORTED",
+    "label": "INSERT INTO cible",
+    "alias": null,
+    "scope": "root",
+    "inputs": [
+     "result"
+    ],
+    "parameters": {
+     "construct": "INSERT INTO cible",
+     "fragment": "cible"
+    },
+    "expressions": [],
+    "attributesUsed": [],
+    "outputAttributes": [],
+    "span": {
+     "start": 12,
+     "end": 17
+    },
+    "business": "Opération non représentée : INSERT INTO cible"
+   }
+  ],
+  "edges": [
+   {
+    "source": "source_1",
+    "target": "project_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "project_1",
+    "target": "result",
+    "kind": "DATA",
+    "role": "INPUT"
+   },
+   {
+    "source": "result",
+    "target": "unsupported_1",
+    "kind": "DATA",
+    "role": "INPUT"
+   }
+  ],
+  "scopes": [
+   {
+    "id": "root",
+    "kind": "ROOT",
+    "name": null,
+    "parent": null
+   }
+  ],
+  "outputs": [
+   "unsupported_1"
+  ]
+ }
+}

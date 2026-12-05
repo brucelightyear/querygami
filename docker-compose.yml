@@ -1,0 +1,30 @@
+name: stm
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      STM_MAX_SQL_BYTES: ${STM_MAX_SQL_BYTES:-100000}
+      STM_MAX_TOKENS: ${STM_MAX_TOKENS:-20000}
+      STM_MAX_NESTING_DEPTH: ${STM_MAX_NESTING_DEPTH:-64}
+      STM_MAX_NODES: ${STM_MAX_NODES:-2000}
+      STM_ANALYZE_TIMEOUT_MS: ${STM_ANALYZE_TIMEOUT_MS:-5000}
+      STM_MAX_CONCURRENT_ANALYSES: ${STM_MAX_CONCURRENT_ANALYSES:-4}
+      STM_LOG_SQL: ${STM_LOG_SQL:-false}
+      STM_CORS_ORIGINS: ${STM_CORS_ORIGINS:-}
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      STM_BACKEND_URL: http://backend:8000
+    ports:
+      - "${STM_WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

@@ -1,0 +1,981 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SQL Transformation Matrix API",
+    "description": "Analyse des requêtes SQL (sans exécution) et production d'un modèle relationnel intermédiaire.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/sql/analyze": {
+      "post": {
+        "summary": "Analyser une requête SQL et produire le modèle relationnel intermédiaire",
+        "operationId": "analyze_sql_api_v1_sql_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sql/format": {
+      "post": {
+        "summary": "Formater une requête SQL",
+        "operationId": "format_endpoint_api_v1_sql_format_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dialects": {
+      "get": {
+        "summary": "Dialectes SQL disponibles",
+        "operationId": "dialects_api_v1_dialects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DialectInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Dialects Api V1 Dialects Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/examples": {
+      "get": {
+        "summary": "Requêtes de démonstration",
+        "operationId": "examples_api_v1_examples_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Example"
+                  },
+                  "type": "array",
+                  "title": "Response Examples Api V1 Examples Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "État du service",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AmbiguousReference": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference",
+          "candidates",
+          "reason"
+        ],
+        "title": "AmbiguousReference"
+      },
+      "AnalyzeRequest": {
+        "properties": {
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          },
+          "dialect": {
+            "type": "string",
+            "title": "Dialect",
+            "default": "postgres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RelationalModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lineage": {
+            "items": {
+              "$ref": "#/components/schemas/LineageEntry"
+            },
+            "type": "array",
+            "title": "Lineage"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/Diagnostic"
+            },
+            "type": "array",
+            "title": "Diagnostics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "model",
+          "lineage",
+          "diagnostics"
+        ],
+        "title": "AnalyzeResponse"
+      },
+      "AttributeRef": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "table": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Table"
+          },
+          "column": {
+            "type": "string",
+            "title": "Column"
+          },
+          "ambiguous": {
+            "type": "boolean",
+            "title": "Ambiguous",
+            "default": false
+          },
+          "candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "correlated": {
+            "type": "boolean",
+            "title": "Correlated",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference",
+          "table",
+          "column",
+          "ambiguous",
+          "candidates",
+          "correlated"
+        ],
+        "title": "AttributeRef",
+        "description": "Référence à un attribut, résolue vers sa table d'origine lorsque c'est possible."
+      },
+      "ColumnOrigin": {
+        "properties": {
+          "table": {
+            "type": "string",
+            "title": "Table"
+          },
+          "column": {
+            "type": "string",
+            "title": "Column"
+          },
+          "nodeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodeid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "table",
+          "column",
+          "nodeId"
+        ],
+        "title": "ColumnOrigin"
+      },
+      "Diagnostic": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "span": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Span"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodeid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "message",
+          "span",
+          "nodeId"
+        ],
+        "title": "Diagnostic"
+      },
+      "DialectInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "priority": {
+            "type": "boolean",
+            "title": "Priority",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "priority"
+        ],
+        "title": "DialectInfo"
+      },
+      "Edge": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EdgeKind",
+            "default": "DATA"
+          },
+          "role": {
+            "$ref": "#/components/schemas/EdgeRole",
+            "default": "INPUT"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "kind",
+          "role"
+        ],
+        "title": "Edge"
+      },
+      "EdgeKind": {
+        "type": "string",
+        "enum": [
+          "DATA",
+          "PREDICATE"
+        ],
+        "title": "EdgeKind"
+      },
+      "EdgeRole": {
+        "type": "string",
+        "enum": [
+          "INPUT",
+          "LEFT",
+          "RIGHT",
+          "SEMI",
+          "ANTI",
+          "SCALAR"
+        ],
+        "title": "EdgeRole"
+      },
+      "Example": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "dialect": {
+            "type": "string",
+            "title": "Dialect"
+          },
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "dialect",
+          "sql"
+        ],
+        "title": "Example"
+      },
+      "ExpressionItem": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          },
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alias"
+          },
+          "span": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Span"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "sql",
+          "alias",
+          "span"
+        ],
+        "title": "ExpressionItem"
+      },
+      "FormatRequest": {
+        "properties": {
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          },
+          "dialect": {
+            "type": "string",
+            "title": "Dialect",
+            "default": "postgres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "title": "FormatRequest"
+      },
+      "FormatResponse": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/Diagnostic"
+            },
+            "type": "array",
+            "title": "Diagnostics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "sql",
+          "diagnostics"
+        ],
+        "title": "FormatResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "sqlglot": {
+            "type": "string",
+            "title": "Sqlglot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "sqlglot"
+        ],
+        "title": "Health"
+      },
+      "LineageEntry": {
+        "properties": {
+          "attribute": {
+            "type": "string",
+            "title": "Attribute"
+          },
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "value": {
+            "$ref": "#/components/schemas/LineageFacet"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/LineageFacet"
+          },
+          "context": {
+            "$ref": "#/components/schemas/LineageFacet"
+          },
+          "ambiguities": {
+            "items": {
+              "$ref": "#/components/schemas/AmbiguousReference"
+            },
+            "type": "array",
+            "title": "Ambiguities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attribute",
+          "index",
+          "value",
+          "filter",
+          "context",
+          "ambiguities"
+        ],
+        "title": "LineageEntry",
+        "description": "Provenance d'un attribut du résultat.\n\n- value : provenance directe des valeurs ;\n- filter : dépendances liées à la sélection des lignes ;\n- context : dépendances liées au regroupement, au partitionnement et à l'ordre."
+      },
+      "LineageFacet": {
+        "properties": {
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/ColumnOrigin"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "nodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Nodes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "columns",
+          "nodes"
+        ],
+        "title": "LineageFacet"
+      },
+      "Node": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "$ref": "#/components/schemas/NodeType"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alias"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Inputs"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Parameters"
+          },
+          "expressions": {
+            "items": {
+              "$ref": "#/components/schemas/ExpressionItem"
+            },
+            "type": "array",
+            "title": "Expressions"
+          },
+          "attributesUsed": {
+            "items": {
+              "$ref": "#/components/schemas/AttributeRef"
+            },
+            "type": "array",
+            "title": "Attributesused"
+          },
+          "outputAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/OutputAttribute"
+            },
+            "type": "array",
+            "title": "Outputattributes"
+          },
+          "span": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Span"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "business": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "label",
+          "alias",
+          "scope",
+          "inputs",
+          "parameters",
+          "expressions",
+          "attributesUsed",
+          "outputAttributes",
+          "span",
+          "business"
+        ],
+        "title": "Node"
+      },
+      "NodeType": {
+        "type": "string",
+        "enum": [
+          "TABLE_SCAN",
+          "VALUES",
+          "CTE_REF",
+          "SUBQUERY",
+          "JOIN",
+          "FILTER",
+          "AGGREGATE",
+          "WINDOW",
+          "PROJECT",
+          "DISTINCT",
+          "SORT",
+          "LIMIT",
+          "SET_OP",
+          "RESULT",
+          "UNSUPPORTED"
+        ],
+        "title": "NodeType"
+      },
+      "OutputAttribute": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "expression": {
+            "type": "string",
+            "title": "Expression"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "conditional": {
+            "type": "boolean",
+            "title": "Conditional",
+            "default": false
+          },
+          "span": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Span"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "expression",
+          "kind",
+          "conditional",
+          "span"
+        ],
+        "title": "OutputAttribute"
+      },
+      "RelationalModel": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "1.0"
+          },
+          "dialect": {
+            "type": "string",
+            "title": "Dialect"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "scopes": {
+            "items": {
+              "$ref": "#/components/schemas/Scope"
+            },
+            "type": "array",
+            "title": "Scopes"
+          },
+          "outputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Outputs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "dialect",
+          "nodes",
+          "edges",
+          "scopes",
+          "outputs"
+        ],
+        "title": "RelationalModel"
+      },
+      "Scope": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ScopeKind"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "parent"
+        ],
+        "title": "Scope"
+      },
+      "ScopeKind": {
+        "type": "string",
+        "enum": [
+          "ROOT",
+          "CTE",
+          "SUBQUERY"
+        ],
+        "title": "ScopeKind"
+      },
+      "Severity": {
+        "type": "string",
+        "enum": [
+          "error",
+          "warning",
+          "info"
+        ],
+        "title": "Severity"
+      },
+      "Span": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Span",
+        "description": "Intervalle dans le texte SQL, en unités UTF-16 (compatibles JavaScript), fin exclue."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
